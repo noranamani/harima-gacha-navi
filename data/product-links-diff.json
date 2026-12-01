@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T04:38:41.580Z",
+  "updatedAt": "2026-12-01T04:53:40.820Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -16,22 +16,18 @@
       "initialBaseline": false,
       "added": [
         {
-          "name": "ポケットモンスター トートバッグ＆ポーチコレクションvol.12",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770139730"
-        },
-        {
-          "name": "ざわざわ森のがんこちゃん ミニチュアパッケージチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181701"
+          "name": "牧場物語 スイングコレクション",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071160"
         }
       ],
-      "removedCount": 2
+      "removedCount": 1
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/akashi/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 4
+      "removedCount": 2
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
@@ -39,15 +35,11 @@
       "initialBaseline": false,
       "added": [
         {
-          "name": "ポケットモンスター トートバッグ＆ポーチコレクションvol.12",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770139730"
-        },
-        {
-          "name": "ざわざわ森のがんこちゃん ミニチュアパッケージチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181701"
+          "name": "牧場物語 スイングコレクション",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071160"
         }
       ],
-      "removedCount": 2
+      "removedCount": 1
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA太子店",
@@ -55,23 +47,11 @@
       "initialBaseline": false,
       "added": [
         {
-          "name": "ポケットモンスター トートバッグ＆ポーチコレクションvol.12",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770139730"
-        },
-        {
-          "name": "ざわざわ森のがんこちゃん ミニチュアパッケージチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181701"
-        },
-        {
-          "name": "サンリオキャラクターズ 星座スイングマスコットPART1",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070774"
-        },
-        {
-          "name": "サンリオキャラクターズ 星座スイングマスコットPART2",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070781"
+          "name": "牧場物語 スイングコレクション",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071160"
         }
       ],
-      "removedCount": 4
+      "removedCount": 1
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
