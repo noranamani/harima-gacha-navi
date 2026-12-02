@@ -1,22 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T10:23:34.904Z",
+  "updatedAt": "2026-12-02T10:38:37.949Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "妖怪ウォッチ フェイスぬいぐるみ",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129953"
-        },
-        {
-          "name": "とっとこハム太郎 スイングマスコット～スペシャルカラーver.～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770149159"
-        }
-      ],
+      "added": [],
       "removedCount": 7
     },
     {
@@ -67,8 +58,8 @@
       "initialBaseline": false,
       "added": [
         {
-          "name": "妖怪ウォッチ フェイスぬいぐるみ",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129953"
+          "name": "HUNTER×HUNTER めじるしアクセサリー キメラアント編Vol.2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769981791"
         }
       ],
       "removedCount": 7
