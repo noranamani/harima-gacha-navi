@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T04:53:42.091Z",
+  "updatedAt": "2026-12-02T05:08:38.792Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -35,20 +35,7 @@
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA太子店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_taishi/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "コンタック カラフルマルチチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770122138"
-        },
-        {
-          "name": "サンリオキャラクターズ フロッキークリップ～ラテクマデザイン～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129175"
-        },
-        {
-          "name": "タコピーの原罪 めじるしアクセサリー ハッピーキラキラver.",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129786"
-        }
-      ],
+      "added": [],
       "removedCount": 7
     },
     {
