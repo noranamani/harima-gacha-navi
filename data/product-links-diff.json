@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T09:38:36.219Z",
+  "updatedAt": "2026-12-02T09:53:39.194Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -9,32 +9,8 @@
       "initialBaseline": false,
       "added": [
         {
-          "name": "mofusand 宇宙飛行士にゃん",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995224"
-        },
-        {
-          "name": "サンリオキャラクターズ 星座スイングマスコットPART1",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070774"
-        },
-        {
-          "name": "サンリオキャラクターズ 星座スイングマスコットPART2",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070781"
-        },
-        {
-          "name": "いきもの大図鑑アドバンス クワガタ03",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770076806"
-        },
-        {
-          "name": "コンタック カラフルマルチチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770122138"
-        },
-        {
-          "name": "サンリオキャラクターズ フロッキークリップ～ラテクマデザイン～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129175"
-        },
-        {
-          "name": "タコピーの原罪 めじるしアクセサリー ハッピーキラキラver.",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129786"
+          "name": "おジャ魔女どれみ めじるしアクセサリー ポロンタップver.2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769968518"
         }
       ],
       "removedCount": 12
@@ -44,7 +20,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 3
+      "removedCount": 0
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
@@ -71,12 +47,7 @@
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "サンリオキャラクターズ バレリーナめじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770054774"
-        }
-      ],
+      "added": [],
       "removedCount": 14
     },
     {
@@ -90,12 +61,7 @@
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "サンリオキャラクターズ 星座スイングマスコットPART1",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070774"
-        }
-      ],
+      "added": [],
       "removedCount": 10
     }
   ]
