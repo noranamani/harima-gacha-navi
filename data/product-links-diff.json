@@ -1,14 +1,39 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T07:23:40.705Z",
+  "updatedAt": "2026-12-02T07:38:40.305Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
-      "added": [],
-      "removedCount": 0
+      "added": [
+        {
+          "name": "るかっぷミニチュアコレクション 銀魂",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4535123852138"
+        },
+        {
+          "name": "カプキャラ にゃんこ大戦争14周年Special",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181725"
+        },
+        {
+          "name": "HUNTER×HUNTER めじるしアクセサリー キメラアント編Vol.2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769981791"
+        },
+        {
+          "name": "マクロスF(フロンティア) ミニCDコレクション2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027648"
+        },
+        {
+          "name": "mojojojo めじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070446"
+        },
+        {
+          "name": "おぱんちゅうさぎ おすしのますこっと",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070613"
+        }
+      ],
+      "removedCount": 6
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -21,20 +46,7 @@
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/akashi/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "mojojojo めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070446"
-        },
-        {
-          "name": "サンリオキャラクターズ フロッキークリップ～ラテクマデザイン～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129175"
-        },
-        {
-          "name": "とっとこハム太郎 スイングマスコット～スペシャルカラーver.～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770149159"
-        }
-      ],
+      "added": [],
       "removedCount": 12
     },
     {
@@ -55,24 +67,7 @@
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "mojojojo めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070446"
-        },
-        {
-          "name": "おぱんちゅうさぎ おすしのますこっと",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070613"
-        },
-        {
-          "name": "サンリオキャラクターズ 星座スイングマスコットPART1",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070774"
-        },
-        {
-          "name": "とっとこハム太郎 スイングマスコット～スペシャルカラーver.～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770149159"
-        }
-      ],
+      "added": [],
       "removedCount": 16
     },
     {
