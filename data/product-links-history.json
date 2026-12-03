@@ -1,8 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastComparedAt": "2026-12-03T03:23:40.314Z",
+  "lastComparedAt": "2026-12-03T03:38:47.320Z",
   "retentionDays": 30,
   "events": [
+    {
+      "detectedAt": "2026-12-03T03:38:47.320Z",
+      "store": "ガシャポンのデパート イトーヨーカドー明石店",
+      "name": "おジャ魔女どれみ めじるしアクセサリー ポロンタップver.2",
+      "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582769968518",
+      "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
+    },
     {
       "detectedAt": "2026-12-03T02:38:39.058Z",
       "store": "ガシャポンのデパート イトーヨーカドー明石店",
@@ -1395,13 +1402,6 @@
       "name": "仮面ライダーマイス GPライダーエグズ03",
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770139204",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/"
-    },
-    {
-      "detectedAt": "2026-11-27T09:39:00.627Z",
-      "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
-      "name": "ドラゴンボール S.H.Figuarts Miniature Collection3",
-      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770055436",
-      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/akashi/item/"
     }
   ]
 }
