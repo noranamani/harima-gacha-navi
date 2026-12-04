@@ -105,3 +105,39 @@ test("GA4 config is evaluated once and does not enable advertising features",()=
  assert.equal(calls[1][2].allow_google_signals,false);assert.equal(calls[1][2].allow_ad_personalization_signals,false);
  assert.throws(()=>tag("G-<script>"));assert.throws(()=>addAnalytics("<head>"+tag(gaId)+"</head>",gaId));
 });
+
+// All current (and future) cities are generated from the same source catalogue.
+test("Production regional pages expose catalogue-based counts and editorial navigation",()=>{
+ const {readCityCatalog,regionalPage}=require("./cloudflare-city-seo.cjs");
+ const groups=readCityCatalog(root),out=path.join(root,"dist-cloudflare","city");
+ const files=htmlFiles(out);
+ assert.equal(files.length,groups.size);
+ for(const f of files){
+  const html=fs.readFileSync(f,"utf8");
+  const matches=[...groups.keys()].filter(c=>html.includes("<h1>"+c+"のガチャガチャ店舗</h1>"));
+  assert.equal(matches.length,1);
+  const city=matches[0],rows=groups.get(city);
+  assert.ok(html.includes("<title>"+city+"のガチャガチャ店舗一覧・新着情報の探し方"));
+  assert.ok(html.includes('id="regional-check-title"'));
+  assert.ok(html.includes('id="area-stores"'));
+  assert.ok(html.includes("掲載店舗は"+rows.length+"件"));
+  assert.ok(html.includes("公式商品一覧へのリンクがある店舗は"+rows.filter(s=>s.inventory).length+"件"));
+  assert.ok(html.includes("公式Xへのリンクがある店舗は"+rows.filter(s=>s.x).length+"件"));
+  assert.equal((html.match(/data-store-name=/g)||[]).length,rows.length);
+  for(const u of ["../../product-updates.html","../../gacha-new-item-guide.html","../../gacha-area-guide.html"]){
+   assert.ok(html.includes('href="'+u+'"'));
+  }
+  assert.match(html,/実際の入荷時刻や在庫ではありません/);
+  const legacy=fs.readFileSync(path.join(root,"city",path.basename(path.dirname(f)),"index.html"),"utf8");
+  assert.ok(!legacy.includes('id="regional-check-title"'));
+  assert.ok(legacy.includes("legacy-migration-start"));
+  assert.throws(()=>regionalPage(html,groups));
+ }
+ const blank=new Map([["テスト市",[{city:"テスト市",name:"<test>",facility:'<unsafe&"x">'}]]]);
+ const sample='<head><title>original</title><meta name="description" content="original"></head><body><h1>テスト市のガチャガチャ店舗</h1><section class="grid"></section></body>';
+ const result=regionalPage(sample,blank);
+ assert.ok(result.includes("&lt;unsafe&amp;&quot;x&quot;&gt;"));
+ assert.ok(!result.includes("<unsafe"));
+ assert.ok(result.includes("公式商品一覧へのリンクがある店舗は0件"));
+ assert.throws(()=>regionalPage(sample,new Map()));
+});

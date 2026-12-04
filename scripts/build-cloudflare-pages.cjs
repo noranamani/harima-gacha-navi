@@ -4,6 +4,7 @@ const fs=require("node:fs"),path=require("node:path");
 const root=path.resolve(__dirname,".."),out=path.join(root,"dist-cloudflare");
 const {execFileSync}=require("node:child_process");
 const {writeGuides,nav}=require("./cloudflare-editorial-guides.cjs");
+const {readCityCatalog,regionalPage}=require("./cloudflare-city-seo.cjs");
 const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
 const adConfig=readConfig(root);
 const {readAnalytics,addAnalytics,privacy:analyticsPrivacy}=require("./ga4.cjs");
@@ -15,6 +16,7 @@ fs.cpSync(path.join(root,"city"),path.join(out,"city"),{recursive:true});
 // Production Pages URLs are self-canonical; GitHub Pages stays available.
 const production=!process.argv.includes("--preview");
 const measurementId=production?readAnalytics(root):null;
+const cityCatalog=production?readCityCatalog(root):null;
 // Carry over the existing owner-issued Search Console file, unchanged.
 // Keep it out of preview builds and the list of canonical content pages.
 if(production)fs.copyFileSync(path.join(root,"google9f147e00b9e052c3.html"),path.join(out,"google9f147e00b9e052c3.html"));
@@ -30,6 +32,7 @@ for(const file of paths){
  html=html.replace(/<!-- legacy-migration-start -->[\s\S]*?<!-- legacy-migration-end -->/g,"");
  if(!/<link rel="canonical" href="[^"]+">/.test(html))throw Error("Missing canonical: "+file);
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
+ if(production&&file.startsWith("city/"))html=regionalPage(html,cityCatalog);
  // Add editorial navigation without changing the old GitHub Pages source.
  if(file==="index.html"||file==="guide.html")html=html.replace("</main>",nav()+"</main>");
  // Put the primary destination above the filters, not below the store cards.

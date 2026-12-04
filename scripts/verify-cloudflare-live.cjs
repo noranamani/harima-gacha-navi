@@ -71,7 +71,15 @@ const get=async url=>{
    const id=readAnalytics(path.resolve(__dirname,".."));
    const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
    assert.ok(urls.length>=1&&urls.every(u=>u.startsWith(base)));
-   for(const url of urls){assertAnalytics(url===base?html:await (await get(url)).text(),id);}
+   for(const url of urls){
+    const page=url===base?html:await (await get(url)).text();
+    assertAnalytics(page,id);
+    if(/^https:\/\/harima-gacha-navi\.pages\.dev\/city\/[a-z0-9-]+\/$/.test(url)){
+     assert.match(page,/id="regional-check-title"/,url+" regional guide missing");
+     assert.match(page,/id="area-stores"/,url+" regional store list missing");
+     assert.ok(page.includes('href="../../gacha-new-item-guide.html"'),url+" guide link missing");
+    }
+   }
    console.log("GA4_PUBLIC_TAG_VERIFIED",id,urls.length,"pages");
   }else console.log("GA4_PR_CHECK: unpublished tags verified by build tests");
  }
