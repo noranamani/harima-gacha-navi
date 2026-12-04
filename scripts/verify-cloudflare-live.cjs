@@ -65,12 +65,15 @@ const get=async url=>{
   const map=await (await get(base+"sitemap.xml")).text();
   assert.ok(map.includes(base+"city/kobe-nishi/")&&!map.includes("github.io"),"Production sitemap not deployed");
   for(const file of GUIDE_FILES)assert.ok(map.includes(base+file.replace(/\.html$/,"")),file+" missing from sitemap");
+  // A PR verifies the existing production deployment, not its unpublished tag.
   // Read HTML only: never execute Google tags or send synthetic analytics events.
-  const id=readAnalytics(path.resolve(__dirname,".."));
-  const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
-  assert.ok(urls.length>=1&&urls.every(u=>u.startsWith(base)));
-  for(const url of urls){assertAnalytics(url===base?html:await (await get(url)).text(),id);}
-  console.log("GA4_PUBLIC_TAG_VERIFIED",id,urls.length,"pages");
+  if(!process.argv.includes("--skip-ga4")){
+   const id=readAnalytics(path.resolve(__dirname,".."));
+   const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
+   assert.ok(urls.length>=1&&urls.every(u=>u.startsWith(base)));
+   for(const url of urls){assertAnalytics(url===base?html:await (await get(url)).text(),id);}
+   console.log("GA4_PUBLIC_TAG_VERIFIED",id,urls.length,"pages");
+  }else console.log("GA4_PR_CHECK: unpublished tags verified by build tests");
  }
  console.log("Cloudflare public read-only verification passed");
 })().catch(e=>{console.error(e.message);process.exitCode=1;});
