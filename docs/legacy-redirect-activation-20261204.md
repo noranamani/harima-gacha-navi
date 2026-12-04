@@ -1,0 +1,3 @@
+# 2026-12-04 旧URLからの誘導とデータ更新を分離
+ユーザー承認の新方針：noteの週次投稿・Search Console・翌日までの待機を必須条件にしない。すでにCloudflareで本番稼働しているガチャを独立して移行。
+旧GitHub PagesのHTMLにだけ、Cloudflareビルドが既に取り除く legacy-migration マーカー内の即時meta refresh・固定URL JS転送（検索条件/ハッシュ保持）を追加する。地域生成にも同じ処理を含める。すべての新URLを実HTTPで確認し、Cloudflareの生成結果から全転送が除去されるCIを通してからマージ。旧公開JSON/Google所有権ファイルはmain上の現行配信を維持し、外部利用者の互換性を保つ。Pages設定変更なし、巡回とnote変更なし。旧HTMLの転送を確認後、必要に応じて静的転送専用ブランチへ移し不要な旧Pagesデプロイを削減する。データ互換性が必要な限り旧JSON更新は維持。お気に入りは別オリジンのlocalStorageで自動移行されない。問題があれば通常revertで旧HTMLを復元し、地域生成も元に戻す。
