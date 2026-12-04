@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/build-cloudflare-pages.cjs'
+      - 'scripts/cloudflare-editorial-guides.cjs'
+      - 'scripts/adsense-preparation.cjs'
+      - 'config/adsense.json'
       - 'scripts/verify-cloudflare-live.cjs'
       - '.github/workflows/verify-cloudflare-live.yml'
   workflow_dispatch:

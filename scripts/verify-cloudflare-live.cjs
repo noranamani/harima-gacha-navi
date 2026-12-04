@@ -1,6 +1,9 @@
 "use strict";
 // Read-only public endpoint verification. No Cloudflare credentials.
 const assert=require("node:assert/strict");
+const path=require("node:path");
+const {GUIDE_FILES}=require("./cloudflare-editorial-guides.cjs");
+const {readConfig,metaTag,adsTxt}=require("./adsense-preparation.cjs");
 const base="https://harima-gacha-navi.pages.dev/";
 const raw="https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/";
 const get=async url=>{
@@ -38,8 +41,24 @@ const get=async url=>{
   assert.ok(html.includes('rel="canonical" href="'+base+'"'),"Production canonical not deployed");
   assert.match(html,/privacy\.html/);
   for(const p of ["guide","about","privacy"])await get(base+p);
+  for(const file of GUIDE_FILES){
+   const slug=file.replace(/\.html$/,"");
+   assert.ok(html.includes('href="'+file+'"'),file+" missing from home");
+   const guide=await (await get(base+slug)).text();
+   assert.ok(guide.includes('rel="canonical" href="'+base+slug+'"'),file+" canonical mismatch");
+   assert.match(guide,/掲載情報の根拠/);
+  }
+  const config=readConfig(path.resolve(__dirname,".."));
+  if(config.mode==="verification"){
+   assert.ok(html.includes(metaTag(config)),"AdSense ownership meta not published");
+   const ads=await get(base+"ads.txt");
+   assert.match(ads.headers.get("content-type")||"",/^text\/plain/i);
+   assert.equal((await ads.text()).trim(),adsTxt(config).trim());
+  }else assert.doesNotMatch(html,/name="google-adsense-account"/);
+  assert.doesNotMatch(html,/adsbygoogle|googlesyndication/);
   const map=await (await get(base+"sitemap.xml")).text();
   assert.ok(map.includes(base+"city/kobe-nishi/")&&!map.includes("github.io"),"Production sitemap not deployed");
+  for(const file of GUIDE_FILES)assert.ok(map.includes(base+file.replace(/\.html$/,"")),file+" missing from sitemap");
  }
  console.log("Cloudflare public read-only verification passed");
 })().catch(e=>{console.error(e.message);process.exitCode=1;});

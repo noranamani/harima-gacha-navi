@@ -25,3 +25,45 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.deepEqual(redirects,["page-status.json","product-links-history.json"].map(f=>"/data/"+f+" https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/"+f+" 302"));
 
 });
+
+const {GUIDE_FILES}=require("./cloudflare-editorial-guides.cjs");
+const {validateConfig,metaTag,adsTxt,applyVerification,readConfig}=require("./adsense-preparation.cjs");
+test("Disabled build has editorial pages, live links and no ad traffic or fabricated ads.txt",()=>{
+ const out=path.join(root,"dist-cloudflare");
+ const home=fs.readFileSync(path.join(out,"index.html"),"utf8");
+ const map=fs.readFileSync(path.join(out,"sitemap.xml"),"utf8");
+ for(const file of GUIDE_FILES){
+  const html=fs.readFileSync(path.join(out,file),"utf8");
+  assert.ok(home.includes('href="'+file+'"'));
+  assert.ok(map.includes("https://harima-gacha-navi.pages.dev/"+file.replace(/\.html$/,"")));
+  assert.match(html,/<h1>[^<]+<\/h1>/);assert.match(html,/掲載情報の根拠/);
+  assert.ok(html.includes("privacy.html"));assert.doesNotMatch(html,/adsbygoogle|googlesyndication/);
+ }
+ assert.match(fs.readFileSync(path.join(out,GUIDE_FILES[0]),"utf8"),/神戸市西区/);
+ assert.match(fs.readFileSync(path.join(out,GUIDE_FILES[1]),"utf8"),/CAPSULE POP 加古川店/);
+ assert.match(fs.readFileSync(path.join(out,GUIDE_FILES[2]),"utf8"),/8時間/);
+ assert.doesNotMatch(home,/adsbygoogle|googlesyndication/);
+ const config=readConfig(root);
+ if(config.mode==="disabled"){
+  assert.equal(fs.existsSync(path.join(out,"ads.txt")),false);assert.doesNotMatch(home,/google-adsense-account/);
+ }else{
+  assert.ok(home.includes(metaTag(config)));assert.equal(fs.readFileSync(path.join(out,"ads.txt"),"utf8"),adsTxt(config));
+ }
+ assert.doesNotMatch(fs.readFileSync(path.join(root,"index.html"),"utf8"),/google-adsense-account|gacha-area-guide\.html/);
+ assert.equal(fs.existsSync(path.join(root,"ads.txt")),false);
+});
+test("AdSense verification is production-only, account-bound and no ad script is emitted",()=>{
+ const temp=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"gacha-ad-verify-"));
+ const home=path.join(temp,"index.html"),plain="<html><head></head><body>fixture</body></html>";
+ const config={mode:"verification",publisherId:"pub-1234567890123456"}; // offline fixture only
+ try{
+  fs.writeFileSync(home,plain);
+  applyVerification({out:temp,production:false,config});
+  assert.equal(fs.readFileSync(home,"utf8"),plain);assert.equal(fs.existsSync(path.join(temp,"ads.txt")),false);
+  applyVerification({out:temp,production:true,config});
+  const html=fs.readFileSync(home,"utf8");
+  assert.ok(html.includes(metaTag(config)));assert.doesNotMatch(html,/<script|googlesyndication/);
+  assert.equal(fs.readFileSync(path.join(temp,"ads.txt"),"utf8"),adsTxt(config));
+  for(const bad of [{mode:"live",publisherId:config.publisherId},{mode:"verification",publisherId:null},{mode:"verification",publisherId:"pub-0000000000000000"},{mode:"verification",publisherId:"pub-1234567890123456\nBAD"},{mode:"disabled",publisherId:config.publisherId},{...config,enableAds:true}])assert.throws(()=>validateConfig(bad));
+ }finally{fs.rmSync(temp,{recursive:true,force:true});}
+});
