@@ -8,6 +8,7 @@ on:
       - 'scripts/cloudflare-parallel.test.cjs'
       - 'scripts/build-legacy-redirects.cjs'
       - 'scripts/legacy-redirects.test.cjs'
+      - 'scripts/verify-legacy-targets.cjs'
       - 'scripts/cloudflare-editorial-guides.cjs'
       - 'scripts/adsense-preparation.cjs'
       - 'config/adsense.json'
@@ -134,3 +135,9 @@ jobs:
           test -f city/akashi/index.html
           grep -q 'TOYS SPOT PALO 明石2号店' city/akashi/index.html
           grep -q 'city/akashi/' sitemap.xml
+
+      - name: Verify every real Cloudflare destination before legacy redirect activation
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/activate-legacy-html-redirects-20261204'
+        run: |
+          node scripts/verify-cloudflare-live.cjs --production
+          node scripts/verify-legacy-targets.cjs

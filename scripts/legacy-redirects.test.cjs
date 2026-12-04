@@ -36,3 +36,17 @@ test("independent artifact requires every target canonical, preserves feeds and 
   assert.throws(()=>build(root,out,cloud),/Output must not exist/);
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });
+
+test("legacy source redirects and Cloudflare build strips redirects on every mapped page",()=>{
+ const root=path.resolve(__dirname,"..");
+ const {execFileSync}=require("node:child_process");
+ execFileSync(process.execPath,[path.join(root,"scripts/build-cloudflare-pages.cjs")],{cwd:root});
+ for(const name of pages(root)){
+  const old=fs.readFileSync(path.join(root,name),"utf8");
+  const next=fs.readFileSync(path.join(root,"dist-cloudflare",name),"utf8");
+  assert.ok(old.includes('content="0; url='+target(name)+'"'),name);
+  assert.ok(old.includes('location.search+location.hash'),name);
+  assert.ok(next.includes('rel="canonical" href="'+target(name)+'"'),name);
+  assert.doesNotMatch(next,/http-equiv="refresh"|location\.replace\(|legacy-migration-start/i,name);
+ }
+});
