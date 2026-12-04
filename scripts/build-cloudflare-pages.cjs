@@ -27,6 +27,16 @@ for(const file of paths){
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
  // Add editorial navigation without changing the old GitHub Pages source.
  if(file==="index.html"||file==="guide.html")html=html.replace("</main>",nav()+"</main>");
+ // Put the primary destination above the filters, not below the store cards.
+ if(file==="index.html"&&production){
+  const quick='<nav class="notice quick-nav" aria-label="ガチャ情報のショートカット"><h2>ガチャ情報を探す</h2>'+
+   '<div class="links"><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
+   '<a href="#area-directory">市町村別の店舗一覧</a><a href="gacha-new-item-guide.html">新着情報の見方</a></div>'+
+   '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p></nav>';
+  const start='<main class="wrap">';
+  if(!html.includes(start)||!html.includes('<section class="notice"><h2>市町村別の店舗一覧</h2>'))throw Error("Home navigation anchor missing");
+  html=html.replace(start,start+quick).replace('<section class="notice"><h2>市町村別の店舗一覧</h2>','<section class="notice" id="area-directory"><h2>市町村別の店舗一覧</h2>');
+ }
  // Contextual navigation for visitors, not a sitewide link network.
  if(file==="index.html"&&production){
   const related='<section class="notice" aria-labelledby="related-sites-title"><h2 id="related-sites-title">ガチャ探しと一緒に、おでかけの準備</h2>'+

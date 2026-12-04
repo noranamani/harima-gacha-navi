@@ -27,6 +27,12 @@ test("Cloudflare output includes city and product pages but not internal files o
  }
  assert.ok(home.includes('aria-labelledby="related-sites-title"'));
  assert.ok(home.includes("同じ運営者"));
+ const quick=home.indexOf('aria-label="ガチャ情報のショートカット"');
+ assert.ok(quick>0&&quick<home.indexOf('id="city"'));
+ assert.ok(home.includes('href="product-updates.html">新着ガチャ一覧（直近8時間）'));
+ assert.ok(home.includes('href="#area-directory"')&&home.includes('id="area-directory"'));
+ assert.ok(home.includes('href="gacha-new-item-guide.html">新着情報の見方'));
+ assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes('class="notice quick-nav"'));
  assert.match(fs.readFileSync(path.join(out,"robots.txt"),"utf8"),/harima-gacha-navi\.pages\.dev\/sitemap\.xml/);
  assert.equal(fs.existsSync(path.join(out,"_routes.json")),false);
  assert.equal(fs.existsSync(path.join(root,"functions/data/[file].js")),false);
