@@ -4,6 +4,7 @@ const assert=require("node:assert/strict");
 const path=require("node:path");
 const {GUIDE_FILES}=require("./cloudflare-editorial-guides.cjs");
 const {readConfig,metaTag,adsTxt}=require("./adsense-preparation.cjs");
+const {readAnalytics,assertAnalytics}=require("./ga4.cjs");
 const base="https://harima-gacha-navi.pages.dev/";
 const raw="https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/";
 const get=async url=>{
@@ -64,6 +65,15 @@ const get=async url=>{
   const map=await (await get(base+"sitemap.xml")).text();
   assert.ok(map.includes(base+"city/kobe-nishi/")&&!map.includes("github.io"),"Production sitemap not deployed");
   for(const file of GUIDE_FILES)assert.ok(map.includes(base+file.replace(/\.html$/,"")),file+" missing from sitemap");
+  // A PR verifies the existing production deployment, not its unpublished tag.
+  // Read HTML only: never execute Google tags or send synthetic analytics events.
+  if(!process.argv.includes("--skip-ga4")){
+   const id=readAnalytics(path.resolve(__dirname,".."));
+   const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
+   assert.ok(urls.length>=1&&urls.every(u=>u.startsWith(base)));
+   for(const url of urls){assertAnalytics(url===base?html:await (await get(url)).text(),id);}
+   console.log("GA4_PUBLIC_TAG_VERIFIED",id,urls.length,"pages");
+  }else console.log("GA4_PR_CHECK: unpublished tags verified by build tests");
  }
  console.log("Cloudflare public read-only verification passed");
 })().catch(e=>{console.error(e.message);process.exitCode=1;});

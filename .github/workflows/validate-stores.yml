@@ -12,6 +12,8 @@ on:
       - 'scripts/cloudflare-editorial-guides.cjs'
       - 'scripts/adsense-preparation.cjs'
       - 'config/adsense.json'
+      - 'config/analytics.json'
+      - 'scripts/ga4.cjs'
       - 'functions/**'
       - 'scripts/generate-city-pages.cjs'
       - '.github/workflows/validate-stores.yml'
