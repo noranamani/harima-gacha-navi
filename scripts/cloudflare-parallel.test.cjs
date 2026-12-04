@@ -18,6 +18,15 @@ test("Cloudflare output includes city and product pages but not internal files o
  const sitemap=fs.readFileSync(path.join(out,"sitemap.xml"),"utf8");
  assert.ok(sitemap.includes("https://harima-gacha-navi.pages.dev/guide"));
  assert.ok(!sitemap.includes("github.io"));
+ const home=fs.readFileSync(path.join(out,"index.html"),"utf8");
+ for(const url of ["https://harima-yorimichi.pages.dev/","https://noranamani-gadget-deals.pages.dev/"]){
+  assert.equal(home.split('href="'+url+'"').length-1,1);
+  assert.ok(!sitemap.includes(url));
+  assert.ok(!fs.readFileSync(path.join(out,"city/kobe-nishi/index.html"),"utf8").includes(url));
+  assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes(url));
+ }
+ assert.ok(home.includes('aria-labelledby="related-sites-title"'));
+ assert.ok(home.includes("同じ運営者"));
  assert.match(fs.readFileSync(path.join(out,"robots.txt"),"utf8"),/harima-gacha-navi\.pages\.dev\/sitemap\.xml/);
  assert.equal(fs.existsSync(path.join(out,"_routes.json")),false);
  assert.equal(fs.existsSync(path.join(root,"functions/data/[file].js")),false);

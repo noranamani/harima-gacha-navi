@@ -27,6 +27,14 @@ for(const file of paths){
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
  // Add editorial navigation without changing the old GitHub Pages source.
  if(file==="index.html"||file==="guide.html")html=html.replace("</main>",nav()+"</main>");
+ // Contextual navigation for visitors, not a sitewide link network.
+ if(file==="index.html"&&production){
+  const related='<section class="notice" aria-labelledby="related-sites-title"><h2 id="related-sites-title">ガチャ探しと一緒に、おでかけの準備</h2>'+
+   '<p>同じ運営者の無料情報サイトです。</p><ul>'+
+   '<li><a href="https://harima-yorimichi.pages.dev/">はりまよりみち</a>：播磨の公園や立ち寄り先、家族旅行の情報。</li>'+
+   '<li><a href="https://noranamani-gadget-deals.pages.dev/">ガジェット比較サイト</a>：外出・車移動に便利な充電器や車載用品の比較。</li></ul></section>';
+  html=html.replace("</main>",related+"</main>");
+ }
  if(file==="privacy.html")html=html.replace("<h2>外部リンク</h2>",'<h2>アクセス解析</h2><p>Cloudflare版では、サイト改善のためCloudflare Web Analyticsを有効にする場合があります。ページ閲覧数や表示性能等の統計を把握するもので、広告配信を開始するものではありません。詳細は<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflareのプライバシーポリシー</a>をご覧ください。</p><h2>外部リンク</h2>');
  // Leave all existing relative paths working; append visible navigation.
  const prefix=file.startsWith("city/")?"../../":"";
