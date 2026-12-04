@@ -3,6 +3,9 @@
 const fs=require("node:fs"),path=require("node:path");
 const root=path.resolve(__dirname,".."),out=path.join(root,"dist-cloudflare");
 const {execFileSync}=require("node:child_process");
+const {writeGuides,nav}=require("./cloudflare-editorial-guides.cjs");
+const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
+const adConfig=readConfig(root);
 execFileSync(process.execPath,[path.join(root,"scripts/generate-city-pages.cjs")],{cwd:root,stdio:"inherit"});
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 const files=["index.html","product-updates.html","guide.html","about.html","privacy.html","style.css","stores.js","app.js","favorites.js","store-card-gachas.js","city-gacha-cards.js","product-updates.js","recent-products.js","x-embed.js","timeline-board.js","robots.txt","sitemap.xml"];
@@ -14,6 +17,7 @@ const oldBase="https://noranamani.github.io/harima-gacha-navi/",base=production?
 const cityDirs=fs.readdirSync(path.join(out,"city"),{withFileTypes:true}).filter(d=>d.isDirectory()&&fs.existsSync(path.join(out,"city",d.name,"index.html"))).map(d=>d.name);
 const paths=["index.html","product-updates.html","guide.html","about.html","privacy.html",...cityDirs.map(d=>"city/"+d+"/index.html")];
 const urls=[];
+paths.push(...writeGuides(root,out,base));
 for(const file of paths){
  const suffix=file==="index.html"?"":file.endsWith("/index.html")?file.slice(0,-"index.html".length):file.replace(/\.html$/,"");
  const url=base+(production?suffix:(file.endsWith(".html")&&!file.endsWith("index.html")?file:suffix));urls.push(url);
@@ -21,11 +25,16 @@ for(const file of paths){
  html=html.replace(/<!-- legacy-migration-start -->[\s\S]*?<!-- legacy-migration-end -->/g,"");
  if(!/<link rel="canonical" href="[^"]+">/.test(html))throw Error("Missing canonical: "+file);
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
+ // Add editorial navigation without changing the old GitHub Pages source.
+ if(file==="index.html"||file==="guide.html")html=html.replace("</main>",nav()+"</main>");
+ if(file==="privacy.html")html=html.replace("<h2>外部リンク</h2>",'<h2>アクセス解析</h2><p>Cloudflare版では、サイト改善のためCloudflare Web Analyticsを有効にする場合があります。ページ閲覧数や表示性能等の統計を把握するもので、広告配信を開始するものではありません。詳細は<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflareのプライバシーポリシー</a>をご覧ください。</p><h2>外部リンク</h2>');
  // Leave all existing relative paths working; append visible navigation.
  const prefix=file.startsWith("city/")?"../../":"";
  if(!html.includes('href="'+prefix+'privacy.html"'))html=html.replace("</footer>",'<div class="wrap"><a href="'+prefix+'guide.html">使い方</a> · <a href="'+prefix+'about.html">運営・お問い合わせ</a> · <a href="'+prefix+'privacy.html">プライバシーポリシー</a></div></footer>');
  fs.writeFileSync(p,html);
 }
+applyVerification({out,production,config:adConfig});
+fs.appendFileSync(path.join(out,"style.css"),"\n.editorial-table-wrap{overflow-x:auto}.editorial-table{border-collapse:collapse;width:100%;font-size:.95rem}.editorial-table th,.editorial-table td{padding:10px 12px;border-bottom:1px solid #dce5f1;text-align:left;vertical-align:top}.editorial-table thead{background:#eef3fa}.editorial-guides li,.notice li{line-height:1.8;margin-bottom:6px}\n");
 fs.writeFileSync(path.join(out,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join("\n")+'\n</urlset>\n');
 // Redirect only the two public JSON endpoints. No server-side fetch or Functions.
 const raw="https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/";
