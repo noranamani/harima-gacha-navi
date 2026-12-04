@@ -9,6 +9,11 @@ on:
       - 'config/adsense.json'
       - 'scripts/verify-cloudflare-live.cjs'
       - '.github/workflows/verify-cloudflare-live.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/verify-legacy-live.cjs'
+      - '.github/workflows/verify-cloudflare-live.yml'
   workflow_dispatch:
     inputs:
       production:
@@ -49,3 +54,8 @@ jobs:
       - name: Verify production SEO and public pages
         if: inputs.production == true
         run: node scripts/verify-cloudflare-live.cjs --production
+
+      - name: Verify all public legacy redirects and JSON compatibility
+        run: |
+          node scripts/verify-legacy-targets.cjs
+          node scripts/verify-legacy-live.cjs
