@@ -6,6 +6,8 @@ on:
       - 'stores.js'
       - 'scripts/build-cloudflare-pages.cjs'
       - 'scripts/cloudflare-parallel.test.cjs'
+      - 'scripts/build-legacy-redirects.cjs'
+      - 'scripts/legacy-redirects.test.cjs'
       - 'scripts/cloudflare-editorial-guides.cjs'
       - 'scripts/adsense-preparation.cjs'
       - 'config/adsense.json'
@@ -107,6 +109,7 @@ jobs:
           node --test scripts/page-monitor-audit.test.cjs
           node --test cloudflare/gacha-wakeup.test.mjs
           node --test scripts/cloudflare-parallel.test.cjs
+          node --test scripts/legacy-redirects.test.cjs
           node - <<'NODE'
           const fs=require('node:fs'),vm=require('node:vm');
           const ctx={window:{}};
