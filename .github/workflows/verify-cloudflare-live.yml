@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/build-cloudflare-pages.cjs'
       - 'scripts/cloudflare-editorial-guides.cjs'
+      - 'scripts/cloudflare-city-seo.cjs'
       - 'scripts/adsense-preparation.cjs'
       - 'config/adsense.json'
       - 'config/analytics.json'
