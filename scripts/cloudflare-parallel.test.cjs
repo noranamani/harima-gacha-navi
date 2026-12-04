@@ -1,10 +1,14 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{execFileSync}=require("node:child_process");
 const root=path.resolve(__dirname,"..");
+const {readAnalytics,tag,addAnalytics,assertAnalytics}=require("./ga4.cjs");
+const gaId=readAnalytics(root);
+function htmlFiles(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(d=>d.isDirectory()?htmlFiles(path.join(dir,d.name)):d.name.endsWith(".html")?[path.join(dir,d.name)]:[]);}
 test("Cloudflare output includes city and product pages but not internal files or stale JSON",()=>{
  execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs","--preview"],{cwd:root});
  assert.match(fs.readFileSync(path.join(root,"dist-cloudflare/_headers"),"utf8"),/^\/\*\n/);
  assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","google9f147e00b9e052c3.html")),false);
+ for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/googletagmanager\.com\/gtag\/js|G-2LVGFMJ17Z/);
  execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs"],{cwd:root});
  const out=path.join(root,"dist-cloudflare");
  for(const f of ["index.html","city/kobe-nishi/index.html","product-updates.html","stores.js","app.js","sitemap.xml","guide.html","about.html","privacy.html"])assert.ok(fs.existsSync(path.join(out,f)),f);
@@ -17,6 +21,13 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.match(fs.readFileSync(path.join(out,"index.html"),"utf8"),/href="privacy.html"/);
  assert.ok(!fs.readFileSync(path.join(out,"index.html"),"utf8").includes("legacy-migration-start"));
  const sitemap=fs.readFileSync(path.join(out,"sitemap.xml"),"utf8");
+ assert.equal(gaId,"G-2LVGFMJ17Z");
+ const pages=htmlFiles(out).filter(f=>!f.endsWith("google9f147e00b9e052c3.html"));
+ assert.equal(pages.length,(sitemap.match(/<loc>/g)||[]).length);
+ for(const f of pages){assertAnalytics(fs.readFileSync(f,"utf8"),gaId);}
+ assert.doesNotMatch(fs.readFileSync(path.join(root,"index.html"),"utf8"),/googletagmanager\.com\/gtag\/js/);
+ assert.match(fs.readFileSync(path.join(out,"privacy.html"),"utf8"),/Google Analytics 4/);
+ assert.match(fs.readFileSync(path.join(out,"privacy.html"),"utf8"),/オプトアウトアドオン/);
  assert.ok(sitemap.includes("https://harima-gacha-navi.pages.dev/guide"));
  assert.ok(!sitemap.includes("github.io"));
  assert.deepEqual(fs.readFileSync(path.join(out,"google9f147e00b9e052c3.html")),fs.readFileSync(path.join(root,"google9f147e00b9e052c3.html")));
@@ -84,4 +95,13 @@ test("AdSense verification is production-only, account-bound and no ad script is
   assert.equal(fs.readFileSync(path.join(temp,"ads.txt"),"utf8"),adsTxt(config));
   for(const bad of [{mode:"live",publisherId:config.publisherId},{mode:"verification",publisherId:null},{mode:"verification",publisherId:"pub-0000000000000000"},{mode:"verification",publisherId:"pub-1234567890123456\nBAD"},{mode:"disabled",publisherId:config.publisherId},{...config,enableAds:true}])assert.throws(()=>validateConfig(bad));
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
+});
+
+test("GA4 config is evaluated once and does not enable advertising features",()=>{
+ const vm=require("node:vm"),ctx={window:{}};ctx.window=ctx;vm.createContext(ctx);
+ const inline=tag(gaId).match(/<script>\n([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,ctx);
+ const calls=Array.from(ctx.dataLayer,x=>Array.from(x));
+ assert.equal(calls.length,2);assert.equal(calls[1][0],"config");assert.equal(calls[1][1],gaId);
+ assert.equal(calls[1][2].allow_google_signals,false);assert.equal(calls[1][2].allow_ad_personalization_signals,false);
+ assert.throws(()=>tag("G-<script>"));assert.throws(()=>addAnalytics("<head>"+tag(gaId)+"</head>",gaId));
 });

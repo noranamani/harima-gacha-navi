@@ -6,6 +6,7 @@ const {execFileSync}=require("node:child_process");
 const {writeGuides,nav}=require("./cloudflare-editorial-guides.cjs");
 const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
 const adConfig=readConfig(root);
+const {readAnalytics,addAnalytics,privacy:analyticsPrivacy}=require("./ga4.cjs");
 execFileSync(process.execPath,[path.join(root,"scripts/generate-city-pages.cjs")],{cwd:root,stdio:"inherit"});
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 const files=["index.html","product-updates.html","guide.html","about.html","privacy.html","style.css","stores.js","app.js","favorites.js","store-card-gachas.js","city-gacha-cards.js","product-updates.js","recent-products.js","x-embed.js","timeline-board.js","robots.txt","sitemap.xml"];
@@ -13,6 +14,7 @@ for(const file of files)fs.copyFileSync(path.join(root,file),path.join(out,file)
 fs.cpSync(path.join(root,"city"),path.join(out,"city"),{recursive:true});
 // Production Pages URLs are self-canonical; GitHub Pages stays available.
 const production=!process.argv.includes("--preview");
+const measurementId=production?readAnalytics(root):null;
 // Carry over the existing owner-issued Search Console file, unchanged.
 // Keep it out of preview builds and the list of canonical content pages.
 if(production)fs.copyFileSync(path.join(root,"google9f147e00b9e052c3.html"),path.join(out,"google9f147e00b9e052c3.html"));
@@ -52,6 +54,10 @@ for(const file of paths){
  // Leave all existing relative paths working; append visible navigation.
  const prefix=file.startsWith("city/")?"../../":"";
  if(!html.includes('href="'+prefix+'privacy.html"'))html=html.replace("</footer>",'<div class="wrap"><a href="'+prefix+'guide.html">使い方</a> · <a href="'+prefix+'about.html">運営・お問い合わせ</a> · <a href="'+prefix+'privacy.html">プライバシーポリシー</a></div></footer>');
+ if(production){
+  if(file==="privacy.html")html=html.replace("<h2>外部リンク</h2>",analyticsPrivacy+"<h2>外部リンク</h2>");
+  html=addAnalytics(html,measurementId);
+ }
  fs.writeFileSync(p,html);
 }
 applyVerification({out,production,config:adConfig});
