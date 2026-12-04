@@ -4,6 +4,7 @@ const root=path.resolve(__dirname,"..");
 test("Cloudflare output includes city and product pages but not internal files or stale JSON",()=>{
  execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs","--preview"],{cwd:root});
  assert.match(fs.readFileSync(path.join(root,"dist-cloudflare/_headers"),"utf8"),/^\/\*\n/);
+ assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","google9f147e00b9e052c3.html")),false);
  execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs"],{cwd:root});
  const out=path.join(root,"dist-cloudflare");
  for(const f of ["index.html","city/kobe-nishi/index.html","product-updates.html","stores.js","app.js","sitemap.xml","guide.html","about.html","privacy.html"])assert.ok(fs.existsSync(path.join(out,f)),f);
@@ -18,6 +19,8 @@ test("Cloudflare output includes city and product pages but not internal files o
  const sitemap=fs.readFileSync(path.join(out,"sitemap.xml"),"utf8");
  assert.ok(sitemap.includes("https://harima-gacha-navi.pages.dev/guide"));
  assert.ok(!sitemap.includes("github.io"));
+ assert.deepEqual(fs.readFileSync(path.join(out,"google9f147e00b9e052c3.html")),fs.readFileSync(path.join(root,"google9f147e00b9e052c3.html")));
+ assert.ok(!sitemap.includes("google9f147e00b9e052c3.html"));
  const home=fs.readFileSync(path.join(out,"index.html"),"utf8");
  for(const url of ["https://harima-yorimichi.pages.dev/","https://noranamani-gadget-deals.pages.dev/"]){
   assert.equal(home.split('href="'+url+'"').length-1,1);

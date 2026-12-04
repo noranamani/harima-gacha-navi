@@ -56,6 +56,11 @@ const get=async url=>{
    assert.equal((await ads.text()).trim(),adsTxt(config).trim());
   }else assert.doesNotMatch(html,/name="google-adsense-account"/);
   assert.doesNotMatch(html,/adsbygoogle|googlesyndication/);
+  const ownershipFile="google9f147e00b9e052c3.html";
+  const ownership=await get(base+ownershipFile);
+  assert.equal(new URL(ownership.url).origin,new URL(base).origin,"Search Console verification redirected outside production");
+  assert.equal((await ownership.text()).trim(),require("node:fs").readFileSync(path.join(__dirname,"..",ownershipFile),"utf8").trim(),"Search Console file not yet deployed");
+  console.log("SEARCH_CONSOLE_FILE_READY",ownership.status,ownership.url);
   const map=await (await get(base+"sitemap.xml")).text();
   assert.ok(map.includes(base+"city/kobe-nishi/")&&!map.includes("github.io"),"Production sitemap not deployed");
   for(const file of GUIDE_FILES)assert.ok(map.includes(base+file.replace(/\.html$/,"")),file+" missing from sitemap");

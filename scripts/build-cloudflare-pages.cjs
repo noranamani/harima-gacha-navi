@@ -13,6 +13,9 @@ for(const file of files)fs.copyFileSync(path.join(root,file),path.join(out,file)
 fs.cpSync(path.join(root,"city"),path.join(out,"city"),{recursive:true});
 // Production Pages URLs are self-canonical; GitHub Pages stays available.
 const production=!process.argv.includes("--preview");
+// Carry over the existing owner-issued Search Console file, unchanged.
+// Keep it out of preview builds and the list of canonical content pages.
+if(production)fs.copyFileSync(path.join(root,"google9f147e00b9e052c3.html"),path.join(out,"google9f147e00b9e052c3.html"));
 const oldBase="https://noranamani.github.io/harima-gacha-navi/",base=production?"https://harima-gacha-navi.pages.dev/":oldBase;
 const cityDirs=fs.readdirSync(path.join(out,"city"),{withFileTypes:true}).filter(d=>d.isDirectory()&&fs.existsSync(path.join(out,"city",d.name,"index.html"))).map(d=>d.name);
 const paths=["index.html","product-updates.html","guide.html","about.html","privacy.html",...cityDirs.map(d=>"city/"+d+"/index.html")];
