@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T11:23:39.925Z",
+  "updatedAt": "2026-12-05T11:38:40.201Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -224,10 +224,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118206602"
         },
         {
-          "name": "ソニック ドットフィギュア めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769888434"
-        },
-        {
           "name": "おジャ魔女どれみ めじるしアクセサリー ポロンタップver.2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769968518"
         },
@@ -240,10 +236,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995224"
         },
         {
-          "name": "JRはたらく電車 カラフルマルチチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770026610"
-        },
-        {
           "name": "逆転裁判 つまんでつなげてますこっと",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770026788"
         },
@@ -254,6 +246,14 @@
         {
           "name": "いちご100％ Comics Charm Collection02",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027587"
+        },
+        {
+          "name": "マクロスF(フロンティア) ミニCDコレクション2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027648"
+        },
+        {
+          "name": "【CAP'in GALLERY】クマども FIGURE COLLECTION",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770054583"
         }
       ]
     },
@@ -289,10 +289,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118197078"
         },
         {
-          "name": "テレタビーズ カラふるリングチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118198433"
-        },
-        {
           "name": "beco+81 ライトマスコット",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118198471"
         },
@@ -307,10 +303,6 @@
         {
           "name": "MINECRAFT ミニチュアパッケージチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769891229"
-        },
-        {
-          "name": "パチンコ魂 SANYO サウンドコレクション",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769910876"
         },
         {
           "name": "おジャ魔女どれみ めじるしアクセサリー ポロンタップver.2",
@@ -339,6 +331,14 @@
         {
           "name": "【CAP'in GALLERY】SANRIO CHARACTERS Sugar & Spice",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770054699"
+        },
+        {
+          "name": "カードキャプターさくら 桜マスコットチャーム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770054866"
+        },
+        {
+          "name": "ドラゴンボール S.H.Figuarts Miniature Collection3",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770055436"
         }
       ]
     },
@@ -548,6 +548,18 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770081763"
         },
         {
+          "name": "aespa ぷくっとリング",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186485"
+        },
+        {
+          "name": "ジュエルペット キラキラミラー風コレクション",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186904"
+        },
+        {
+          "name": "モンチッチ ふわふわカラともマスコット",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770053920"
+        },
+        {
           "name": "アイドリッシュセブン ふわふわぬいバッジvol.1",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770056051"
         },
@@ -562,18 +574,6 @@
         {
           "name": "【フラットガシャポン】ゴジラ MOVIEクリアファイルコレクション",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141306"
-        },
-        {
-          "name": "aespa ぷくっとリング",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186485"
-        },
-        {
-          "name": "ジュエルペット キラキラミラー風コレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186904"
-        },
-        {
-          "name": "モンチッチ ふわふわカラともマスコット",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770053920"
         },
         {
           "name": "PLAVE めじるしアクセサリー",
