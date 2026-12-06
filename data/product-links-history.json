@@ -1,8 +1,15 @@
 {
   "schemaVersion": 1,
-  "lastComparedAt": "2026-12-06T04:23:38.359Z",
+  "lastComparedAt": "2026-12-06T04:38:32.535Z",
   "retentionDays": 30,
   "events": [
+    {
+      "detectedAt": "2026-12-06T04:38:32.535Z",
+      "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店",
+      "name": "＃ハッシュタグつける 葬送のフリーレン",
+      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095142",
+      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/"
+    },
     {
       "detectedAt": "2026-12-06T02:08:37.585Z",
       "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店",
@@ -1395,13 +1402,6 @@
       "name": "ニャンちゅう カラフルマルチチャーム",
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770081565",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/"
-    },
-    {
-      "detectedAt": "2026-11-30T04:38:48.057Z",
-      "store": "ガシャポンのデパート イトーヨーカドー明石店",
-      "name": "アイカツ！ ヘアコームコレクション",
-      "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118197078",
-      "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
     }
   ]
 }
