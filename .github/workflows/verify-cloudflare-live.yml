@@ -11,12 +11,19 @@ on:
       - 'config/analytics.json'
       - 'scripts/ga4.cjs'
       - 'scripts/verify-cloudflare-live.cjs'
+      - 'scripts/cloudflare-feed-audit.cjs'
+      - 'scripts/cloudflare-feed-audit.test.cjs'
       - '.github/workflows/verify-cloudflare-live.yml'
   pull_request:
     branches: [main]
     paths:
       - 'scripts/verify-legacy-live.cjs'
+      - 'scripts/verify-cloudflare-live.cjs'
+      - 'scripts/cloudflare-feed-audit.cjs'
+      - 'scripts/cloudflare-feed-audit.test.cjs'
       - '.github/workflows/verify-cloudflare-live.yml'
+  schedule:
+    - cron: '25 0 * * *' # 09:25 JST; read-only daily public verification
   workflow_dispatch:
     inputs:
       production:
@@ -34,6 +41,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Offline public feed comparison regression
+        run: node --test scripts/cloudflare-feed-audit.test.cjs
       - name: Diagnose public endpoint responses
         run: |
           node --input-type=module <<'JS'

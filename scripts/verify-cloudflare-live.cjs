@@ -5,6 +5,7 @@ const path=require("node:path");
 const {GUIDE_FILES}=require("./cloudflare-editorial-guides.cjs");
 const {readConfig,metaTag,adsTxt}=require("./adsense-preparation.cjs");
 const {readAnalytics,assertAnalytics}=require("./ga4.cjs");
+const {compareFeed}=require("./cloudflare-feed-audit.cjs");
 const base="https://harima-gacha-navi.pages.dev/";
 const raw="https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/";
 const get=async url=>{
@@ -19,7 +20,7 @@ const get=async url=>{
  const city=await get(base+"city/kobe-nishi/");
  assert.match(await city.text(),/神戸市西区/);
  for(const [name,key] of [["page-status.json","lastCheckedAt"],["product-links-history.json","lastComparedAt"]]){
-  const source=await (await get(raw+name)).json();
+  let source=await (await get(raw+name)).json();
   const redirect=await fetch(base+"data/"+name,{redirect:"manual",signal:AbortSignal.timeout(20000)});
   assert.equal(redirect.status,302,name+" not served by static redirect");
   assert.equal(redirect.headers.get("location"),raw+name,name+" unexpected destination");
@@ -30,12 +31,15 @@ const get=async url=>{
   assert.equal(live.schemaVersion,1);
   assert.ok(name==="page-status.json"?live.pages&&typeof live.pages==="object":Array.isArray(live.events),name+" invalid structure");
 
-  const a=Date.parse(source[key]),b=Date.parse(live[key]);
-  assert.ok(Number.isFinite(a)&&Number.isFinite(b),name+" missing timestamp");
-  const lag=(a-b)/60000;
-  console.log(JSON.stringify({file:name,github:source[key],cloudflare:live[key],lagMinutes:lag}));
-  assert.ok(Math.abs(lag)<=20,name+" differs by more than one expected quarter-hour update plus margin");
-  assert.ok(Date.now()-b<60*60000,name+" live data older than 60 minutes");
+  let result=compareFeed(name,key,source,live);
+  // If a normal commit lands during the observation, re-read the source once.
+  // Never mistake a merely close timestamp for a verified generation.
+  if(result.status==="GENERATION_CHANGED_RETRY"){
+   source=await (await get(raw+name)).json();
+   result=compareFeed(name,key,source,live);
+  }
+  console.log(JSON.stringify({file:name,github:source[key],cloudflare:live[key],...result}));
+  assert.equal(result.status,"EXACT_MATCH",name+" generation changed; retry verification");
  }
  if(production){
   assert.ok(!/noindex/i.test(main.headers.get("x-robots-tag")||""),"Production noindex still enabled");
