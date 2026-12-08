@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T22:08:45.603Z",
+  "updatedAt": "2026-12-08T22:23:33.801Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -435,10 +435,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140972"
         },
         {
-          "name": "とっとこハム太郎 スイングマスコット～スペシャルカラーver.～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770149159"
-        },
-        {
           "name": "るかっぷミニチュアコレクション 銀魂",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4535123852138"
         },
@@ -509,6 +505,10 @@
         {
           "name": "機動戦士ガンダム CAPSULE INDEX 04",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995729"
+        },
+        {
+          "name": "逆転裁判 つまんでつなげてますこっと",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770026788"
         }
       ]
     },
@@ -580,16 +580,16 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130454"
         },
         {
+          "name": "パペットスンスン パッケージミニチュアチャーム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582769927140"
+        },
+        {
           "name": "PLAVE めじるしアクセサリー",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770067545"
         },
         {
           "name": "ほっぺちゃん ゆめかわキラキラチャーム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770070293"
-        },
-        {
-          "name": "パペットスンスン パッケージミニチュアチャーム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582769927140"
         },
         {
           "name": "ハリー・ポッター アクリルスライド ミラーコレクション",
@@ -603,10 +603,6 @@
         {
           "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140972"
-        },
-        {
-          "name": "とっとこハム太郎 スイングマスコット～スペシャルカラーver.～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770149159"
         },
         {
           "name": "るかっぷミニチュアコレクション 銀魂",
@@ -679,6 +675,10 @@
         {
           "name": "マクロスF(フロンティア) ミニCDコレクション2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027648"
+        },
+        {
+          "name": "【CAP'in GALLERY】クマども FIGURE COLLECTION",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770054583"
         }
       ]
     }
