@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T19:53:39.172Z",
+  "updatedAt": "2026-12-08T20:08:37.100Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -91,6 +91,10 @@
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
       "items": [
         {
+          "name": "さんりおきゃらくたぁず 和みの抹茶ふぃぎゅあ",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068368"
+        },
+        {
           "name": "ラブライブ！シリーズ15周年記念企画 ミニCDコレクション3",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068979"
         },
@@ -165,10 +169,6 @@
         {
           "name": "【CAP'in GALLERY】Mooney the Ghost by Koichi Yairi フィギュアコレクション",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770055559"
-        },
-        {
-          "name": "さんりおきゃらくたぁず 和みの抹茶ふぃぎゅあ",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068368"
         }
       ]
     },
@@ -435,6 +435,10 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140972"
         },
         {
+          "name": "さんりおきゃらくたぁず 和みの抹茶ふぃぎゅあ",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068368"
+        },
+        {
           "name": "ラブライブ！シリーズ15周年記念企画 ミニCDコレクション3",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068979"
         },
@@ -505,10 +509,6 @@
         {
           "name": "つめとぎにゃんこ",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185273"
-        },
-        {
-          "name": "アイカツ！ ヘアコームコレクション",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118197078"
         }
       ]
     },
