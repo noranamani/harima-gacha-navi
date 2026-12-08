@@ -94,3 +94,16 @@ test("unknown product history schema prevents suppression",()=>{
   next["data/product-links-history.json"].schemaVersion=2;
   assert.throws(()=>decision(old,next,future),/PRODUCT_HISTORY_INVALID/);
 });
+
+// Both writers share a concurrency group. Checkout must resolve the current
+// branch AFTER entering that group, not the stale triggering commit.
+require("node:test")("queued metadata writers resolve the current branch without force pushes",()=>{
+ const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+ for(const name of ["page-updates.yml","product-link-diff.yml"]){
+  const y=fs.readFileSync(path.join(__dirname,"../.github/workflows",name),"utf8");
+  assert.match(y,/group: harima-gacha-official-metadata/);
+  assert.match(y,/cancel-in-progress: false/);
+  assert.match(y,/uses: actions\/checkout@v4\s+with:\s+ref: \$\{\{ github\.ref \}\}/);
+  assert.doesNotMatch(y,/git push[^\n]*(--force|-f\b)/);
+ }
+});
