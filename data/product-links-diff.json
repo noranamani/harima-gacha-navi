@@ -1,38 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T07:53:35.895Z",
+  "updatedAt": "2026-12-09T08:08:38.215Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "サンリオキャラクターズ バレリーナめじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770054774"
-        }
-      ],
+      "added": [],
       "removedCount": 10
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "いきもの大図鑑アドバンス クワガタ03",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770076806"
-        },
-        {
-          "name": "サンリオキャラクターズ フロッキークリップ～ラテクマデザイン～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129175"
-        },
-        {
-          "name": "タコピーの原罪 めじるしアクセサリー ハッピーキラキラver.",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129786"
-        }
-      ],
+      "added": [],
       "removedCount": 11
     },
     {
@@ -61,7 +43,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 17
+      "removedCount": 16
     },
     {
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
@@ -75,7 +57,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 12
+      "removedCount": 10
     }
   ]
 }
