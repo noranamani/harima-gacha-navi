@@ -99,7 +99,7 @@ test("unknown product history schema prevents suppression",()=>{
 // branch AFTER entering that group, not the stale triggering commit.
 require("node:test")("queued metadata writers resolve the current branch without force pushes",()=>{
  const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
- for(const name of ["page-updates.yml","product-link-diff.yml"]){
+ for(const name of ["page-updates.yml","product-link-diff.yml","city-pages.yml"]){
   const y=fs.readFileSync(path.join(__dirname,"../.github/workflows",name),"utf8");
   assert.match(y,/group: harima-gacha-official-metadata/);
   assert.match(y,/cancel-in-progress: false/);
