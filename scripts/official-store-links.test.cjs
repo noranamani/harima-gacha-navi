@@ -13,10 +13,9 @@ const corrected=new Map([
  ["TOYS SPOT PALO 姫路大津店","https://www.fantasy.co.jp/shoplist/shop-5052031/"],
  ["TOYS SPOT PALO 明石店","https://www.fantasy.co.jp/shoplist/shop-5991031/"],
  ["TOYS SPOT PALO 姫路大津2号店","https://www.fantasy.co.jp/shoplist/shop-5052032/"],
- ["TOYS SPOT PALO 明石2号店","https://www.fantasy.co.jp/shoplist/shop-5991032/"],
  ["GiGOイオンモール姫路リバーシティー","https://www.gigo.co.jp/shops/a-himeji"],
 ]);
-test("Five 404-prone entries use the matching store operator URL",()=>{
+test("Four corrected entries use the matching store operator URL",()=>{
  const entries=stores();
  for(const [name,link] of corrected){
   const matches=entries.filter(s=>s.name===name);
@@ -38,4 +37,12 @@ test("Kobe Nishi has four distinct officially sourced stores",()=>{
  const rows=stores().filter(s=>s.city==="神戸市西区");
  assert.equal(rows.length,4);
  for(const s of rows){assert.ok(s.address.startsWith("兵庫県神戸市西区"));assert.equal(new URL(s.official).protocol,"https:");}
+});
+
+test("Retired Akashi 4F store is not listed; separate 3F store remains",()=>{
+ const entries=stores();
+ assert.ok(!entries.some(s=>s.name==="TOYS SPOT PALO 明石2号店"||s.official==="https://www.fantasy.co.jp/shoplist/shop-5991032/"));
+ const active=entries.filter(s=>s.name==="TOYS SPOT PALO 明石店");
+ assert.equal(active.length,1);
+ assert.equal(active[0].official,"https://www.fantasy.co.jp/shoplist/shop-5991031/");
 });

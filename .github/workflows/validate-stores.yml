@@ -135,7 +135,8 @@ jobs:
           grep -q 'store-card-gachas.js' city/kakogawa/index.html
           grep -q 'city-gacha-cards.js' city/kakogawa/index.html
           test -f city/akashi/index.html
-          grep -q 'TOYS SPOT PALO 明石2号店' city/akashi/index.html
+          grep -q 'data-store-name="TOYS SPOT PALO 明石店"' city/akashi/index.html
+          if grep -qE 'TOYS SPOT PALO 明石2号店|shop-5991032/' city/akashi/index.html; then exit 1; fi
           grep -q 'city/akashi/' sitemap.xml
 
       - name: Verify every real Cloudflare destination before legacy redirect activation

@@ -24,3 +24,9 @@
 - 高砂市・加古川市の追加候補店舗の公式アカウント対応関係
 
 **未確認の情報を自動更新済みと表示しない。**
+
+## 2026-12-10 店舗の掲載終了
+
+- 対象: TOYS SPOT PALO 明石2号店（イオン明石店4F、旧URL https://www.fantasy.co.jp/shoplist/shop-5991032/ ）。定期巡回で12月9日からHTTP 404が連続。2026-11-03の店頭営業終了掲示の現地報道と2026-11-30の閉店後の現地報道では最終営業日2026-11-24。イオン明石店の公式専門店一覧は3FのTOYS SPOT PALOのみを掲載（12月10日確認）。
+- 根拠: https://akashi-journal.com/openclose/toys-spot-palo-2-close/ ・ https://akashi-journal.com/openclose/toys-spot-palo-2-close-2/ ・ https://www.aeon.com/store/%E3%82%A4%E3%82%AA%E3%83%B3/%E3%82%A4%E3%82%AA%E3%83%B3%E6%98%8E%E7%9F%B3%E5%BA%97/shop_info/specialty_store/
+- 現在の店舗カタログ・地域ページ・案内記事から4Fの2号店のみ除外する。3Fの明石店（shop-5991031）は維持。定期巡回は現在のカタログから対象を再構築するため、次回の正常実行で旧URLの状態行を除去する。過去のGit履歴・商品観測履歴は変更せず、他の店舗・広告・計測・巡回間隔は変更しない。第三者記事の画像や本文は転載しない。
