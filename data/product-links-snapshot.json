@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T03:08:42.313Z",
+  "updatedAt": "2026-12-10T03:38:40.865Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -184,10 +184,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070507"
         },
         {
-          "name": "サンリオキャラクターズ ミニチュアキャンディチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070729"
-        },
-        {
           "name": "たまごっち ブリスターパッケージコレクション2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071030"
         },
@@ -254,12 +250,20 @@
         {
           "name": "いちご100％ Comics Charm Collection02",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027587"
+        },
+        {
+          "name": "マクロスF(フロンティア) ミニCDコレクション2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027648"
         }
       ]
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
       "items": [
+        {
+          "name": "それいけ！アンパンマン アンパンマン DE おみせやさん☆5",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181442"
+        },
         {
           "name": "プリキュアオールスターズ なりきりプリキュアDX3～ファイトコレクション～",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070507"
@@ -307,10 +311,6 @@
         {
           "name": "mofusand 宇宙飛行士にゃん",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995224"
-        },
-        {
-          "name": "いちご100％ Comics Charm Collection02",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027587"
         },
         {
           "name": "【CAP'in GALLERY】クマども FIGURE COLLECTION",
@@ -576,16 +576,16 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130454"
         },
         {
+          "name": "ほっぺちゃん ゆめかわキラキラチャーム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770070293"
+        },
+        {
           "name": "パペットスンスン パッケージミニチュアチャーム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582769927140"
         },
         {
           "name": "PLAVE めじるしアクセサリー",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770067545"
-        },
-        {
-          "name": "ほっぺちゃん ゆめかわキラキラチャーム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770070293"
         },
         {
           "name": "ハリー・ポッター アクリルスライド ミラーコレクション",
