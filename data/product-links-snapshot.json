@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T06:23:39.359Z",
+  "updatedAt": "2026-12-11T06:38:40.890Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -103,10 +103,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181725"
         },
         {
-          "name": "東野圭吾 『ガリレオ』シリーズ ブックチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185099"
-        },
-        {
           "name": "つめとぎにゃんこ",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185273"
         },
@@ -169,6 +165,10 @@
         {
           "name": "マクロスF(フロンティア) ミニCDコレクション2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027648"
+        },
+        {
+          "name": "【CAP'in GALLERY】クマども FIGURE COLLECTION",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770054583"
         }
       ]
     },
