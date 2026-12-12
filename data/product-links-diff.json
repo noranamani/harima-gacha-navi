@@ -1,31 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T06:38:42.913Z",
+  "updatedAt": "2026-12-12T06:53:38.310Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "Polly Pocket™ ミニチュアチャーム3",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185174"
-        },
-        {
-          "name": "それいけ！アンパンマン ブロックラボスイング16",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770015324"
-        },
-        {
-          "name": "ONE PIECE 海のごちそうレストラン ダブルアクリルチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068900"
-        },
-        {
-          "name": "ペコちゃん お菓子のぬいぐるみクリップ",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
-        }
-      ],
-      "removedCount": 12
+      "added": [],
+      "removedCount": 10
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -38,13 +21,8 @@
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/akashi/item/",
       "initialBaseline": false,
-      "added": [
-        {
-          "name": "ONE PIECE 海のごちそうレストラン ダブルアクリルチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068900"
-        }
-      ],
-      "removedCount": 15
+      "added": [],
+      "removedCount": 14
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
