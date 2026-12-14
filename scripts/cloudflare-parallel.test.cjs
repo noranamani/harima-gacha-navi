@@ -2,12 +2,28 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{execFileSync}=require("node:child_process");
 const root=require("./cloudflare-test-root.cjs").testRoot(test);
 const {readAnalytics,tag,addAnalytics,assertAnalytics}=require("./ga4.cjs");
+const {addSiteMetadata}=require("./cloudflare-site-metadata.cjs");
+test("structured navigation requires the real site and cannot inject or duplicate markup",()=>{
+ const url="https://harima-gacha-navi.pages.dev/city/test/";
+ const html='<head><title>A &amp; B</title><link rel="canonical" href="'+url+'"><meta name="description" content="&quot;site&quot;"></head>'+
+  '<h1>&lt;/script&gt;&lt;script&gt;</h1><a href="../../">← トップへ戻る</a>';
+ const out=addSiteMetadata(html,url);
+ assert.equal(addSiteMetadata(out,url),out);
+ assert.equal((out.match(/<\/script>/g)||[]).length,1);
+ assert.equal((out.match(/<script/g)||[]).length,1);
+ assert.ok(out.includes('property="og:title" content="A &amp; B"'));
+ assert.ok(out.includes('property="og:description" content="&quot;site&quot;"'));
+ assert.equal(addSiteMetadata(html,url+"?v=2"),html);
+ assert.equal(addSiteMetadata(html,"https://other.invalid/"),html);
+ assert.doesNotMatch(addSiteMetadata(html.replace("../../","./"),url),/BreadcrumbList/);
+});
 const gaId=readAnalytics(root);
 function htmlFiles(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(d=>d.isDirectory()?htmlFiles(path.join(dir,d.name)):d.name.endsWith(".html")?[path.join(dir,d.name)]:[]);}
 test("Cloudflare output includes city and product pages but not internal files or stale JSON",()=>{
  execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs","--preview"],{cwd:root});
  assert.match(fs.readFileSync(path.join(root,"dist-cloudflare/_headers"),"utf8"),/^\/\*\n/);
  assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","google9f147e00b9e052c3.html")),false);
+ for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/schema\.org\/?|property="og:site_name"/);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/googletagmanager\.com\/gtag\/js|G-2LVGFMJ17Z/);
  execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs"],{cwd:root});
  const out=path.join(root,"dist-cloudflare");
@@ -32,6 +48,27 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.ok(!sitemap.includes("github.io"));
  assert.deepEqual(fs.readFileSync(path.join(out,"google9f147e00b9e052c3.html")),fs.readFileSync(path.join(root,"google9f147e00b9e052c3.html")));
  assert.ok(!sitemap.includes("google9f147e00b9e052c3.html"));
+ for(const file of htmlFiles(out).filter(p=>!path.basename(p).startsWith("google"))){
+  const html=fs.readFileSync(file,"utf8");
+  const canonical=/<link rel="canonical" href="([^"]+)">/.exec(html)[1];
+  const scripts=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)];
+  assert.equal(scripts.length,1);
+  const data=JSON.parse(scripts[0][1]);
+  assert.equal(data["@context"],"https://schema.org");
+  assert.match(html,/property="og:site_name" content="播磨ガチャ入荷ナビ"/);
+  assert.ok(html.includes('property="og:url" content="'+canonical+'"'));
+  assert.ok(html.includes('property="og:description" content="'+/<meta name="description" content="([^"]+)"/.exec(html)[1]+'"'));
+  assert.ok(html.includes('property="og:title" content="'+/<title>([^<>]+)<\/title>/.exec(html)[1]+'"'));
+  assert.doesNotMatch(scripts[0][1],/"(?:Product|InStock|Offer|rating|Review|LocalBusiness)"/i);
+  const origin="https://harima-gacha-navi.pages.dev/";
+  if(canonical===origin){
+   assert.deepEqual(data,{"@context":"https://schema.org","@type":"WebSite",url:origin,name:"播磨ガチャ入荷ナビ"});
+  }else{
+   assert.equal(data["@type"],"BreadcrumbList");
+   assert.deepEqual(data.itemListElement.map(i=>[i["@type"],i.position,i.item]),[["ListItem",1,origin],["ListItem",2,canonical]]);
+   assert.ok(html.includes("<h1>"+data.itemListElement[1].name+"</h1>"));
+  }
+ }
  const home=fs.readFileSync(path.join(out,"index.html"),"utf8");
  const listing=fs.readFileSync(path.join(out,"product-updates.html"),"utf8");
  const approved=JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8"));

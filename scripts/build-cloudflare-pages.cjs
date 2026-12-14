@@ -5,6 +5,7 @@ const root=path.resolve(__dirname,".."),out=path.join(root,"dist-cloudflare");
 const {execFileSync}=require("node:child_process");
 const {writeGuides,nav}=require("./cloudflare-editorial-guides.cjs");
 const {readCityCatalog,regionalPage,inventoryDirectory}=require("./cloudflare-city-seo.cjs");
+const {addSiteMetadata}=require("./cloudflare-site-metadata.cjs");
 const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
 const adConfig=readConfig(root);
 const {readAnalytics,addAnalytics,privacy:analyticsPrivacy}=require("./ga4.cjs");
@@ -65,7 +66,7 @@ for(const file of paths){
  if(!html.includes('href="'+prefix+'privacy.html"'))html=html.replace("</footer>",'<div class="wrap"><a href="'+prefix+'guide.html">使い方</a> · <a href="'+prefix+'about.html">運営・お問い合わせ</a> · <a href="'+prefix+'privacy.html">プライバシーポリシー</a></div></footer>');
  if(production){
   if(file==="privacy.html")html=html.replace("<h2>外部リンク</h2>",analyticsPrivacy+"<h2>外部リンク</h2>");
-  html=addAnalytics(html,measurementId);
+  html=addAnalytics(addSiteMetadata(html,url),measurementId);
  }
  fs.writeFileSync(p,html);
 }
