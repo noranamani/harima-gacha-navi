@@ -174,3 +174,121 @@ test("a card left open expires item by item, updates its count and eventually di
  assert.equal(timers.length,0);
  assert.equal(api.attach(card,entries,doc),false); // older data cannot reappear
 });
+
+test("detaching a filtered card frees the expiry callback and does not renew stale links",()=>{
+  const script=fs.readFileSync(path.join(__dirname,"..","store-card-gachas.js"),"utf8");
+  const timers=new Set();
+  const window={setTimeout:fn=>{timers.add(fn);return fn;},clearTimeout:fn=>timers.delete(fn)};
+  vm.runInNewContext(script,{window,Date,Intl,URL});
+  const api=window.HARIMA_GACHA_CARDS, card=new Node("article");
+  const rows=[event("A",1)];
+  for(let i=0;i<5;i++){
+    assert.equal(api.attach(card,rows,doc),true);
+    assert.equal(timers.size,1);
+    api.detach(card);
+    api.detach(card);
+    assert.equal(timers.size,0);
+    assert.equal(card.querySelector(".card-new-gachas"),null);
+  }
+  assert.equal(api.attach(card,[event("A",1,NOW-8*3600000-1)],doc),false);
+});
+
+const storeUrl="https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/fixture/item/";
+function openList(){
+  const document={activeElement:null};
+  class Element extends Node{
+    value="";listeners={};
+    addEventListener(name,fn){this.listeners[name]=fn;}
+    contains(node){return !!node&&(node===this||this.children.some(c=>c.contains(node)));}
+    insertBefore(el,before){
+      if(el.contains(document.activeElement))document.activeElement=null;
+      el.remove();
+      if(before)super.insertBefore(el,before);else this.append(el);
+    }
+    get isConnected(){return fields.stores.contains(this);}
+    getBoundingClientRect(){return {top:20,bottom:85};}
+    focus(){document.activeElement=this;}
+    scrollIntoView(){this.scrolled=true;}
+  }
+  const nodes=["category","sort","exchange-only","city","search","stores","count"];
+  const fields=Object.fromEntries(nodes.map(id=>[id,new Element(id)]));
+  fields.sort.value="updated";
+  document.createElement=tag=>new Element(tag);
+  document.getElementById=id=>fields[id]||null;
+  const catalog=[
+    {name:"公式のみ",city:"A",official:"https://example.org/a"},
+    {name:"在庫あり店",city:"B",inventory:storeUrl},
+  ];
+  const waiting=new Map();
+  const window={HARIMA_STORES:catalog,HARIMA_GACHA_CARDS:{byStore,attach,detach:require("../store-card-gachas.js").detach}};
+  const fetch=url=>new Promise(resolve=>waiting.set(url,resolve));
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,"..","app.js"),"utf8"),
+      {window,document,fetch,Intl,Date,URLSearchParams,location:{search:""},innerHeight:640});
+  const supply=async (name,data)=>{
+    waiting.get("data/"+name+".json")({ok:data!==null,json:async()=>data});
+    await new Promise(ok=>setImmediate(ok));
+  };
+  return {fields,document,cards:fields.stores.children,supply};
+}
+
+test("late metadata reorders existing cards without losing focus, open products or official-only checks",async()=>{
+  const {cards,document,supply}=openList();
+  const [official,inventory]=cards;
+  assert.equal(cards.length,2);
+  await supply("product-links-history",{schemaVersion:1,lastComparedAt:new Date(NOW).toISOString(),
+    events:[1,2,3,4].map(i=>({...event("在庫あり店",i),inventory:storeUrl}))});
+  const details=inventory.querySelector(".card-gacha-extra");
+  details.open=true;
+  const active=details.children[0];
+  active.focus();
+  await supply("page-status",{pages:{
+    "https://example.org/a":{status:"OBSERVED",contentChangedAt:"2026-01-01T00:00:00Z"},
+    [storeUrl]:{status:"OBSERVED",publishedUpdate:"2026-01-01 09:00"},
+  }});
+  assert.equal(cards[0],inventory);
+  assert.equal(cards[1],official);
+  assert.equal(document.activeElement,active);
+  assert.equal(active.scrolled,true);
+  assert.equal(inventory.querySelector(".card-gacha-extra"),details);
+  assert.equal(details.open,true);
+  assert.match(official.querySelector(".update-status").textContent,/ページ変更検知.*入荷は未確認/);
+});
+
+test("a failed fetch or invalid timestamp cannot present a last-known official update as fresh",async()=>{
+  for(const [status,publishedUpdate,pattern] of [
+    ["UNAVAILABLE","2026-01-01 09:00",/今回の取得に失敗.*前回/],
+    ["OBSERVED","2026-02-30 09:00",/更新日時未掲載/],
+    ["OBSERVED","9999-01-01 09:00",/更新日時未掲載/],
+    ["OBSERVED",{},/更新日時未掲載/],
+  ]){
+    const {cards,supply,fields}=openList();
+    const original=cards[1];
+    await supply("page-status",{pages:{[storeUrl]:{status,publishedUpdate}}});
+    await supply("product-links-history",null);
+    assert.equal(cards[1],original);
+    assert.match(original.querySelector(".update-status").textContent,pattern);
+    fields.search.value="公式";fields.search.listeners.input();
+    assert.equal(cards.length,1);
+    fields.search.value="";fields.search.listeners.input();
+    assert.equal(cards.length,2);
+    assert.match(cards[1].querySelector(".update-status").textContent,pattern);
+  }
+});
+
+test("home, regional and listing views reject mismatched inventory or impossible comparison times",()=>{
+  const other=storeUrl.replace("fixture","other");
+  const shops=new Map([["A",storeUrl],["B",other]]);
+  const fresh=(id,n="A")=>({...event(n,id),inventory:storeUrl});
+  const input={schemaVersion:1,lastComparedAt:new Date(NOW-1000).toISOString(),events:[
+    fresh(1),fresh(1),fresh(2,"B"),fresh(3,"C"),{...fresh(4),inventory:other},
+    {...fresh(5),name:"<b>bad</b>"},{...fresh(6),detectedAt:new Date(NOW-500).toISOString()},
+    {...fresh(7),inventory:undefined},{...fresh(8),url:productUrl(8)+"&test=true"},
+  ]};
+  const groups=byStore(input,NOW,shops);
+  assert.equal(groups.size,1);
+  assert.deepEqual(groups.get("A").map(e=>e.url),[productUrl(1)]);
+  for(const lastComparedAt of [undefined,null,"bad",new Date(NOW+1).toISOString()]){
+    assert.equal(byStore({...input,lastComparedAt},NOW,shops).size,0);
+  }
+  assert.equal(byStore(input,NOW,new Map()).size,0);
+});

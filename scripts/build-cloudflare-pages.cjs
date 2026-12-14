@@ -4,7 +4,8 @@ const fs=require("node:fs"),path=require("node:path");
 const root=path.resolve(__dirname,".."),out=path.join(root,"dist-cloudflare");
 const {execFileSync}=require("node:child_process");
 const {writeGuides,nav}=require("./cloudflare-editorial-guides.cjs");
-const {readCityCatalog,regionalPage}=require("./cloudflare-city-seo.cjs");
+const {readCityCatalog,regionalPage,inventoryDirectory}=require("./cloudflare-city-seo.cjs");
+const {addSiteMetadata}=require("./cloudflare-site-metadata.cjs");
 const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
 const adConfig=readConfig(root);
 const {readAnalytics,addAnalytics,privacy:analyticsPrivacy}=require("./ga4.cjs");
@@ -33,6 +34,12 @@ for(const file of paths){
  if(!/<link rel="canonical" href="[^"]+">/.test(html))throw Error("Missing canonical: "+file);
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
  if(production&&file.startsWith("city/"))html=regionalPage(html,cityCatalog);
+ if(file==="product-updates.html"){
+  const approved=JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8"));
+  const directory=inventoryDirectory(cityCatalog||readCityCatalog(root),approved);
+  html=html.replace("</main>",directory+"</main>");
+  if(!directory)html=html.replace('<a href="#official-lists">地域別の公式一覧 ↓</a>',"");
+ }
  // Add editorial navigation without changing the old GitHub Pages source.
  if(file==="index.html"||file==="guide.html")html=html.replace("</main>",nav()+"</main>");
  // Put the primary destination above the filters, not below the store cards.
@@ -40,10 +47,21 @@ for(const file of paths){
   const quick='<nav class="notice quick-nav" aria-label="ガチャ情報のショートカット"><h2>ガチャ情報を探す</h2>'+
    '<div class="links"><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
    '<a href="#area-directory">市町村別の店舗一覧</a><a href="gacha-new-item-guide.html">新着情報の見方</a></div>'+
-   '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p></nav>';
+   '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p>'+
+   '<div class="store-shortcut"><button type="button" class="store-action" id="favorite-start" aria-controls="stores" hidden>店舗一覧へ</button>'+
+   '<noscript>店舗は市町村別の一覧から探せます。</noscript></div></nav>';
   const start='<main class="wrap">';
   if(!html.includes(start)||!html.includes('<section class="notice"><h2>市町村別の店舗一覧</h2>'))throw Error("Home navigation anchor missing");
   html=html.replace(start,start+quick).replace('<section class="notice"><h2>市町村別の店舗一覧</h2>','<section class="notice" id="area-directory"><h2>市町村別の店舗一覧</h2>');
+  const results='<section aria-live="polite"><div class="section-head"><h2>公式情報へのリンク</h2><span id="count"></span></div>';
+  if(html.split(results).length!==2)throw Error("Store result anchor missing");
+  html=html.replace(results,
+   '<section aria-labelledby="store-heading"><div class="section-head">'+
+   '<h2 id="store-heading" tabindex="-1">公式情報へのリンク</h2><span id="count" role="status"></span></div>'+
+   '<div class="store-toolbar" id="store-toolbar" hidden>'+
+   '<label class="favorite-filter"><input id="store-favorites" type="checkbox" aria-controls="stores">お気に入りのみ</label>'+
+   '<button type="button" class="store-action" id="store-all">絞り込みを解除</button>'+
+   '<p id="store-note" role="status"></p></div>');
  }
  // Contextual navigation for visitors, not a sitewide link network.
  if(file==="index.html"&&production){
@@ -59,11 +77,21 @@ for(const file of paths){
  if(!html.includes('href="'+prefix+'privacy.html"'))html=html.replace("</footer>",'<div class="wrap"><a href="'+prefix+'guide.html">使い方</a> · <a href="'+prefix+'about.html">運営・お問い合わせ</a> · <a href="'+prefix+'privacy.html">プライバシーポリシー</a></div></footer>');
  if(production){
   if(file==="privacy.html")html=html.replace("<h2>外部リンク</h2>",analyticsPrivacy+"<h2>外部リンク</h2>");
-  html=addAnalytics(html,measurementId);
+  if(html.includes("<body>")&&html.includes('<main class="wrap">')&&!html.includes('id="main-content"')){
+   html=html.replace("<body>",'<body><a class="skip-link" href="#main-content">本文へ移動</a>')
+    .replace('<main class="wrap">','<main class="wrap" id="main-content" tabindex="-1">');
+  }
+  html=addAnalytics(addSiteMetadata(html,url),measurementId);
  }
  fs.writeFileSync(p,html);
 }
 applyVerification({out,production,config:adConfig});
+if(production)fs.appendFileSync(path.join(out,"style.css"),`
+.skip-link{position:fixed;z-index:100;top:8px;left:8px;transform:translateY(-160%);color:#fff;background:#174a75;padding:12px 18px;border-radius:6px}
+.skip-link:focus{transform:none}
+.skip-link:focus-visible,main:focus-visible,.links a:focus-visible{outline:3px solid #1761ba;outline-offset:3px}
+nav.links a,nav .links a{display:inline-flex;align-items:center;min-height:44px}
+`);
 fs.appendFileSync(path.join(out,"style.css"),"\n.editorial-table-wrap{overflow-x:auto}.editorial-table{border-collapse:collapse;width:100%;font-size:.95rem}.editorial-table th,.editorial-table td{padding:10px 12px;border-bottom:1px solid #dce5f1;text-align:left;vertical-align:top}.editorial-table thead{background:#eef3fa}.editorial-guides li,.notice li{line-height:1.8;margin-bottom:6px}\n");
 fs.writeFileSync(path.join(out,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join("\n")+'\n</urlset>\n');
 // Redirect only the two public JSON endpoints. No server-side fetch or Functions.

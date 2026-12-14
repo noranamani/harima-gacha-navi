@@ -4,12 +4,21 @@
  * The first page is not a complete store inventory.
  */
 const HOST = "bandainamco-am.co.jp";
+const {createHash}=require("node:crypto");
+const sampleHash=stores=>createHash("sha256").update(JSON.stringify(stores)).digest("hex");
+
+function officialProduct(raw){
+  if(typeof raw!=="string"||!/^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/item\/item_details\.html\?product_code=\d{1,18}$/.test(raw))return false;
+  return new URL(raw).href===raw;
+}
 
 function cleanText(html) {
   return String(html).replace(/<[^>]*>/g," ")
     .replace(/&amp;/gi,"&").replace(/&quot;/gi,'"')
-    .replace(/&#(?:x([0-9a-f]+)|(\d+));/gi,
-      (_,hex,dec)=>String.fromCodePoint(parseInt(hex||dec,hex?16:10)))
+    .replace(/&#(?:x([0-9a-f]+)|(\d+));/gi,(_,hex,dec)=>{
+      const cp=parseInt(hex||dec,hex?16:10);
+      return cp>0x10ffff||cp<32||(cp>=0xd800&&cp<=0xdfff)?"\uFFFD":String.fromCodePoint(cp);
+    })
     .replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim();
 }
 
@@ -22,7 +31,8 @@ function extractOfficialProducts(html, inventoryUrl) {
   const out=[],seen=new Set();
   for(const [,before,href,after,inner] of matches){
     let url;try{url=new URL(href,base);}catch{continue;}
-    if(url.protocol!=="https:"||url.hostname!==HOST||
+    if(url.protocol!=="https:"||url.hostname!==HOST||url.username||url.password||url.port||
+        url.searchParams.getAll("product_code").length!==1||
         !url.pathname.endsWith("/item_details.html")||
         !url.searchParams.get("product_code"))continue;
     // Strip tracking parameters to keep the same official product identity stable.
@@ -30,7 +40,8 @@ function extractOfficialProducts(html, inventoryUrl) {
     url.hash = "";
     const title=cleanText(inner).replace(/^在庫\s*[：:]?\s*[〇○△×✕]\s*/,"")
       .replace(/\s*\d{3,4}\s*円\s*\(?税込\)?\s*$/,"").trim();
-    if(title.length<2||title.length>180||seen.has(url.href))continue;
+    if(title.length<2||title.length>180||title.includes("\uFFFD")||
+       !officialProduct(url.href)||seen.has(url.href))continue;
     seen.add(url.href);
     out.push({name:title,url:url.href});
     if(out.length>=1000)break;
@@ -43,6 +54,7 @@ function updateApprovedProducts(config, observations) {
       !Array.isArray(config.stores) || !(observations instanceof Map))
     throw Error("PRODUCT_CAPTURE_CONFIG_INVALID");
   let updated=0, skipped=0;
+  const verifiedStores=[];
   const result=config.stores.map(s=>{
     const latest=observations.get(s.name);
     if(!latest)return s; // Failed fetch: keep last verified snapshot.
@@ -53,18 +65,30 @@ function updateApprovedProducts(config, observations) {
     if(latest.length<minSize||latest.length>1000){
       skipped++; return s;
     }
-    const next=latest.map(x=>{
-      const url=new URL(x.url);
-      if(url.hostname!==HOST||url.protocol!=="https:"||
-          !url.pathname.endsWith("/item_details.html")||
-          !url.searchParams.has("product_code") ||
-          typeof x.name!=="string"||x.name.length<2||x.name.length>180)
-        throw Error("PRODUCT_CAPTURE_INVALID_ITEM");
-      return {name:x.name,url:url.href};
-    });
+    if(latest.some(x=>!officialProduct(x?.url)||typeof x.name!=="string"||
+        x.name.length<2||x.name.length>180||/[\x00-\x1f<>]/.test(x.name))||
+        new Set(latest.map(x=>x.url)).size!==latest.length){
+      skipped++;return s;
+    }
+    verifiedStores.push(s.name);
+    const next=latest.map(x=>({name:x.name,url:x.url}));
     if(JSON.stringify(next)===JSON.stringify(s.items))return s;
     updated++;return {...s,items:next};
   });
-  return {config:{...config,stores:result},updated,skipped};
+  return {config:{...config,stores:result},updated,skipped,verifiedStores};
 }
-module.exports={HOST,extractOfficialProducts,updateApprovedProducts};
+function withCapture(result,checkedAt){
+  const {config,verifiedStores}=result;
+  return {...config,capture:{checkedAt,verifiedStores,sampleSha256:sampleHash(config.stores)}};
+}
+function readCapture(input,now){
+  if(!Object.hasOwn(input,"capture"))return null; // pre-upgrade snapshot
+  const c=input.capture,at=Date.parse(c?.checkedAt);
+  const names=new Set(input.stores.map(s=>s.name));
+  if(!Number.isFinite(at)||at>now.getTime()||new Date(at).toISOString()!==c.checkedAt||
+     !Array.isArray(c.verifiedStores)||new Set(c.verifiedStores).size!==c.verifiedStores.length||
+     c.verifiedStores.some(n=>!names.has(n))||c.sampleSha256!==sampleHash(input.stores))
+    throw Error("PRODUCT_CAPTURE_EVIDENCE_INVALID");
+  return {checkedAt:c.checkedAt,verifiedStores:c.verifiedStores,monitoredCount:names.size};
+}
+module.exports={HOST,extractOfficialProducts,updateApprovedProducts,officialProduct,withCapture,readCapture};

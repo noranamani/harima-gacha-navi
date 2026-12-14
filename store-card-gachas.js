@@ -10,30 +10,38 @@
 })(typeof window!=="undefined"?window:null,function(){
   const PERIOD_MS=8*60*60*1000; // Display only the first eight hours; archive remains intact.
   const PREVIEW_COUNT=3;
+  const expiryTimers=new WeakMap();
   const detectedAtFormatter=new Intl.DateTimeFormat("ja-JP",{
     timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",
     hour:"2-digit",minute:"2-digit",hourCycle:"h23"
   });
 
   function safeOfficialProductUrl(raw){
-    try{
-      const url=new URL(raw);
-      return url.protocol==="https:" && url.hostname==="bandainamco-am.co.jp" &&
-        !url.username&&!url.password&&!url.port&&!url.hash &&
-        url.pathname.endsWith("/item_details.html") &&
-        !!url.searchParams.get("product_code");
-    }catch{return false;}
+    return typeof raw==="string"&&
+      /^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/item\/item_details\.html\?product_code=\d{1,18}$/.test(raw)&&
+      new URL(raw).href===raw;
   }
 
-  function byStore(history,nowMs=Date.now()){
+  function safeInventoryUrl(value){
+    return typeof value==="string" &&
+      /^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/store\/[A-Za-z0-9_]+\/item\/$/.test(value);
+  }
+
+  // All three public views use the reviewed store link from their own
+  // catalog. A feed entry cannot move a product to a different branch.
+  function byStore(history,nowMs=Date.now(),shops=null){
     if(!history || history.schemaVersion!==1 || !Array.isArray(history.events) ||
        !Number.isFinite(nowMs))throw Error("CARD_GACHA_HISTORY_INVALID");
+    const compared=typeof history.lastComparedAt==="string"?Date.parse(history.lastComparedAt):NaN;
+    if(shops&&(!Number.isFinite(compared)||compared>nowMs))return new Map();
     const filtered=history.events.filter(e=>{
       if(!e||typeof e.store!=="string"||!e.store.trim()||e.store.length>200||
          typeof e.name!=="string"||e.name.length<2||e.name.length>180||
-         typeof e.detectedAt!=="string"||!safeOfficialProductUrl(e.url))return false;
+         /[\x00-\x1f<>]/.test(e.name)||typeof e.detectedAt!=="string")return false;
       const when=Date.parse(e.detectedAt);
-      return Number.isFinite(when)&&when<=nowMs&&nowMs-when<PERIOD_MS;
+      if(!Number.isFinite(when)||when>nowMs||nowMs-when>=PERIOD_MS)return false;
+      if(shops&&(when>compared||!safeInventoryUrl(e.inventory)||shops.get(e.store)!==e.inventory))return false;
+      return safeOfficialProductUrl(e.url);
     }).sort((a,b)=>Date.parse(b.detectedAt)-Date.parse(a.detectedAt));
     const grouped=new Map(),seen=new Set();
     for(const e of filtered){
@@ -44,6 +52,16 @@
       grouped.get(e.store).push({name:e.name,url:e.url,detectedAt:e.detectedAt});
     }
     return grouped;
+  }
+
+  function detach(card){
+    const section=card?.querySelector(".card-new-gachas");
+    if(!section)return;
+    if(expiryTimers.has(section)){
+      window.clearTimeout(expiryTimers.get(section));
+      expiryTimers.delete(section);
+    }
+    section.remove();
   }
 
   function attach(card,items,doc){
@@ -103,9 +121,11 @@
       // Detached cards do not need work after a search/filter re-render.
       if(typeof window!=="undefined"&&typeof window.setTimeout==="function"){
         const firstExpiry=Math.min(...fresh.map(e=>Date.parse(e.detectedAt)+PERIOD_MS));
-        window.setTimeout(()=>{
+        const timer=window.setTimeout(()=>{
+          expiryTimers.delete(section);
           if(section.isConnected)updateVisible();
         },Math.max(1,firstExpiry-Date.now()+1));
+        expiryTimers.set(section,timer);
       }
     }
 
@@ -116,5 +136,5 @@
     return true;
   }
 
-  return {byStore,attach,safeOfficialProductUrl};
+  return {byStore,attach,detach,safeInventoryUrl,safeOfficialProductUrl};
 });

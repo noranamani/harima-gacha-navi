@@ -33,14 +33,18 @@ function statusCore(input){
 function catalogCore(input){
   if(!input || input.schemaVersion!==1 || !Array.isArray(input.stores))
     throw Error("PRODUCT_CATALOG_INVALID");
-  return {...input,stores:input.stores.map(row=>stable(row,["items"]))};
+  // A new timestamp or sample digest alone does not justify another release.
+  // A change in which shops were verified must reach the public notice.
+  return {...input,...(input.capture?{capture:stable(input.capture,["checkedAt","sampleSha256"])}:{}),
+    stores:input.stores.map(row=>stable(row,["items"]))};
 }
 function unchangedHistory(previous,current){
   if(previous?.schemaVersion!==1 || current?.schemaVersion!==1 ||
      !Array.isArray(previous.events) || !Array.isArray(current.events))
     throw Error("PRODUCT_HISTORY_INVALID");
-  return equal(stable(previous,["lastComparedAt"]),
-               stable(current,["lastComparedAt"]));
+  const core=row=>({...stable(row,["lastComparedAt"]),
+    ...(row.coverage?{coverage:stable(row.coverage,["checkedAt"])}:{})});
+  return equal(core(previous),core(current));
 }
 function decision(oldFiles,newFiles,now=new Date()){
   if(!(now instanceof Date)||!Number.isFinite(now.getTime()))

@@ -35,6 +35,18 @@ function files(){
   };
 }
 const copy=x=>JSON.parse(JSON.stringify(x));
+test("verification coverage changes immediately but clock and sample rotation do not",()=>{
+ const old=files();
+ old["data/product-links-input.json"].capture={checkedAt:base.toISOString(),sampleSha256:"a",verifiedStores:["公式店"]};
+ old["data/product-links-history.json"].coverage={checkedAt:base.toISOString(),monitoredCount:1,verifiedStores:["公式店"]};
+ const next=tick(old);
+ next["data/product-links-input.json"].capture.checkedAt=future.toISOString();
+ next["data/product-links-input.json"].capture.sampleSha256="b";
+ next["data/product-links-history.json"].coverage.checkedAt=future.toISOString();
+ assert.equal(decision(old,next,future),"ONLY_VOLATILE_TIMESTAMPS_OR_KNOWN_URL_ROTATION");
+ next["data/product-links-history.json"].coverage.verifiedStores=[];
+ assert.equal(decision(old,next,future),"PUBLIC_NEW_EVENT_OR_HISTORY_CHANGED");
+});
 function tick(old){
   const next=copy(old);
   next["data/page-status.json"].lastCheckedAt=future.toISOString();

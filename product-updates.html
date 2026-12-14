@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="公式店舗の商品一覧に新しく掲載されたガチャの商品名と公式情報ページを確認できます。入荷・在庫は保証しません。">
-<title>新しく掲載されたガチャ | 播磨ガチャ入荷ナビ</title>
+<meta name="description" content="姫路・加古川・明石など播磨のガチャガチャを探す方へ。直近8時間に初めて検出した商品リンクを店舗別に確認し、各店の公式商品一覧へ移動できます。入荷・在庫は保証しません。">
+<title>播磨のガチャガチャ新着情報と店舗別の公式商品一覧 | 播磨ガチャ入荷ナビ</title>
 <link rel="canonical" href="https://harima-gacha-navi.pages.dev/product-updates">
 <link rel="stylesheet" href="style.css">
 <!-- legacy-migration-start --><script>location.replace("https://harima-gacha-navi.pages.dev/product-updates"+location.search+location.hash);</script><meta http-equiv="refresh" content="0; url=https://harima-gacha-navi.pages.dev/product-updates"><!-- legacy-migration-end --></head>
@@ -12,19 +12,29 @@
 <main class="wrap"><!-- legacy-migration-start --><section class="notice"><p>新しい公開先：<a href="https://harima-gacha-navi.pages.dev/product-updates">Cloudflare版 新着ガチャ一覧</a></p></section><!-- legacy-migration-end -->
 <p><a href="./">← トップへ戻る</a></p>
 <section class="notice">
-<h2>掲載差分について</h2>
+<h2>播磨の新着リンク</h2>
+<p>公式の商品一覧で初めて検出したリンクを8時間だけ表示します。入荷・再入荷・在庫の有無は保証しません。</p>
+<nav class="links" aria-label="新着と店舗を探す"><a href="#recent-list">直近8時間の新着 ↓</a><a href="#official-lists">地域別の公式一覧 ↓</a></nav>
+<details class="coverage-about"><summary>対象と更新のしくみ</summary>
 <p>公式の店舗別商品一覧で過去に観測していない商品リンクを検出したとき、検出から8時間以内の<strong>商品名と公式商品ページへのリンクのみ</strong>を表示します。入荷・再入荷・在庫の有無は保証しません。公式一覧への初掲載は、実店舗への入荷時刻や新発売日を示すものではありません。8時間を過ぎると表示から外れますが、誤検出防止用の観測履歴は保持します。</p>
-<p>現在の対象は取得を承認したバンダイ公式ショップ8店舗の<strong>一覧先頭ページに掲載された商品</strong>です。初回取得と取得方法の変更時は比較の基準として保存し、古い商品の再表示を新着扱いしないため24時間の学習期間を設けます。確認頻度は最短15分ですが、GitHub Actionsの起動遅延や公式サイト側の取得制限により遅れる場合があります。</p>
-<p id="product-checked-at" class="update-status">最終比較日時を確認しています。</p>
+<p>現在の対象は取得を承認したバンダイ公式ショップなどの対象店舗の<strong>一覧先頭ページに掲載された商品</strong>です。初回取得と取得方法の変更時は比較の基準として保存し、古い商品の再表示を新着扱いしないため24時間の学習期間を設けます。確認頻度は最短15分ですが、GitHub Actionsの起動遅延や公式サイト側の取得制限により遅れる場合があります。</p>
+</details>
+<noscript>新着の絞り込みにはJavaScriptが必要です。下の公式商品一覧から各店の情報を確認できます。</noscript>
 </section>
-<section class="notice">
-<div class="section-head"><h2>直近8時間以内の新規掲載</h2><span id="product-result-count"></span></div>
+<section class="notice" id="recent-list">
+<h2>直近8時間の新着</h2>
 <label for="product-store-filter">店舗で絞り込む</label>
-<select id="product-store-filter"><option value="">すべての対象店舗</option></select>
-<div id="product-diff" aria-live="polite">情報を確認しています。</div>
+<select id="product-store-filter" disabled><option value="">すべての対象店舗</option></select>
+<div class="listing-report">
+  <div class="listing-observed"><span id="product-result-count"></span>
+    <span id="product-checked-at" class="update-status">最終比較日時を確認しています。</span></div>
+  <p id="product-coverage" role="status"></p>
+</div>
+<div id="product-diff" aria-live="polite">情報を確認しています。店舗別の公式一覧は下からご覧いただけます。</div>
 </section>
 </main>
 <footer><div class="wrap">播磨ガチャ入荷ナビ · 公式情報へのリンク集</div></footer>
+<script src="store-card-gachas.js" defer></script>
 <script src="product-updates.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const vm = require("node:vm");
 const crypto = require("node:crypto");
-const {extractOfficialProducts,updateApprovedProducts} = require("./official-product-links.cjs");
+const {extractOfficialProducts,updateApprovedProducts,withCapture} = require("./official-product-links.cjs");
 const source = fs.readFileSync("stores.js", "utf8");
 const sandbox = {window: {}};
 vm.runInNewContext(source, sandbox, {timeout: 1000});
@@ -44,7 +44,9 @@ async function inspect(url, monitorContent, captureProducts) {
     const content = monitorContent ? extractText(html) : "";
     const contentHash = content.length >= 80 ? crypto.createHash("sha256").update(content).digest("hex") : null;
     return {etag: etag || null, lastModified: lastModified && !Number.isNaN(Date.parse(lastModified)) ? lastModified : null, publishedUpdate, contentHash,
-      products: captureProducts ? extractOfficialProducts(html,url) : null};
+      // A redirected catalogue is not evidence for the original store.
+      products: captureProducts && response.url===new URL(url).href ?
+        extractOfficialProducts(html,url) : null};
   } catch (error) {
     return {errorCode: error?.name === "AbortError" || error?.name === "TimeoutError" ? "TIMEOUT" : "NETWORK_ERROR"};
   } finally { clearTimeout(timer); }
@@ -105,7 +107,9 @@ async function inspect(url, monitorContent, captureProducts) {
   fs.writeFileSync(file, JSON.stringify({schemaVersion: 1, lastCheckedAt: now, pages}, null, 2) + "\n");
   if (approved.publicationApproved === true) {
     const next=updateApprovedProducts(approved,productObservations);
-    if (next.updated) fs.writeFileSync(approvedPath,JSON.stringify(next.config,null,2)+"\n");
+    // A successful metadata request can still contain a truncated product list.
+    // Record the shops that passed product validation, including unchanged lists.
+    fs.writeFileSync(approvedPath,JSON.stringify(withCapture(next,now),null,2)+"\n");
     console.log("PRODUCT_CAPTURE: sampled "+productObservations.size+" approved stores, updated "+next.updated+", partial skipped "+next.skipped);
   }
 })().catch(error => {console.error(error); process.exitCode = 1;});

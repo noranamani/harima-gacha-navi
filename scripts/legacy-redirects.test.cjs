@@ -37,8 +37,8 @@ test("independent artifact requires every target canonical, preserves feeds and 
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });
 
-test("legacy source redirects and Cloudflare build strips redirects on every mapped page",()=>{
- const root=path.resolve(__dirname,"..");
+test("legacy source redirects and Cloudflare build strips redirects on every mapped page",t=>{
+ const root=require("./cloudflare-test-root.cjs").testRoot(t);
  const {execFileSync}=require("node:child_process");
  execFileSync(process.execPath,[path.join(root,"scripts/build-cloudflare-pages.cjs")],{cwd:root});
  for(const name of pages(root)){
