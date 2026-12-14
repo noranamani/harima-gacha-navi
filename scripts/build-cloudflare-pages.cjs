@@ -47,10 +47,20 @@ for(const file of paths){
   const quick='<nav class="notice quick-nav" aria-label="ガチャ情報のショートカット"><h2>ガチャ情報を探す</h2>'+
    '<div class="links"><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
    '<a href="#area-directory">市町村別の店舗一覧</a><a href="gacha-new-item-guide.html">新着情報の見方</a></div>'+
-   '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p></nav>';
+   '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p>'+
+   '<button type="button" class="store-action" id="favorite-start" aria-controls="stores" hidden>店舗一覧へ</button></nav>';
   const start='<main class="wrap">';
   if(!html.includes(start)||!html.includes('<section class="notice"><h2>市町村別の店舗一覧</h2>'))throw Error("Home navigation anchor missing");
   html=html.replace(start,start+quick).replace('<section class="notice"><h2>市町村別の店舗一覧</h2>','<section class="notice" id="area-directory"><h2>市町村別の店舗一覧</h2>');
+  const results='<section aria-live="polite"><div class="section-head"><h2>公式情報へのリンク</h2><span id="count"></span></div>';
+  if(html.split(results).length!==2)throw Error("Store result anchor missing");
+  html=html.replace(results,
+   '<section aria-labelledby="store-heading"><div class="section-head">'+
+   '<h2 id="store-heading" tabindex="-1">公式情報へのリンク</h2><span id="count" role="status"></span></div>'+
+   '<div class="store-toolbar" id="store-toolbar" hidden>'+
+   '<label class="favorite-filter"><input id="store-favorites" type="checkbox" aria-controls="stores">お気に入りのみ</label>'+
+   '<button type="button" class="store-action" id="store-all">絞り込みを解除</button>'+
+   '<p id="store-note" role="status"></p></div>');
  }
  // Contextual navigation for visitors, not a sitewide link network.
  if(file==="index.html"&&production){

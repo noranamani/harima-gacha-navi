@@ -36,6 +36,14 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.match(fs.readFileSync(path.join(out,"city/kobe-nishi/index.html"),"utf8"),/harima-gacha-navi\.pages\.dev\/city\/kobe-nishi\//);
  assert.match(fs.readFileSync(path.join(out,"index.html"),"utf8"),/href="privacy.html"/);
  assert.ok(!fs.readFileSync(path.join(out,"index.html"),"utf8").includes("legacy-migration-start"));
+ const storeHome=fs.readFileSync(path.join(out,"index.html"),"utf8");
+ for(const id of ["favorite-start","store-favorites","store-all","store-note","store-heading"]){
+  assert.equal(storeHome.split('id="'+id+'"').length,2,id);
+ }
+ assert.match(storeHome,/<section class="notice" hidden><h2>公式Xをまとめて確認/);
+ assert.ok(storeHome.indexOf('id="favorite-start"')<storeHome.indexOf('id="city"'));
+ assert.ok(storeHome.indexOf('id="store-favorites"')<storeHome.indexOf('id="stores"'));
+ assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes('id="favorite-start"'));
  const sitemap=fs.readFileSync(path.join(out,"sitemap.xml"),"utf8");
  assert.equal(gaId,"G-2LVGFMJ17Z");
  const pages=htmlFiles(out).filter(f=>!f.endsWith("google9f147e00b9e052c3.html"));
