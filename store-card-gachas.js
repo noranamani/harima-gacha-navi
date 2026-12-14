@@ -10,6 +10,7 @@
 })(typeof window!=="undefined"?window:null,function(){
   const PERIOD_MS=8*60*60*1000; // Display only the first eight hours; archive remains intact.
   const PREVIEW_COUNT=3;
+  const expiryTimers=new WeakMap();
   const detectedAtFormatter=new Intl.DateTimeFormat("ja-JP",{
     timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",
     hour:"2-digit",minute:"2-digit",hourCycle:"h23"
@@ -40,6 +41,16 @@
       grouped.get(e.store).push({name:e.name,url:e.url,detectedAt:e.detectedAt});
     }
     return grouped;
+  }
+
+  function detach(card){
+    const section=card?.querySelector(".card-new-gachas");
+    if(!section)return;
+    if(expiryTimers.has(section)){
+      window.clearTimeout(expiryTimers.get(section));
+      expiryTimers.delete(section);
+    }
+    section.remove();
   }
 
   function attach(card,items,doc){
@@ -99,9 +110,11 @@
       // Detached cards do not need work after a search/filter re-render.
       if(typeof window!=="undefined"&&typeof window.setTimeout==="function"){
         const firstExpiry=Math.min(...fresh.map(e=>Date.parse(e.detectedAt)+PERIOD_MS));
-        window.setTimeout(()=>{
+        const timer=window.setTimeout(()=>{
+          expiryTimers.delete(section);
           if(section.isConnected)updateVisible();
         },Math.max(1,firstExpiry-Date.now()+1));
+        expiryTimers.set(section,timer);
       }
     }
 
@@ -112,5 +125,5 @@
     return true;
   }
 
-  return {byStore,attach,safeOfficialProductUrl};
+  return {byStore,attach,detach,safeOfficialProductUrl};
 });

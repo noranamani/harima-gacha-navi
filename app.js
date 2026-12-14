@@ -2,7 +2,7 @@
 const stores=window.HARIMA_STORES||[];
 let pageStatus={};
 let newGachasByStore=new Map();
-fetch("data/page-status.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data?.pages){pageStatus=data.pages;render()}}).catch(()=>{});
+fetch("data/page-status.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data?.pages&&typeof data.pages==="object"&&!Array.isArray(data.pages)){pageStatus=data.pages;render()}}).catch(()=>{});
 // The list of detected product links is intentionally separate from store
 // metadata, so a failed feed never hides existing store cards.
 fetch("data/product-links-history.json",{cache:"no-store"})
@@ -12,7 +12,11 @@ fetch("data/product-links-history.json",{cache:"no-store"})
     newGachasByStore=window.HARIMA_GACHA_CARDS.byStore(history);
     render();
   }).catch(()=>{});
-function localDate(value){if(!value||Number.isNaN(Date.parse(value)))return null;return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric"}).format(new Date(value))}
+const localFormat=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric"});
+function localDate(value){
+  const time=typeof value==="string"?Date.parse(value):NaN;
+  return Number.isFinite(time)&&time<=Date.now()?localFormat.format(time):null;
+}
 const category=document.getElementById("category"),sort=document.getElementById("sort"),exchangeOnly=document.getElementById("exchange-only");
 const city=document.getElementById("city"),search=document.getElementById("search"),list=document.getElementById("stores"),count=document.getElementById("count");
 for(const name of [...new Set(stores.map(s=>s.category).filter(Boolean))].sort()){const o=document.createElement("option");o.value=name;o.textContent=name;category.append(o)}
@@ -67,7 +71,6 @@ function addFavorite(article,store){
     if(favorites.persistent?.()===false)fav.textContent+="（このページ限り）";
     fav.setAttribute("aria-label",fav.textContent+"："+store.name);
   }
-  reflect();
   fav.addEventListener("click",()=>{
     favorites.toggle(store.name);
     if(canFilter&&favoriteOnly.checked){
@@ -85,10 +88,86 @@ function addFavorite(article,store){
     }
   });
   article.append(fav);
+  return reflect;
+}
+
+// Preserve the actual controls and open product lists as the two optional
+// data files arrive independently. Store objects come from the static catalog.
+const cards=new Map();
+function publishedTime(info){
+  const value=info?.publishedUpdate;
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(value))return 0;
+  const stamp=Date.parse(value.replace(" ","T")+"+09:00");
+  if(!Number.isFinite(stamp)||stamp>Date.now())return 0;
+  const local=new Date(stamp+9*3600000).toISOString().slice(0,16).replace("T"," ");
+  return local===value?stamp:0;
+}
+function updateTime(store){
+  if(!store.inventory)return 0;
+  const info=pageStatus[store.inventory];
+  return info?.status==="OBSERVED"?publishedTime(info):0;
+}
+function pageLabel(store){
+  const info=pageStatus[store.inventory||store.official];
+  const prefix=store.inventory?"商品ページ: ":"店舗公式ページ: ";
+  if(!info)return prefix+"更新日時未確認";
+  if(info.status==="UNAVAILABLE"){
+    return prefix+"今回の取得に失敗"+(store.inventory&&publishedTime(info)?"（前回の公式最終更新 "+info.publishedUpdate+"）":"");
+  }
+  if(info.status!=="OBSERVED")return prefix+"更新日時未確認";
+  if(store.inventory&&publishedTime(info))return prefix+"公式最終更新 "+info.publishedUpdate;
+  const changed=localDate(store.inventory?info.metadataChangedAt:info.contentChangedAt);
+  if(changed)return prefix+(store.inventory?"HTTP情報の変化 ":"ページ変更検知 ")+changed+"（入荷は未確認）";
+  return prefix+(store.inventory?"更新日時未掲載":"前回の確認時点で変更未検知");
+}
+function cell(parent,tag,text,cls){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  if(text)el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function createCard(s){
+  const article=document.createElement("article");
+  article.className="card";
+  cell(article,"span",s.city,"city");
+  cell(article,"h3",s.name);
+  cell(article,"p",s.description);
+  if(s.category||s.address||s.facility||s.hours){
+    const details=cell(article,"div","","store-details");
+    const fields=[s.category,s.capacity?"設置規模: "+s.capacity.toLocaleString("ja-JP")+s.capacityUnit:null,
+      s.exchange?"両替機: "+s.exchange:null,s.access?"アクセス: "+s.access:null,
+      s.facility,s.address,s.hours?"営業時間目安: "+s.hours:null];
+    for(const value of fields)if(value)cell(details,"p",value);
+  }
+  const links=cell(article,"div","","links");
+  function link(label,url,cls){
+    if(!url)return;
+    const a=cell(links,"a",label,cls);
+    a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+  }
+  link("公式Xを見る",s.x);
+  link("公式サイト",s.official);
+  link("公式の商品・在庫情報",s.inventory);
+  if(s.address)link("地図で場所を見る","https://www.google.com/maps/search/?api=1&query="+
+                    encodeURIComponent(s.address+" "+s.name),"map-link");
+  const status=(s.inventory||s.official)?cell(article,"p","","update-status"):null;
+  if(s.x)cell(article,"p","公式X: 投稿日時未取得","update-status");
+  const sync=addFavorite(article,s);
+  let metadata,products;
+  return {article,refresh(){
+    if(status&&metadata!==pageStatus){
+      metadata=pageStatus;
+      status.textContent=pageLabel(s);
+    }
+    if(products!==newGachasByStore){
+      products=newGachasByStore;
+      window.HARIMA_GACHA_CARDS?.attach(article,products.get(s.name)||[],document);
+    }
+    sync?.();
+  }};
 }
 function render(){
-  const expanded=new Set([...list.querySelectorAll('.embed-toggle[aria-expanded="true"]')].map(b=>b.dataset.url));
-  list.replaceChildren();
   const q=search.value.trim().toLocaleLowerCase("ja");
   const only=canFilter&&favoriteOnly.checked;
   const filtered=stores.filter(s=>
@@ -96,20 +175,44 @@ function render(){
     (!city.value||s.city===city.value)&&(!category.value||s.category===category.value)&&
     (s.name+" "+(s.facility||"")+" "+(s.address||"")).toLocaleLowerCase("ja").includes(q)&&
     (!exchangeOnly.checked||!!s.exchange));
-  if(sort.value==="updated"){const updateTime=store=>{const value=store.inventory?pageStatus[store.inventory]?.publishedUpdate:null;if(!value||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(value))return 0;const time=Date.parse(value.replace(" ","T")+"+09:00");return Number.isFinite(time)?time:0};filtered.sort((a,b)=>updateTime(b)-updateTime(a))}else if(sort.value==="capacity"){filtered.sort((a,b)=>(b.capacity||0)-(a.capacity||0))}else if(sort.value==="name"){filtered.sort((a,b)=>a.name.localeCompare(b.name,"ja"))}
-  count.textContent=filtered.length+"店舗";
-  if(!filtered.length){
-    const p=document.createElement("p");p.className="empty";
-    p.textContent=only&&!favorites.count()
-      ?"お気に入りはまだありません。絞り込みを解除し、店舗カードの☆で選んでください。"
-      :"条件に合う店舗が見つかりません。絞り込み条件を変更してください。";
-    list.append(p);
-    return;
+  if(sort.value==="updated")filtered.sort((a,b)=>updateTime(b)-updateTime(a));
+  else if(sort.value==="capacity")filtered.sort((a,b)=>(b.capacity||0)-(a.capacity||0));
+  else if(sort.value==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name,"ja"));
+  const label=filtered.length+"店舗";
+  if(count.textContent!==label)count.textContent=label;
+  const active=list.contains(document.activeElement)?document.activeElement:null;
+  const rect=active?.getBoundingClientRect();
+  const wasVisible=rect&&rect.bottom>0&&rect.top<innerHeight;
+  const keep=new Set(filtered);
+  for(const [store,card] of cards){
+    if(keep.has(store))continue;
+    window.HARIMA_GACHA_CARDS?.detach?.(card.article);
+    card.article.remove();
+    cards.delete(store);
   }
-  for(const s of filtered){const article=document.createElement("article");article.className="card";const badge=document.createElement("span");badge.className="city";badge.textContent=s.city;const title=document.createElement("h3");title.textContent=s.name;const desc=document.createElement("p");desc.textContent=s.description;const links=document.createElement("div");links.className="links";for(const [label,url] of [["公式Xを見る",s.x],["公式サイト",s.official],["公式の商品・在庫情報",s.inventory]]){if(!url)continue;const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;links.append(a)}article.append(badge,title,desc);if(s.category||s.address||s.facility||s.hours){const details=document.createElement("div");details.className="store-details";for(const value of [s.category,s.capacity?"設置規模: "+s.capacity.toLocaleString("ja-JP")+s.capacityUnit:null,s.exchange?"両替機: "+s.exchange:null,s.access?"アクセス: "+s.access:null,s.facility,s.address,s.hours?"営業時間目安: "+s.hours:null]){if(!value)continue;const line=document.createElement("p");line.textContent=value;details.append(line)}article.append(details)}if(s.address){const a=document.createElement("a");a.className="map-link";a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.address+" "+s.name);a.target="_blank";a.rel="noopener noreferrer";a.textContent="地図で場所を見る";links.append(a)}article.append(links);if(s.inventory||s.x){const info=s.inventory?pageStatus[s.inventory]:null;const published=info?.publishedUpdate;const changed=localDate(info?.metadataChangedAt);if(s.inventory){const line=document.createElement("p");line.className="update-status";line.textContent="商品ページ: "+(published?"公式最終更新 "+published:changed?"HTTP情報の変化 "+changed:info?.status==="OBSERVED"?"更新日時未掲載":"更新日時未確認");article.append(line)}else if(s.official){const info=pageStatus[s.official];const line=document.createElement("p");line.className="update-status";const changed=localDate(info?.contentChangedAt);line.textContent="店舗公式ページ: "+(changed?"ページ変更検知 "+changed:info?.status==="OBSERVED"?"監視中（変更未検知）":"更新日時未確認");article.append(line)}if(s.x){const line=document.createElement("p");line.className="update-status";line.textContent="公式X: 投稿日時未取得";article.append(line)}}
-  addFavorite(article,s);
-if(window.HARIMA_GACHA_CARDS){
-  window.HARIMA_GACHA_CARDS.attach(article,newGachasByStore.get(s.name)||[],document);
+  list.querySelector(".empty")?.remove();
+  if(!filtered.length){
+    cell(list,"p",only&&!favorites.count()
+      ?"お気に入りはまだありません。絞り込みを解除し、店舗カードの☆で選んでください。"
+      :"条件に合う店舗が見つかりません。絞り込み条件を変更してください。","empty");
+  }
+  let index=0;
+  for(const store of filtered){
+    if(!cards.has(store))cards.set(store,createCard(store));
+    const card=cards.get(store);
+    card.refresh();
+    const before=list.children[index++]||null;
+    if(before!==card.article)list.insertBefore(card.article,before);
+  }
+  // insertBefore can lose focus on a move. Do not scroll away from a
+  // search field, or back to a control the visitor has already scrolled past.
+  if(active?.isConnected){
+    if(document.activeElement!==active)active.focus({preventScroll:true});
+    if(wasVisible)active.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
+  }else if(active&&canFilter){
+    favoriteOnly.focus();
+  }
 }
-if(false&&s.x){const b=document.createElement("button");b.className="embed-toggle";b.type="button";b.textContent="公式Xの投稿を表示";b.dataset.url=s.x;b.setAttribute("aria-expanded","false");const holder=document.createElement("div");holder.className="embed-holder";holder.hidden=true;article.append(b,holder);if(expanded.has(s.x)){b.setAttribute("aria-expanded","true");b.textContent="投稿表示を閉じる";holder.hidden=false;window.HARIMA_X_EMBED?.mount(holder,s.x,420)}}list.append(article)}}
-city.addEventListener("change",render);category.addEventListener("change",render);sort.addEventListener("change",render);exchangeOnly.addEventListener("change",render);search.addEventListener("input",render);render();
+for(const select of [city,category,sort,exchangeOnly])select.addEventListener("change",render);
+search.addEventListener("input",render);
+render();
