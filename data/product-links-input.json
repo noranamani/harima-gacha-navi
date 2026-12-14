@@ -516,16 +516,16 @@
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "items": [
         {
-          "name": "Polly Pocket™ ミニチュアチャーム3",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118185174"
-        },
-        {
           "name": "【フラットガシャポン】mofusand ミニおりたたみコンテナ",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027372"
         },
         {
           "name": "ペコちゃん お菓子のぬいぐるみクリップ",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
+        },
+        {
+          "name": "Polly Pocket™ ミニチュアチャーム3",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118185174"
         },
         {
           "name": "Art in Gashapon 昆虫骨格標本",
@@ -684,17 +684,16 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-14T06:53:01.740Z",
+    "checkedAt": "2026-12-14T07:08:01.565Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
       "ガシャポンバンダイオフィシャルショップ TSUTAYA太子店",
-      "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "1977ca20f744cfb8c7efd87632cf6d241ad5255c11b2ed657128ca1a4c6a4a08"
+    "sampleSha256": "1410201def1589063e5172585ddeb26e2e607d2a8bfcc44061ff5096ecf8003d"
   }
 }
