@@ -1,68 +1,106 @@
 "use strict";
-(async()=>{
-  const target=document.getElementById("product-diff");
-  const filter=document.getElementById("product-store-filter");
-  const counter=document.getElementById("product-result-count");
-  const checked=document.getElementById("product-checked-at");
-  if(!target||!filter||!counter||!checked)return;
-  const dateTime=value=>new Intl.DateTimeFormat("ja-JP",{
-    timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",
-    hour:"2-digit",minute:"2-digit"
-  }).format(new Date(value));
-  const officialUrl=value=>{
-    try{
-      const u=new URL(value);
-      return u.protocol==="https:"&&u.hostname==="bandainamco-am.co.jp"&&
-        u.pathname.endsWith("/item_details.html")&&u.searchParams.has("product_code");
-    }catch{return false;}
-  };
+(function(){
+ const HOUR=3600000,LIMIT=8*HOUR;
+ const fmt=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",
+   month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+ const dateTime=value=>fmt.format(new Date(value));
+
+ function evidence(data,shops,now){
+  const compared=Date.parse(data?.lastComparedAt);
+  if(!Number.isFinite(compared)||compared>now)
+   return {limited:true,message:"最新の比較時刻を確認できません。各店の公式一覧でご確認ください。"};
+  const c=data.coverage,at=Date.parse(c?.checkedAt);
+  if(!c||!Number.isFinite(at)||at>compared||!shops.size||c.monitoredCount!==shops.size||
+    !Array.isArray(c.verifiedStores)||new Set(c.verifiedStores).size!==c.verifiedStores.length||
+    !c.verifiedStores.every(n=>shops.has(n)))
+   return {limited:true,message:"店舗別の確認状況は不明です。新着がなくても、下の公式一覧から探せます。"};
+  const count=c.verifiedStores.length;
+  const text=dateTime(at)+"（日本時間）の確認　"+shops.size+"店舗中"+count+"店舗の一覧を取得。";
+  if(now-at>=HOUR)return {limited:true,message:text+"更新が遅れています。最新の掲載は各店でご確認ください。"};
+  return {limited:count<shops.size,until:at+HOUR,message:text+(count<shops.size?
+   "残り"+(shops.size-count)+"店舗は確認できていません。":"掲載の変化を調べています。入荷・在庫の確認ではありません。")};
+ }
+
+ function select(data,shops,cards,now){
+  if(!data||data.schemaVersion!==1||!Array.isArray(data.events))throw Error("LISTING_INPUT_INVALID");
+  // Store identity and the direct official URL come from the reviewed HTML.
+  const compared=Date.parse(data.lastComparedAt);
+  const events=data.events.filter(e=>e&&shops.has(e.store)&&shops.get(e.store)===e.inventory&&
+   !/[\x00-\x1f<>]/.test(e.name)&&Date.parse(e.detectedAt)<=compared);
+  const byStore=cards.byStore({schemaVersion:1,events},now);
+  const out=[];
+  for(const [store,items] of byStore)for(const item of items)out.push({...item,store});
+  return out.sort((a,b)=>Date.parse(b.detectedAt)-Date.parse(a.detectedAt));
+ }
+ if(typeof module==="object"&&module.exports){module.exports={evidence,select};return;}
+
+ async function start(){
+  const get=id=>document.getElementById(id);
+  const target=get("product-diff"),filter=get("product-store-filter"),counter=get("product-result-count");
+  const checked=get("product-checked-at"),notice=get("product-coverage");
+  if(!target||!filter||!counter||!checked||!notice)return;
+  const nodes=[...document.querySelectorAll("a[data-product-shop]")];
+  const shops=new Map(nodes.map(a=>[a.dataset.productShop,a.href]));
+  // Count intent without sending the shop, destination, or filter value.
+  let measured=false;
+  for(const a of nodes)a.addEventListener("click",()=>{
+   if(!measured&&typeof window.gtag==="function"){
+    measured=true;
+    try{window.gtag("event","official_inventory_open");}catch{}
+   }
+  });
   try{
-    const result=await fetch("data/product-links-history.json",{cache:"no-store"});
-    if(!result.ok)throw Error("missing data");
-    const data=await result.json();
-    if(data.schemaVersion!==1||!Array.isArray(data.events))throw Error("invalid data");
-    checked.textContent=data.lastComparedAt&&Number.isFinite(Date.parse(data.lastComparedAt))?
-      "最後に比較処理が実行された日時："+dateTime(data.lastComparedAt)+"（日本時間）":
-      "まだ比較処理の実績がありません。";
-    const now=Date.now(),limit=8*60*60*1000;
-    const events=data.events.filter(e=>e&&typeof e.store==="string"&&
-      typeof e.name==="string"&&e.name.length>=2&&e.name.length<=180&&
-      officialUrl(e.url)&&Number.isFinite(Date.parse(e.detectedAt))&&
-      now-Date.parse(e.detectedAt)>=0&&now-Date.parse(e.detectedAt)<limit)
-      .sort((a,b)=>b.detectedAt.localeCompare(a.detectedAt));
-    for(const name of [...new Set(events.map(x=>x.store))].sort((a,b)=>a.localeCompare(b,"ja"))){
-      const option=document.createElement("option");
-      option.value=name;option.textContent=name;filter.append(option);
+   if(!shops.size||shops.size!==nodes.length)throw Error("SHOP_DIRECTORY_MISSING");
+   const result=await fetch("data/product-links-history.json",{cache:"no-store"});
+   if(!result.ok)throw Error("LISTING_UNAVAILABLE");
+   const data=await result.json();
+   const now=Date.now(),events=select(data,shops,window.HARIMA_GACHA_CARDS,now);
+   const compared=Date.parse(data.lastComparedAt);
+   checked.textContent=Number.isFinite(compared)&&compared<=now?
+    "最終比較　"+dateTime(compared)+"（日本時間）":"比較時刻は未確認です。";
+   for(const name of [...new Set(events.map(x=>x.store))].sort((a,b)=>a.localeCompare(b,"ja"))){
+    const option=document.createElement("option");
+    option.value=name;option.textContent=name;filter.append(option);
+   }
+   filter.disabled=!events.length;
+   let timer=null;
+   const render=()=>{
+    if(timer!==null)clearTimeout(timer);
+    const current=Date.now(),state=evidence(data,shops,current);
+    notice.textContent=state.message;notice.dataset.state=state.limited?"limited":"complete";
+    const fresh=events.filter(e=>current>=Date.parse(e.detectedAt)&&current-Date.parse(e.detectedAt)<LIMIT);
+    const deadlines=fresh.map(e=>Date.parse(e.detectedAt)+LIMIT);
+    if(state.until)deadlines.push(state.until);
+    if(deadlines.length)timer=setTimeout(render,Math.max(1,Math.min(...deadlines)-Date.now()+1));
+    const visible=fresh.filter(e=>!filter.value||e.store===filter.value);
+    target.replaceChildren();
+    counter.textContent=!visible.length&&state.limited?"確認範囲に制限あり":visible.length+"件";
+    if(!visible.length){
+     const p=document.createElement("p");
+     p.textContent=state.limited?"現在表示できる新着記録はありません。下の公式一覧でもご確認ください。":
+      "直近8時間に"+(filter.value?"選択した店舗":"対象の店舗")+"で初めて検出した商品リンクはありません。";
+     target.append(p);return;
     }
-    let expiryTimer=null;
-    const render=()=>{
-      if(expiryTimer!==null)clearTimeout(expiryTimer);
-      const current=Date.now();
-      const fresh=events.filter(e=>current>=Date.parse(e.detectedAt)&&current-Date.parse(e.detectedAt)<limit);
-      const deadlines=fresh.map(e=>Date.parse(e.detectedAt)+limit);
-      if(deadlines.length)expiryTimer=setTimeout(render,Math.max(1,Math.min(...deadlines)-Date.now()+1));
-      target.replaceChildren();
-      const visible=fresh.filter(e=>!filter.value||e.store===filter.value);
-      counter.textContent=visible.length+"件";
-      if(!visible.length){
-        const p=document.createElement("p");p.textContent="直近8時間以内に、この店舗の新しい商品リンクは検出されていません。";target.append(p);return;
-      }
-      const list=document.createElement("ul");list.className="product-event-list";
-      for(const event of visible){
-        const li=document.createElement("li");li.className="product-event";
-        const info=document.createElement("p");info.className="product-event-meta";
-        info.textContent=dateTime(event.detectedAt)+" 検出 ・ "+event.store;
-        const a=document.createElement("a");a.href=event.url;a.textContent=event.name;
-        a.target="_blank";a.rel="noopener noreferrer";
-        li.append(info,a);list.append(li);
-      }
-      target.append(list);
-    };
-    filter.addEventListener("change",render);
-    render();
+    const list=document.createElement("ul");list.className="product-event-list";
+    for(const event of visible){
+     const li=document.createElement("li");li.className="product-event";
+     const info=document.createElement("p");info.className="product-event-meta";
+     info.textContent=dateTime(event.detectedAt)+" 検出 ・ "+event.store;
+     const a=document.createElement("a");a.href=event.url;a.textContent=event.name;
+     a.target="_blank";a.rel="noopener noreferrer";
+     li.append(info,a);list.append(li);
+    }
+    target.append(list);
+   };
+   filter.addEventListener("change",render);
+   document.addEventListener("visibilitychange",()=>{if(!document.hidden)render();});
+   render();
   }catch{
-    checked.textContent="確認日時を取得できません。";
-    counter.textContent="—";
-    target.textContent="現在、新規掲載情報を読み込めません。店舗ごとの公式商品一覧をご確認ください。";
+   filter.disabled=true;
+   checked.textContent="確認日時を取得できません。";
+   counter.textContent="—";
+   target.textContent="現在、新規掲載情報を読み込めません。店舗ごとの公式商品一覧をご確認ください。";
   }
+ }
+ start();
 })();

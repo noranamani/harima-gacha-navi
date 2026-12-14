@@ -4,7 +4,7 @@ const fs=require("node:fs"),path=require("node:path");
 const root=path.resolve(__dirname,".."),out=path.join(root,"dist-cloudflare");
 const {execFileSync}=require("node:child_process");
 const {writeGuides,nav}=require("./cloudflare-editorial-guides.cjs");
-const {readCityCatalog,regionalPage}=require("./cloudflare-city-seo.cjs");
+const {readCityCatalog,regionalPage,inventoryDirectory}=require("./cloudflare-city-seo.cjs");
 const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
 const adConfig=readConfig(root);
 const {readAnalytics,addAnalytics,privacy:analyticsPrivacy}=require("./ga4.cjs");
@@ -33,6 +33,12 @@ for(const file of paths){
  if(!/<link rel="canonical" href="[^"]+">/.test(html))throw Error("Missing canonical: "+file);
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
  if(production&&file.startsWith("city/"))html=regionalPage(html,cityCatalog);
+ if(file==="product-updates.html"){
+  const approved=JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8"));
+  const directory=inventoryDirectory(cityCatalog||readCityCatalog(root),approved);
+  html=html.replace("</main>",directory+"</main>");
+  if(!directory)html=html.replace('<a href="#official-lists">地域別の公式一覧 ↓</a>',"");
+ }
  // Add editorial navigation without changing the old GitHub Pages source.
  if(file==="index.html"||file==="guide.html")html=html.replace("</main>",nav()+"</main>");
  // Put the primary destination above the filters, not below the store cards.

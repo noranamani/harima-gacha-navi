@@ -1,6 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{execFileSync}=require("node:child_process");
-const root=path.resolve(__dirname,"..");
+const root=require("./cloudflare-test-root.cjs").testRoot(test);
 const {readAnalytics,tag,addAnalytics,assertAnalytics}=require("./ga4.cjs");
 const gaId=readAnalytics(root);
 function htmlFiles(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(d=>d.isDirectory()?htmlFiles(path.join(dir,d.name)):d.name.endsWith(".html")?[path.join(dir,d.name)]:[]);}
@@ -33,6 +33,11 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.deepEqual(fs.readFileSync(path.join(out,"google9f147e00b9e052c3.html")),fs.readFileSync(path.join(root,"google9f147e00b9e052c3.html")));
  assert.ok(!sitemap.includes("google9f147e00b9e052c3.html"));
  const home=fs.readFileSync(path.join(out,"index.html"),"utf8");
+ const listing=fs.readFileSync(path.join(out,"product-updates.html"),"utf8");
+ const approved=JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8"));
+ assert.equal((listing.match(/data-product-shop=/g)||[]).length,approved.stores.length);
+ assert.ok(listing.indexOf('src="store-card-gachas.js"')<listing.indexOf('src="product-updates.js"'));
+ assert.ok(listing.includes('id="product-coverage"')&&listing.includes('id="official-lists"'));
  for(const url of ["https://harima-yorimichi.pages.dev/","https://noranamani-gadget-deals.pages.dev/"]){
   assert.equal(home.split('href="'+url+'"').length-1,1);
   assert.ok(!sitemap.includes(url));

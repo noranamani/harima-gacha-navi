@@ -16,13 +16,9 @@
   });
 
   function safeOfficialProductUrl(raw){
-    try{
-      const url=new URL(raw);
-      return url.protocol==="https:" && url.hostname==="bandainamco-am.co.jp" &&
-        !url.username&&!url.password&&!url.port&&!url.hash &&
-        url.pathname.endsWith("/item_details.html") &&
-        !!url.searchParams.get("product_code");
-    }catch{return false;}
+    return typeof raw==="string"&&
+      /^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/item\/item_details\.html\?product_code=\d{1,18}$/.test(raw)&&
+      new URL(raw).href===raw;
   }
 
   function byStore(history,nowMs=Date.now()){

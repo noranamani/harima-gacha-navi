@@ -33,4 +33,29 @@ function regionalPage(html,groups){
   .replace(/<meta name="description" content="[^"]+">/,'<meta name="description" content="'+esc(description)+'">')
   .replace(marker,section+'<section class="grid" id="area-stores" aria-label="'+esc(city)+'の店舗一覧">');
 }
-module.exports={readCityCatalog,regionalPage};
+function inventoryDirectory(groups,approved){
+ if(approved?.publicationApproved!==true||approved?.schemaVersion!==1||
+   !Array.isArray(approved.stores)||!approved.stores.length)return "";
+ const names=new Set(approved.stores.map(s=>s.name));
+ if(names.size!==approved.stores.length)throw Error("DUPLICATE_PRODUCT_STORE");
+ const rows=[],seen=new Set();
+ for(const [city,stores] of groups){
+  for(const s of stores){
+   if(!names.has(s.name))continue;
+   if(seen.has(s.name)||s.inventory!==s.official+"item/"||
+      !/^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/store\/[A-Za-z0-9_]+\/item\/$/.test(s.inventory))
+    throw Error("PRODUCT_STORE_MISMATCH");
+   seen.add(s.name);
+   rows.push('<li><span>'+esc(city)+'</span><a data-product-shop="'+esc(s.name)+'" href="'+esc(s.inventory)+
+    '" target="_blank" rel="noopener noreferrer">'+esc(s.name)+' ↗</a></li>');
+  }
+ }
+ if(seen.size!==names.size)throw Error("MISSING_PRODUCT_STORE");
+ return '<section class="notice" id="official-lists" aria-labelledby="lists-title">'+
+  '<h2 id="lists-title">地域から公式の商品一覧を開く</h2>'+
+  '<p>新着の表示がないときも、対象の'+rows.length+'店舗から探せます。店舗名を選ぶと公式サイトが別タブで開きます。出発前に最新の案内をご確認ください。</p>'+
+  '<ul class="inventory-directory">'+rows.join("")+'</ul>'+
+  '<div class="links"><a href="index.html#area-directory">ほかの店舗を市町村から探す</a>'+
+  '<a href="gacha-new-item-guide.html">新着の見方と注意点</a></div></section>';
+}
+module.exports={readCityCatalog,regionalPage,inventoryDirectory};

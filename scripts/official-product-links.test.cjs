@@ -1,6 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
-const {extractOfficialProducts,updateApprovedProducts}=require("./official-product-links.cjs");
+const {extractOfficialProducts,updateApprovedProducts,withCapture,readCapture}=require("./official-product-links.cjs");
 const {build}=require("./build-product-link-diff.cjs");
 const INVENTORY="https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/sample/item/";
 const item=id=>"https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code="+id;
@@ -133,4 +133,52 @@ test("damaged observed URLs and future baseline fail closed",()=>{
  assert.throws(()=>build({input:initial,previous:prev,storeMap:catalog,
   observed:{schemaVersion:1,startedAt:"2026-11-03T00:00:00Z",stores:[]},
   now:new Date("2026-11-05T00:00:00Z")}),/PRODUCT_OBSERVED_STORE_MISSING/);
+});
+
+test("a truncated or malformed store retains its sample without hiding valid peers",()=>{
+ const stores=["first","second","third","fourth"].map(name=>({...initial.stores[0],name}));
+ const config={...initial,stores},old=structuredClone(config);
+ const changed=[...stores[0].items.slice(0,4),{name:"新しい商品",url:item("778899")}];
+ const data=new Map([["first",changed],["second",changed.slice(0,1)],
+   ["third",stores[2].items],["fourth",[...changed,changed[0]]]]);
+ const next=updateApprovedProducts(config,data);
+ assert.deepEqual(next.verifiedStores,["first","third"]);
+ assert.equal(next.skipped,2);assert.equal(next.updated,1);
+ assert.deepEqual(next.config.stores[1],old.stores[1]);
+ assert.deepEqual(next.config.stores[3],old.stores[3]);
+ assert.deepEqual(config,old);
+ const now=new Date("2026-12-14T01:15:30.000Z");
+ const input=withCapture(next,"2026-12-14T01:15:00.000Z");
+ assert.equal(readCapture(input,now).monitoredCount,4);
+ const storeMap=new Map(stores.map(s=>[s.name,{inventory:INVENTORY}]));
+ const observed={schemaVersion:1,startedAt:"2026-12-01T00:00:00Z",stores};
+ const first=build({input,previous:{schemaVersion:1,stores},observed,storeMap,now});
+ assert.equal(first.addedCount,1);
+ assert.deepEqual(first.history.coverage,first.snapshot.coverage);
+ assert.deepEqual(first.history.coverage.verifiedStores,["first","third"]);
+ assert.equal(first.history.events[0].detectedAt,input.capture.checkedAt);
+ const again=build({input,previous:first.snapshot,observed:first.observed,
+    history:first.history,storeMap,now:new Date("2026-12-14T02:15:00Z")});
+ assert.equal(again.addedCount,0);
+ assert.equal(again.history.coverage.checkedAt,first.history.coverage.checkedAt);
+ assert.equal(again.snapshot.updatedAt,first.snapshot.updatedAt);
+ assert.deepEqual(again.history.events,first.history.events);
+});
+test("capture proof rejects mutation, future and unknown shops; failure never empties samples",()=>{
+ const now=new Date("2026-12-14T01:15:00Z");
+ const failed=withCapture(updateApprovedProducts(initial,new Map()),now.toISOString());
+ assert.deepEqual(readCapture(failed,now).verifiedStores,[]);
+ assert.deepEqual(failed.stores,initial.stores);
+ assert.equal(readCapture(initial,now),null);
+ for(const change of [{checkedAt:"2026-12-14T01:15:01.000Z"},{verifiedStores:["unapproved"]},
+   {verifiedStores:["公式テスト店","公式テスト店"]},{sampleSha256:"f".repeat(64)}])
+   assert.throws(()=>readCapture({...failed,capture:{...failed.capture,...change}},now),/EVIDENCE_INVALID/);
+ assert.throws(()=>readCapture({...failed,stores:[]},now),/EVIDENCE_INVALID/);
+});
+test("malformed entities and ambiguous or noncanonical product links are isolated",()=>{
+ const html=link("222","無効&#99999999999;")+link("555","商品A")+
+  '<a href="'+item("666")+'&product_code=777">商品B</a>'+
+  '<a href="'+item("999").replace("https://","https://bad@")+'">商品C</a>'+
+  link("x","商品D");
+ assert.deepEqual(extractOfficialProducts(html,INVENTORY),[{name:"商品A",url:item("555")}]);
 });

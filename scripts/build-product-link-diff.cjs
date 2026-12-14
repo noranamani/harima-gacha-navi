@@ -9,25 +9,19 @@
  * unreliable old "new" events and warm up for 24h; do not invent arrivals.
  */
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+const {readCapture,officialProduct}=require("./official-product-links.cjs");
 const inputPath="data/product-links-input.json";
 const snapshotPath="data/product-links-snapshot.json";
 const diffPath="data/product-links-diff.json";
 const historyPath="data/product-links-history.json";
 const observedPath="data/product-links-observed.json";
 const KEEP_MS=30*86400000, WARMUP_MS=24*3600000, MAX_SEEN_PER_STORE=4000;
-const HOST="bandainamco-am.co.jp";
 const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
 
 function validItem(item){
   if(!item||typeof item.name!=="string"||item.name.length<2||item.name.length>180
       ||typeof item.url!=="string")return false;
-  try {
-    const u=new URL(item.url);
-    return u.protocol==="https:"&&u.hostname===HOST&&
-      !u.username&&!u.password&&!u.hash&&
-      u.pathname.endsWith("/item_details.html")&&
-      !!u.searchParams.get("product_code");
-  }catch{return false;}
+  return officialProduct(item.url)&&!/[\x00-\x1f<>]/.test(item.name);
 }
 function uniqueEvents(events,nowMs){
   const filtered=events.filter(e=>e&&typeof e.store==="string"&&
@@ -62,6 +56,7 @@ function build({input,previous=null,history={schemaVersion:1,events:[]},
     throw Error("PRODUCT_OBSERVED_STATE_INVALID");
   const migrating=observed===null;
   const stamp=now.toISOString();
+  const coverage=readCapture(input,now);
   const beforeMap=new Map((previous?.stores||[]).map(s=>[s.name,s]));
   const observedMap=new Map((observed?.stores||[]).map(s=>[s.name,s]));
   if(observedMap.size!==(observed?.stores||[]).length)
@@ -107,10 +102,10 @@ function build({input,previous=null,history={schemaVersion:1,events:[]},
       if(unique.has(item.url))continue;
       unique.set(item.url,item);
       newObservations++;
-      if(eligible){
+      if(eligible&&(!coverage||coverage.verifiedStores.includes(entry.name))){
         added.push(item);
         newEvents.push({
-          detectedAt:stamp,store:entry.name,name:item.name,
+          detectedAt:coverage?.checkedAt||stamp,store:entry.name,name:item.name,
           url:item.url,inventory:storeMap.get(entry.name).inventory
         });
       }
@@ -138,11 +133,14 @@ function build({input,previous=null,history={schemaVersion:1,events:[]},
   const kept=migrating?[]:uniqueEvents(history.events,now.getTime());
   const all=uniqueEvents([...newEvents,...kept],now.getTime());
   return {
-    snapshot:unchanged?null:{schemaVersion:1,updatedAt:stamp,stores:snapshot},
+    snapshot:unchanged&&!coverage?null:{schemaVersion:1,
+      updatedAt:unchanged?previous.updatedAt:stamp,stores:snapshot,
+      ...(coverage?{coverage}:{})},
     diff:{schemaVersion:1,updatedAt:stamp,
       notice:"新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
       stores:diff},
     history:{schemaVersion:1,lastComparedAt:stamp,retentionDays:30,
+      ...(coverage?{coverage}:{}),
       events:all},
     observed:{schemaVersion:1,startedAt:migrating?stamp:observed.startedAt,
       warmupHours:24,stores:seenStores},
