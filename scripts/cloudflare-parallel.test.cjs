@@ -51,6 +51,10 @@ test("Cloudflare output includes city and product pages but not internal files o
  for(const file of htmlFiles(out).filter(p=>!path.basename(p).startsWith("google"))){
   const html=fs.readFileSync(file,"utf8");
   const canonical=/<link rel="canonical" href="([^"]+)">/.exec(html)[1];
+  assert.equal((html.match(/href="#main-content"/g)||[]).length,1);
+  assert.equal((html.match(/id="main-content"/g)||[]).length,1);
+  assert.ok(html.indexOf('href="#main-content"')<html.indexOf("<header>"));
+  assert.ok(html.includes('<main class="wrap" id="main-content" tabindex="-1">'));
   const scripts=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)];
   assert.equal(scripts.length,1);
   const data=JSON.parse(scripts[0][1]);

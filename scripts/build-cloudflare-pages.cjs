@@ -66,11 +66,21 @@ for(const file of paths){
  if(!html.includes('href="'+prefix+'privacy.html"'))html=html.replace("</footer>",'<div class="wrap"><a href="'+prefix+'guide.html">使い方</a> · <a href="'+prefix+'about.html">運営・お問い合わせ</a> · <a href="'+prefix+'privacy.html">プライバシーポリシー</a></div></footer>');
  if(production){
   if(file==="privacy.html")html=html.replace("<h2>外部リンク</h2>",analyticsPrivacy+"<h2>外部リンク</h2>");
+  if(html.includes("<body>")&&html.includes('<main class="wrap">')&&!html.includes('id="main-content"')){
+   html=html.replace("<body>",'<body><a class="skip-link" href="#main-content">本文へ移動</a>')
+    .replace('<main class="wrap">','<main class="wrap" id="main-content" tabindex="-1">');
+  }
   html=addAnalytics(addSiteMetadata(html,url),measurementId);
  }
  fs.writeFileSync(p,html);
 }
 applyVerification({out,production,config:adConfig});
+if(production)fs.appendFileSync(path.join(out,"style.css"),`
+.skip-link{position:fixed;z-index:100;top:8px;left:8px;transform:translateY(-160%);color:#fff;background:#174a75;padding:12px 18px;border-radius:6px}
+.skip-link:focus{transform:none}
+.skip-link:focus-visible,main:focus-visible,.links a:focus-visible{outline:3px solid #1761ba;outline-offset:3px}
+nav.links a,nav .links a{display:inline-flex;align-items:center;min-height:44px}
+`);
 fs.appendFileSync(path.join(out,"style.css"),"\n.editorial-table-wrap{overflow-x:auto}.editorial-table{border-collapse:collapse;width:100%;font-size:.95rem}.editorial-table th,.editorial-table td{padding:10px 12px;border-bottom:1px solid #dce5f1;text-align:left;vertical-align:top}.editorial-table thead{background:#eef3fa}.editorial-guides li,.notice li{line-height:1.8;margin-bottom:6px}\n");
 fs.writeFileSync(path.join(out,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join("\n")+'\n</urlset>\n');
 // Redirect only the two public JSON endpoints. No server-side fetch or Functions.
