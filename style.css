@@ -17,12 +17,18 @@
 .inventory-directory span{font-size:.85rem;font-weight:700;color:#415571}
 .inventory-directory a{display:block;min-height:44px;padding-top:.4rem;line-height:1.6;overflow-wrap:anywhere}
 .inventory-directory a:focus-visible,#product-store-filter:focus-visible{outline:3px solid #1761ba;outline-offset:3px}
-#product-store-filter{width:100%;max-width:38rem;min-height:44px;font-size:1rem}
-#product-coverage:not(:empty){padding:.7rem 1rem;background:#eef4fe;color:#233e68;border-radius:10px}
+#product-store-filter{display:block;width:100%;max-width:38rem;min-height:44px;font-size:1rem}
+.listing-report{margin:1rem 0}
+.listing-observed{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem .8rem}
+#product-coverage{padding:.6rem .85rem;line-height:1.55;min-height:calc(3.1em + 1.2rem);background:#eef4fe;color:#233e68;border-radius:10px;margin:.6rem 0}
+#product-coverage:empty:before{content:"店舗ごとの確認状況は、データを取得できた場合に表示します。"}
 #product-coverage[data-state=limited]{background:#fff2d8;color:#703b00}
 .coverage-about summary{color:#174b85;cursor:pointer;font-weight:700;padding:12px 0}
-#recent-list .section-head{flex-wrap:wrap;gap:.4rem 1.2rem}
-#product-result-count{font-size:.88rem}
+#product-result-count{font-size:.9rem;font-weight:700;min-height:1.5em}
+@media(max-width:560px){
+ .listing-observed{display:grid;grid-template-columns:minmax(0,1fr)}
+ #product-coverage{min-height:calc(4.65em + 1.2rem)}
+}
 #recent-list,#official-lists{scroll-margin-top:1rem}
 .product-preview-list{padding-left:20px;display:grid;gap:10px}
 .product-preview-list li{line-height:1.65}
@@ -40,6 +46,8 @@
 .card-gacha-extra .card-gacha-list{margin-top:9px}
 .card-gacha-note{display:block;font-size:.75rem;line-height:1.5;color:#667486;margin-top:12px}
 #store-heading{scroll-margin-top:14px}
+.store-shortcut{min-height:50px;display:flex;align-items:center}
+.store-shortcut .store-action{line-height:1.5}
 .store-toolbar:not([hidden]){display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;background:#f5f8ff;border:1px solid #dbe7f6;border-radius:14px;padding:14px;margin-bottom:18px}
 .store-toolbar .favorite-filter{margin:0;min-height:44px;cursor:pointer}
 .store-toolbar p{margin:0;flex-basis:100%;font-size:.9rem;color:#44546c;line-height:1.65}

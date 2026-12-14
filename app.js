@@ -9,7 +9,8 @@ fetch("data/product-links-history.json",{cache:"no-store"})
   .then(r=>r.ok?r.json():null)
   .then(history=>{
     if(!history||!window.HARIMA_GACHA_CARDS)return;
-    newGachasByStore=window.HARIMA_GACHA_CARDS.byStore(history);
+    const shops=new Map(stores.filter(s=>s.inventory).map(s=>[s.name,s.inventory]));
+    newGachasByStore=window.HARIMA_GACHA_CARDS.byStore(history,Date.now(),shops);
     render();
   }).catch(()=>{});
 const localFormat=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric"});

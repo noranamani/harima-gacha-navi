@@ -8,10 +8,17 @@
     const response=await fetch("../../data/product-links-history.json",{cache:"no-store"});
     if(!response.ok)return;
     const history=await response.json();
-    const entries=window.HARIMA_GACHA_CARDS.byStore(history);
-    for(const card of document.querySelectorAll(".card[data-store-name]")){
+    const api=window.HARIMA_GACHA_CARDS;
+    const cards=document.querySelectorAll(".card[data-store-name]");
+    const shops=new Map();
+    for(const card of cards){
+      const links=[...card.querySelectorAll(".links a[href]")].filter(a=>api.safeInventoryUrl(a.href));
+      if(links.length===1)shops.set(card.dataset.storeName,links[0].href);
+    }
+    const entries=api.byStore(history,Date.now(),shops);
+    for(const card of cards){
       const name=card.dataset.storeName;
-      window.HARIMA_GACHA_CARDS.attach(card,entries.get(name)||[],document);
+      api.attach(card,entries.get(name)||[],document);
     }
   }catch{
     // A missing history must not prevent a city page from displaying stores.

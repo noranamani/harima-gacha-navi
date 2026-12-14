@@ -22,15 +22,26 @@
       new URL(raw).href===raw;
   }
 
-  function byStore(history,nowMs=Date.now()){
+  function safeInventoryUrl(value){
+    return typeof value==="string" &&
+      /^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/store\/[A-Za-z0-9_]+\/item\/$/.test(value);
+  }
+
+  // All three public views use the reviewed store link from their own
+  // catalog. A feed entry cannot move a product to a different branch.
+  function byStore(history,nowMs=Date.now(),shops=null){
     if(!history || history.schemaVersion!==1 || !Array.isArray(history.events) ||
        !Number.isFinite(nowMs))throw Error("CARD_GACHA_HISTORY_INVALID");
+    const compared=typeof history.lastComparedAt==="string"?Date.parse(history.lastComparedAt):NaN;
+    if(shops&&(!Number.isFinite(compared)||compared>nowMs))return new Map();
     const filtered=history.events.filter(e=>{
       if(!e||typeof e.store!=="string"||!e.store.trim()||e.store.length>200||
          typeof e.name!=="string"||e.name.length<2||e.name.length>180||
-         typeof e.detectedAt!=="string"||!safeOfficialProductUrl(e.url))return false;
+         /[\x00-\x1f<>]/.test(e.name)||typeof e.detectedAt!=="string")return false;
       const when=Date.parse(e.detectedAt);
-      return Number.isFinite(when)&&when<=nowMs&&nowMs-when<PERIOD_MS;
+      if(!Number.isFinite(when)||when>nowMs||nowMs-when>=PERIOD_MS)return false;
+      if(shops&&(when>compared||!safeInventoryUrl(e.inventory)||shops.get(e.store)!==e.inventory))return false;
+      return safeOfficialProductUrl(e.url);
     }).sort((a,b)=>Date.parse(b.detectedAt)-Date.parse(a.detectedAt));
     const grouped=new Map(),seen=new Set();
     for(const e of filtered){
@@ -125,5 +136,5 @@
     return true;
   }
 
-  return {byStore,attach,detach,safeOfficialProductUrl};
+  return {byStore,attach,detach,safeInventoryUrl,safeOfficialProductUrl};
 });

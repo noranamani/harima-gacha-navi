@@ -87,6 +87,11 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.equal((listing.match(/data-product-shop=/g)||[]).length,approved.stores.length);
  assert.ok(listing.indexOf('src="store-card-gachas.js"')<listing.indexOf('src="product-updates.js"'));
  assert.ok(listing.includes('id="product-coverage"')&&listing.includes('id="official-lists"'));
+ for(const id of ["product-coverage","product-result-count","product-checked-at","product-diff"]){
+   assert.ok(listing.indexOf('id="product-store-filter"')<listing.indexOf('id="'+id+'"'));
+ }
+ assert.match(listing,/<select id="product-store-filter" disabled>/);
+ assert.match(storeHome,/<div class="store-shortcut"><button[^>]*id="favorite-start"/);
  for(const url of ["https://harima-yorimichi.pages.dev/","https://noranamani-gadget-deals.pages.dev/"]){
   assert.equal(home.split('href="'+url+'"').length-1,1);
   assert.ok(!sitemap.includes(url));

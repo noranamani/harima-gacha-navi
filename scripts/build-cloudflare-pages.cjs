@@ -48,7 +48,8 @@ for(const file of paths){
    '<div class="links"><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
    '<a href="#area-directory">市町村別の店舗一覧</a><a href="gacha-new-item-guide.html">新着情報の見方</a></div>'+
    '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p>'+
-   '<button type="button" class="store-action" id="favorite-start" aria-controls="stores" hidden>店舗一覧へ</button></nav>';
+   '<div class="store-shortcut"><button type="button" class="store-action" id="favorite-start" aria-controls="stores" hidden>店舗一覧へ</button>'+
+   '<noscript>店舗は市町村別の一覧から探せます。</noscript></div></nav>';
   const start='<main class="wrap">';
   if(!html.includes(start)||!html.includes('<section class="notice"><h2>市町村別の店舗一覧</h2>'))throw Error("Home navigation anchor missing");
   html=html.replace(start,start+quick).replace('<section class="notice"><h2>市町村別の店舗一覧</h2>','<section class="notice" id="area-directory"><h2>市町村別の店舗一覧</h2>');

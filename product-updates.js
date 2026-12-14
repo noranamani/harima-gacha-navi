@@ -23,11 +23,7 @@
 
  function select(data,shops,cards,now){
   if(!data||data.schemaVersion!==1||!Array.isArray(data.events))throw Error("LISTING_INPUT_INVALID");
-  // Store identity and the direct official URL come from the reviewed HTML.
-  const compared=Date.parse(data.lastComparedAt);
-  const events=data.events.filter(e=>e&&shops.has(e.store)&&shops.get(e.store)===e.inventory&&
-   !/[\x00-\x1f<>]/.test(e.name)&&Date.parse(e.detectedAt)<=compared);
-  const byStore=cards.byStore({schemaVersion:1,events},now);
+  const byStore=cards.byStore(data,now,shops);
   const out=[];
   for(const [store,items] of byStore)for(const item of items)out.push({...item,store});
   return out.sort((a,b)=>Date.parse(b.detectedAt)-Date.parse(a.detectedAt));
@@ -62,19 +58,27 @@
     const option=document.createElement("option");
     option.value=name;option.textContent=name;filter.append(option);
    }
-   filter.disabled=!events.length;
-   let timer=null;
+   let timer=null,previous=null;
    const render=()=>{
     if(timer!==null)clearTimeout(timer);
     const current=Date.now(),state=evidence(data,shops,current);
-    notice.textContent=state.message;notice.dataset.state=state.limited?"limited":"complete";
+    if(notice.textContent!==state.message)notice.textContent=state.message;
+    notice.dataset.state=state.limited?"limited":"complete";
     const fresh=events.filter(e=>current>=Date.parse(e.detectedAt)&&current-Date.parse(e.detectedAt)<LIMIT);
     const deadlines=fresh.map(e=>Date.parse(e.detectedAt)+LIMIT);
     if(state.until)deadlines.push(state.until);
     if(deadlines.length)timer=setTimeout(render,Math.max(1,Math.min(...deadlines)-Date.now()+1));
     const visible=fresh.filter(e=>!filter.value||e.store===filter.value);
-    target.replaceChildren();
+    filter.disabled=!fresh.length;
+    const activeStores=new Set(fresh.map(e=>e.store));
+    for(const option of filter.options){
+     option.disabled=!!option.value&&!activeStores.has(option.value);
+    }
+    // Returning from an official page must not replace a still-focused link.
+    if(visible.length&&previous?.length===visible.length&&visible.every((e,i)=>previous[i]===e))return;
+    previous=visible;
     counter.textContent=!visible.length&&state.limited?"確認範囲に制限あり":visible.length+"件";
+    target.replaceChildren();
     if(!visible.length){
      const p=document.createElement("p");
      p.textContent=state.limited?"現在表示できる新着記録はありません。下の公式一覧でもご確認ください。":
@@ -97,6 +101,8 @@
    render();
   }catch{
    filter.disabled=true;
+   notice.textContent="店舗別の確認状況は不明です。下の公式商品一覧は引き続き使えます。";
+   notice.dataset.state="limited";
    checked.textContent="確認日時を取得できません。";
    counter.textContent="—";
    target.textContent="現在、新規掲載情報を読み込めません。店舗ごとの公式商品一覧をご確認ください。";

@@ -19,15 +19,18 @@
 <p>公式の店舗別商品一覧で過去に観測していない商品リンクを検出したとき、検出から8時間以内の<strong>商品名と公式商品ページへのリンクのみ</strong>を表示します。入荷・再入荷・在庫の有無は保証しません。公式一覧への初掲載は、実店舗への入荷時刻や新発売日を示すものではありません。8時間を過ぎると表示から外れますが、誤検出防止用の観測履歴は保持します。</p>
 <p>現在の対象は取得を承認したバンダイ公式ショップなどの対象店舗の<strong>一覧先頭ページに掲載された商品</strong>です。初回取得と取得方法の変更時は比較の基準として保存し、古い商品の再表示を新着扱いしないため24時間の学習期間を設けます。確認頻度は最短15分ですが、GitHub Actionsの起動遅延や公式サイト側の取得制限により遅れる場合があります。</p>
 </details>
-<p id="product-checked-at" class="update-status">最終比較日時を確認しています。</p>
-<p id="product-coverage" role="status"></p>
 <noscript>新着の絞り込みにはJavaScriptが必要です。下の公式商品一覧から各店の情報を確認できます。</noscript>
 </section>
 <section class="notice" id="recent-list">
-<div class="section-head"><h2>直近8時間の新着</h2><span id="product-result-count"></span></div>
+<h2>直近8時間の新着</h2>
 <label for="product-store-filter">店舗で絞り込む</label>
-<select id="product-store-filter"><option value="">すべての対象店舗</option></select>
-<div id="product-diff" aria-live="polite">情報を確認しています。</div>
+<select id="product-store-filter" disabled><option value="">すべての対象店舗</option></select>
+<div class="listing-report">
+  <div class="listing-observed"><span id="product-result-count"></span>
+    <span id="product-checked-at" class="update-status">最終比較日時を確認しています。</span></div>
+  <p id="product-coverage" role="status"></p>
+</div>
+<div id="product-diff" aria-live="polite">情報を確認しています。店舗別の公式一覧は下からご覧いただけます。</div>
 </section>
 </main>
 <footer><div class="wrap">播磨ガチャ入荷ナビ · 公式情報へのリンク集</div></footer>
