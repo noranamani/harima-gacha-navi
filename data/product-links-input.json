@@ -556,6 +556,10 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
         },
         {
+          "name": "赤見かるび たべすぎまして・・・",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118202307"
+        },
+        {
           "name": "“ピクサーキャラクター” 手作りおやつチャーム #しぼりクッキー",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770026931"
         },
@@ -582,10 +586,6 @@
         {
           "name": "ジュエルペット キラキラミラー風コレクション",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186904"
-        },
-        {
-          "name": "赤見かるび たべすぎまして・・・",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118202307"
         },
         {
           "name": "ジュエルポッド ミニチュアチャームコレクション",
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-15T11:53:02.861Z",
+    "checkedAt": "2026-12-15T12:08:03.126Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "bfa30bdd9b2eb29ae75461c6bf78031ac541925a9284d2b4df7e7263ea7e13cc"
+    "sampleSha256": "c95244b3ce59d26a85745cb99bfed95436839803fe0a00500a064f63e1d8e77f"
   }
 }
