@@ -45,6 +45,11 @@ test("directory only shows approved name/official-store pairs even without a fee
  const groups=new Map([["姫路市",stores]]);
  const html=inventoryDirectory(groups,config);
  assert.equal((html.match(/data-product-shop=/g)||[]).length,2);
+ assert.deepEqual([...html.matchAll(/id="(shop-\d+)"/g)].map(m=>m[1]),["shop-1","shop-2"]);
+ assert.equal(html.split('href="index.html?city='+encodeURIComponent("姫路市")+'#store-heading"').length-1,2);
+ const escaped=inventoryDirectory(new Map([['A&B" #',stores]]),config);
+ assert.ok(escaped.includes('city=A%26B%22%20%23#store-heading'));
+ assert.ok(!escaped.includes('A&B" #'));
  assert.ok(!html.includes("非対象店")&&!html.includes("商品1"));
  assert.equal(inventoryDirectory(groups,{...config,publicationApproved:false}),"");
  const bad=new Map([["姫路市",[{...stores[0],inventory:stores[1].inventory},stores[1]]]]);

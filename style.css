@@ -17,6 +17,8 @@
 .inventory-directory span{font-size:.85rem;font-weight:700;color:#415571}
 .inventory-directory a{display:block;min-height:44px;padding-top:.4rem;line-height:1.6;overflow-wrap:anywhere}
 .inventory-directory a:focus-visible,#product-store-filter:focus-visible{outline:3px solid #1761ba;outline-offset:3px}
+.inventory-directory .area-return,.product-event .shop-jump{display:flex;align-items:center;min-height:44px;margin-top:6px;padding:4px 0;font-size:.9rem;border-top:1px solid #d5e2f1;line-height:1.5}
+.inventory-directory li:target{outline:3px solid #1761ba;scroll-margin-block:1rem}
 #product-store-filter{display:block;width:100%;max-width:38rem;min-height:44px;font-size:1rem}
 .listing-report{margin:1rem 0}
 .listing-observed{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem .8rem}

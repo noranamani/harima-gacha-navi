@@ -46,8 +46,10 @@ function inventoryDirectory(groups,approved){
       !/^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/store\/[A-Za-z0-9_]+\/item\/$/.test(s.inventory))
     throw Error("PRODUCT_STORE_MISMATCH");
    seen.add(s.name);
-   rows.push('<li><span>'+esc(city)+'</span><a data-product-shop="'+esc(s.name)+'" href="'+esc(s.inventory)+
-    '" target="_blank" rel="noopener noreferrer">'+esc(s.name)+' ↗</a></li>');
+   const area="index.html?city="+encodeURIComponent(city)+"#store-heading";
+   rows.push('<li id="shop-'+seen.size+'" tabindex="-1"><span>'+esc(city)+'</span><a data-product-shop="'+esc(s.name)+'" href="'+esc(s.inventory)+
+    '" target="_blank" rel="noopener noreferrer">'+esc(s.name)+' ↗</a>'+
+    '<a class="area-return" href="'+area+'">'+esc(city)+'の店舗・地図を見る →</a></li>');
   }
  }
  if(seen.size!==names.size)throw Error("MISSING_PRODUCT_STORE");

@@ -5,6 +5,8 @@ on:
     paths:
       - 'stores.js'
       - 'scripts/build-cloudflare-pages.cjs'
+      - 'scripts/cloudflare-city-seo.cjs'
+      - 'scripts/product-coverage.test.cjs'
       - 'scripts/cloudflare-parallel.test.cjs'
       - 'scripts/build-legacy-redirects.cjs'
       - 'scripts/legacy-redirects.test.cjs'
@@ -103,6 +105,7 @@ jobs:
           node --test scripts/official-store-links.test.cjs
           node --check recent-products.js
           node --test scripts/official-product-links.test.cjs
+          node --test scripts/product-coverage.test.cjs
           node --check scripts/collect-official-product-links.cjs
           node scripts/build-product-link-diff.cjs
           node --check scripts/guard-candidate-merge.cjs

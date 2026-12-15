@@ -75,9 +75,18 @@ const get=async url=>{
    const id=readAnalytics(path.resolve(__dirname,".."));
    const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
    assert.ok(urls.length>=1&&urls.every(u=>u.startsWith(base)));
+   assert.ok(urls.includes(base+"product-updates"),"Missing product update URL");
    for(const url of urls){
     const page=url===base?html:await (await get(url)).text();
     assertAnalytics(page,id);
+    if(url===base+"product-updates"){
+     const approved=require("../data/product-links-input.json");
+     const count=approved.publicationApproved===true?approved.stores.length:0;
+     assert.equal((page.match(/data-product-shop=/g)||[]).length,count,"Published shop count mismatch");
+     assert.equal((page.match(/class="area-return" href="index\.html\?city=[^"&]+#store-heading"/g)||[]).length,count,"Missing city return links");
+     if(count)assert.ok(html.includes('id="store-heading"'),"Missing filtered store target");
+     console.log("PRODUCT_AREA_LINKS_VERIFIED",count);
+    }
     if(/^https:\/\/harima-gacha-navi\.pages\.dev\/city\/[a-z0-9-]+\/$/.test(url)){
      assert.match(page,/id="regional-check-title"/,url+" regional guide missing");
      assert.match(page,/id="area-stores"/,url+" regional store list missing");
