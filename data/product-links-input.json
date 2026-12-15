@@ -528,10 +528,6 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
         },
         {
-          "name": "いきもの大図鑑アドバンス クワガタ03",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
-        },
-        {
           "name": "Art in Gashapon 昆虫骨格標本",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
         },
@@ -554,6 +550,10 @@
         {
           "name": "【CAP'in GALLERY】SANRIO CHARACTERS Sugar & Spice",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770054699"
+        },
+        {
+          "name": "いきもの大図鑑アドバンス クワガタ03",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
         },
         {
           "name": "aespa ぷくっとリング",
@@ -592,8 +592,8 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130454"
         },
         {
-          "name": "ジュエルポッド ミニチュアチャームコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186942"
+          "name": "ほっぺちゃん ゆめかわキラキラチャーム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770070293"
         }
       ]
     },
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-15T08:38:01.414Z",
+    "checkedAt": "2026-12-15T08:53:03.934Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "2b10b0f30884eda4348c4af8419289028b7de67fc4ebceb72606ef370f13c848"
+    "sampleSha256": "c4af4ba3721d1064673e2c3891561ac7510caf362fa971a4d775305493df5642"
   }
 }
