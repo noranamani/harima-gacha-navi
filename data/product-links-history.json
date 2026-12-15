@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastComparedAt": "2026-12-15T09:53:35.447Z",
+  "lastComparedAt": "2026-12-15T10:08:36.043Z",
   "retentionDays": 30,
   "coverage": {
-    "checkedAt": "2026-12-15T09:53:03.065Z",
+    "checkedAt": "2026-12-15T10:08:03.546Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -17,6 +17,13 @@
     "monitoredCount": 8
   },
   "events": [
+    {
+      "detectedAt": "2026-12-15T10:08:03.546Z",
+      "store": "ガシャポンのデパート イトーヨーカドー明石店",
+      "name": "ポンデクルール ジュエルペット 香り付き保湿バーム",
+      "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770098860",
+      "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
+    },
     {
       "detectedAt": "2026-12-15T06:38:09.285Z",
       "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -1408,13 +1415,6 @@
       "store": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
       "name": "Pigeon ピジョンミニチャーム2",
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770069075",
-      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/"
-    },
-    {
-      "detectedAt": "2026-12-03T09:38:43.609Z",
-      "store": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
-      "name": "HG ゴジラ-0.0",
-      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071634",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/"
     }
   ]
