@@ -37,6 +37,9 @@
   if(!target||!filter||!counter||!checked||!notice)return;
   const nodes=[...document.querySelectorAll("a[data-product-shop]")];
   const shops=new Map(nodes.map(a=>[a.dataset.productShop,a.href]));
+  // Jump only to an existing, approved directory card. Never copy URLs
+  // or arbitrary fragments from the changing product feed.
+  const targets=new Map(nodes.map(a=>[a.dataset.productShop,a.closest("li")?.id]));
   // Count intent without sending the shop, destination, or filter value.
   let measured=false;
   for(const a of nodes)a.addEventListener("click",()=>{
@@ -92,7 +95,15 @@
      info.textContent=dateTime(event.detectedAt)+" 検出 ・ "+event.store;
      const a=document.createElement("a");a.href=event.url;a.textContent=event.name;
      a.target="_blank";a.rel="noopener noreferrer";
-     li.append(info,a);list.append(li);
+     li.append(info,a);
+     const id=targets.get(event.store);
+     if(/^shop-[1-9]\d*$/.test(id)){
+      const more=document.createElement("a");more.href="#"+id;more.className="shop-jump";
+      more.textContent="この店の公式一覧・地域を見る ↓";
+      more.setAttribute("aria-label",event.store+"の公式一覧・地域を見る");
+      li.append(more);
+     }
+     list.append(li);
     }
     target.append(list);
    };
