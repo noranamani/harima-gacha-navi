@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T05:23:16.074Z",
+  "updatedAt": "2026-12-15T05:38:49.710Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -119,6 +119,10 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068900"
         },
         {
+          "name": "プリキュアオールスターズ なりきりプリキュアDX3～ファイトコレクション～",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070507"
+        },
+        {
           "name": "サンリオキャラクターズ ミニチュアキャンディチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070729"
         },
@@ -165,10 +169,6 @@
         {
           "name": "きらりん☆レボリューション つまんでつなげてますこっと",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118202550"
-        },
-        {
-          "name": "ソニック ドットフィギュア めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769888434"
         }
       ]
     },
@@ -684,7 +684,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-15T05:22:43.466Z",
+    "checkedAt": "2026-12-15T05:38:11.520Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",

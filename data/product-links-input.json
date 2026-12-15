@@ -119,6 +119,10 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068900"
         },
         {
+          "name": "プリキュアオールスターズ なりきりプリキュアDX3～ファイトコレクション～",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070507"
+        },
+        {
           "name": "サンリオキャラクターズ ミニチュアキャンディチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070729"
         },
@@ -165,10 +169,6 @@
         {
           "name": "きらりん☆レボリューション つまんでつなげてますこっと",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118202550"
-        },
-        {
-          "name": "ソニック ドットフィギュア めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769888434"
         }
       ]
     },
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-15T05:22:43.466Z",
+    "checkedAt": "2026-12-15T05:38:11.520Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "fafa584117a7312c4ae0773945ec7a3891bc0a0856cf98acde29d9ff57a03a54"
+    "sampleSha256": "26907512b4753f6c539eba953548da5968c682ea6e0ea878a9e55e300c783604"
   }
 }
