@@ -528,10 +528,6 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
         },
         {
-          "name": "Art in Gashapon 昆虫骨格標本",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
-        },
-        {
           "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118201843"
         },
@@ -554,6 +550,10 @@
         {
           "name": "いきもの大図鑑アドバンス クワガタ03",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
+        },
+        {
+          "name": "Art in Gashapon 昆虫骨格標本",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
         },
         {
           "name": "aespa ぷくっとリング",
@@ -588,12 +588,12 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130454"
         },
         {
-          "name": "ほっぺちゃん ゆめかわキラキラチャーム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770070293"
+          "name": "ジュエルポッド ミニチュアチャームコレクション",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186942"
         },
         {
-          "name": "ポンデクルール ジュエルペット 香り付き保湿バーム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770098860"
+          "name": "ほっぺちゃん ゆめかわキラキラチャーム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770070293"
         }
       ]
     },
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-16T20:53:04.218Z",
+    "checkedAt": "2026-12-16T21:08:03.123Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "1f66ddcd0d21b991ed9f76e0895bf8f2cad0d76db20e06103a142cfecd62a975"
+    "sampleSha256": "d0d9ff02f1732f98f01a41246dd8a6ce09aa3fc4718d799f4b8d94134ac930a5"
   }
 }
