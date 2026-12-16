@@ -528,6 +528,14 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
         },
         {
+          "name": "Art in Gashapon 昆虫骨格標本",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
+        },
+        {
+          "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118201843"
+        },
+        {
           "name": "パチンコ魂 SANYO サウンドコレクション",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582769910876"
         },
@@ -546,14 +554,6 @@
         {
           "name": "いきもの大図鑑アドバンス クワガタ03",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
-        },
-        {
-          "name": "Art in Gashapon 昆虫骨格標本",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
-        },
-        {
-          "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118201843"
         },
         {
           "name": "aespa ぷくっとリング",
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-16T11:38:05.777Z",
+    "checkedAt": "2026-12-16T11:53:05.561Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "7e488f30985672d53ca51ddea99e6750b8912c3c3e4e7de744afcc3b70c6d449"
+    "sampleSha256": "d794b1b79ecdc1fafc5ebd5561f7d005b368c596e0e87e8e532711d2bcd4020d"
   }
 }
