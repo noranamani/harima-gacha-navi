@@ -6,6 +6,10 @@
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "items": [
         {
+          "name": "コジコジ ふわふわめじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181626"
+        },
+        {
           "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118186980"
         },
@@ -14,8 +18,20 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027174"
         },
         {
+          "name": "スタジオUG にしむらゆうじ めじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070408"
+        },
+        {
           "name": "たかはたまさお 木彫り風 FIGURE COLLECTION３ 冬じたく熊",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129649"
+        },
+        {
+          "name": "星のカービィ めじるしアクセサリー3 フロッキーver.",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770131529"
+        },
+        {
+          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140798"
         },
         {
           "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
@@ -68,22 +84,6 @@
         {
           "name": "ざわざわ森のがんこちゃん ミニチュアパッケージチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181701"
-        },
-        {
-          "name": "つめとぎにゃんこ",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185273"
-        },
-        {
-          "name": "アイカツ！ ヘアコームコレクション",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118197078"
-        },
-        {
-          "name": "beco+81 ライトマスコット",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118198471"
-        },
-        {
-          "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118201843"
         }
       ]
     },
@@ -176,6 +176,34 @@
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
       "items": [
         {
+          "name": "コジコジ ふわふわめじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181626"
+        },
+        {
+          "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118186980"
+        },
+        {
+          "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027174"
+        },
+        {
+          "name": "スタジオUG にしむらゆうじ めじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070408"
+        },
+        {
+          "name": "たかはたまさお 木彫り風 FIGURE COLLECTION３ 冬じたく熊",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129649"
+        },
+        {
+          "name": "星のカービィ めじるしアクセサリー3 フロッキーver.",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770131529"
+        },
+        {
+          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770141047"
+        },
+        {
           "name": "Polly Pocket™ ミニチュアチャーム3",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185174"
         },
@@ -226,34 +254,6 @@
         {
           "name": "アイカツ！ ヘアコームコレクション",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118197078"
-        },
-        {
-          "name": "beco+81 ライトマスコット",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118198471"
-        },
-        {
-          "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118201843"
-        },
-        {
-          "name": "きらりん☆レボリューション つまんでつなげてますこっと",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118202550"
-        },
-        {
-          "name": "怒ったおおきいわんぴーすわんちゃあぁぁん2",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118206602"
-        },
-        {
-          "name": "HOT WHEELS™ ミニチュアパッケージチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769979675"
-        },
-        {
-          "name": "mofusand 宇宙飛行士にゃん",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995224"
-        },
-        {
-          "name": "逆転裁判 つまんでつなげてますこっと",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770026788"
         }
       ]
     },
@@ -431,8 +431,32 @@
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
       "items": [
         {
+          "name": "コジコジ ふわふわめじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181626"
+        },
+        {
+          "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118186980"
+        },
+        {
+          "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027174"
+        },
+        {
+          "name": "たかはたまさお 木彫り風 FIGURE COLLECTION３ 冬じたく熊",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129649"
+        },
+        {
+          "name": "星のカービィ めじるしアクセサリー3 フロッキーver.",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770131529"
+        },
+        {
           "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140972"
+        },
+        {
+          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770141047"
         },
         {
           "name": "それいけ！アンパンマン アンパンマン DE おみせやさん☆5",
@@ -485,30 +509,6 @@
         {
           "name": "Art in Gashapon 昆虫骨格標本",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118105998"
-        },
-        {
-          "name": "ざわざわ森のがんこちゃん ミニチュアパッケージチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181701"
-        },
-        {
-          "name": "東野圭吾 『ガリレオ』シリーズ ブックチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185099"
-        },
-        {
-          "name": "つめとぎにゃんこ",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185273"
-        },
-        {
-          "name": "アイカツ！ ヘアコームコレクション",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118197078"
-        },
-        {
-          "name": "beco+81 ライトマスコット",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118198471"
-        },
-        {
-          "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118201843"
         }
       ]
     },
@@ -526,6 +526,14 @@
         {
           "name": "ペコちゃん お菓子のぬいぐるみクリップ",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
+        },
+        {
+          "name": "Art in Gashapon 昆虫骨格標本",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
+        },
+        {
+          "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118201843"
         },
         {
           "name": "パチンコ魂 SANYO サウンドコレクション",
@@ -546,14 +554,6 @@
         {
           "name": "いきもの大図鑑アドバンス クワガタ03",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
-        },
-        {
-          "name": "Art in Gashapon 昆虫骨格標本",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
-        },
-        {
-          "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118201843"
         },
         {
           "name": "aespa ぷくっとリング",
@@ -613,6 +613,10 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770131529"
         },
         {
+          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140798"
+        },
+        {
           "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140972"
         },
@@ -631,6 +635,10 @@
         {
           "name": "それいけ！アンパンマン ブロックラボスイング16",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770015324"
+        },
+        {
+          "name": "【フラットガシャポン】mofusand ミニおりたたみコンテナ",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027372"
         },
         {
           "name": "ONE PIECE 海のごちそうレストラン ダブルアクリルチャーム",
@@ -671,20 +679,12 @@
         {
           "name": "beco+81 ライトマスコット",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118198471"
-        },
-        {
-          "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118201843"
-        },
-        {
-          "name": "きらりん☆レボリューション つまんでつなげてますこっと",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118202550"
         }
       ]
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-16T06:23:07.754Z",
+    "checkedAt": "2026-12-16T06:38:02.104Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "83eeae9d099b4d587902ccb911849bc84f0e6d9b75d51c737cb8d62795afceab"
+    "sampleSha256": "5c1a77ec7539ecec5fb5e4da8d23659a6b8493e79adad9b4766753dcf88b090e"
   }
 }
