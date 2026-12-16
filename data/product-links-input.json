@@ -528,6 +528,18 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
         },
         {
+          "name": "【CAP'in GALLERY】SANRIO CHARACTERS Sugar & Spice",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770054699"
+        },
+        {
+          "name": "いきもの大図鑑アドバンス クワガタ03",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
+        },
+        {
+          "name": "Art in Gashapon 昆虫骨格標本",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
+        },
+        {
           "name": "ハリー・ポッター ディスプレイコレクション～魔法の杖～",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118201843"
         },
@@ -542,18 +554,6 @@
         {
           "name": "いちご100％ Comics Charm Collection02",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027587"
-        },
-        {
-          "name": "【CAP'in GALLERY】SANRIO CHARACTERS Sugar & Spice",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770054699"
-        },
-        {
-          "name": "いきもの大図鑑アドバンス クワガタ03",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
-        },
-        {
-          "name": "Art in Gashapon 昆虫骨格標本",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
         },
         {
           "name": "aespa ぷくっとリング",
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-16T21:08:03.123Z",
+    "checkedAt": "2026-12-16T21:23:20.697Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "d0d9ff02f1732f98f01a41246dd8a6ce09aa3fc4718d799f4b8d94134ac930a5"
+    "sampleSha256": "d26262bdf5241e8dc9fc10618d335d367125ac656930a6a10e2b4c48ba8dbed4"
   }
 }
