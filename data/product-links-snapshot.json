@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T01:30:52.792Z",
+  "updatedAt": "2026-12-16T02:08:38.106Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -588,12 +588,12 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130454"
         },
         {
-          "name": "ジュエルポッド ミニチュアチャームコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186942"
-        },
-        {
           "name": "パペットスンスン パッケージミニチュアチャーム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582769927140"
+        },
+        {
+          "name": "ほっぺちゃん ゆめかわキラキラチャーム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770070293"
         }
       ]
     },
@@ -684,7 +684,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-16T01:53:02.793Z",
+    "checkedAt": "2026-12-16T02:08:01.663Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
