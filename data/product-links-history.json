@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastComparedAt": "2026-12-16T09:23:38.395Z",
+  "lastComparedAt": "2026-12-16T09:38:36.674Z",
   "retentionDays": 30,
   "coverage": {
-    "checkedAt": "2026-12-16T09:23:02.185Z",
+    "checkedAt": "2026-12-16T09:38:03.629Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -17,6 +17,13 @@
     "monitoredCount": 8
   },
   "events": [
+    {
+      "detectedAt": "2026-12-16T09:38:03.629Z",
+      "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
+      "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
+      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140798",
+      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/akashi/item/"
+    },
     {
       "detectedAt": "2026-12-16T07:38:04.408Z",
       "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店",
@@ -1408,13 +1415,6 @@
       "store": "ガシャポンのデパート イトーヨーカドー明石店",
       "name": "パペットスンスン パッケージミニチュアチャーム",
       "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582769927140",
-      "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
-    },
-    {
-      "detectedAt": "2026-12-08T03:38:40.359Z",
-      "store": "ガシャポンのデパート イトーヨーカドー明石店",
-      "name": "どうぶつの森 めじるしアクセサリー",
-      "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770068412",
       "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
     }
   ]
