@@ -528,6 +528,10 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
         },
         {
+          "name": "いきもの大図鑑アドバンス クワガタ03",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
+        },
+        {
           "name": "Art in Gashapon 昆虫骨格標本",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118105998"
         },
@@ -550,10 +554,6 @@
         {
           "name": "【CAP'in GALLERY】SANRIO CHARACTERS Sugar & Spice",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770054699"
-        },
-        {
-          "name": "いきもの大図鑑アドバンス クワガタ03",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770076806"
         },
         {
           "name": "aespa ぷくっとリング",
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-17T04:53:02.099Z",
+    "checkedAt": "2026-12-17T05:08:12.052Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "2cc7c28ce34bf0dd3a2cdc62d5d45be506391660250e7ad537eddc014d8b5503"
+    "sampleSha256": "e97b8110e40ab1fea270883c1b82f75a199c416c2b5d15ba1076d63ca02735fc"
   }
 }
