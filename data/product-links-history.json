@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastComparedAt": "2026-12-17T13:39:02.106Z",
+  "lastComparedAt": "2026-12-17T13:53:35.762Z",
   "retentionDays": 30,
   "coverage": {
-    "checkedAt": "2026-12-17T13:38:29.396Z",
+    "checkedAt": "2026-12-17T13:53:01.568Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -17,6 +17,13 @@
     "monitoredCount": 8
   },
   "events": [
+    {
+      "detectedAt": "2026-12-17T13:53:01.568Z",
+      "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店",
+      "name": "ニャンちゅう カラフルマルチチャーム",
+      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770081565",
+      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/"
+    },
     {
       "detectedAt": "2026-12-17T08:37:08.841Z",
       "store": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -1408,13 +1415,6 @@
       "store": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
       "name": "サンリオキャラクターズ ミニチュアキャンディチャーム",
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070729",
-      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/"
-    },
-    {
-      "detectedAt": "2026-12-10T01:38:40.597Z",
-      "store": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
-      "name": "たまごっち ブリスターパッケージコレクション2",
-      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071030",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/"
     }
   ]
