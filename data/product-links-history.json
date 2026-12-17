@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastComparedAt": "2026-12-17T02:23:40.109Z",
+  "lastComparedAt": "2026-12-17T02:38:46.002Z",
   "retentionDays": 30,
   "coverage": {
-    "checkedAt": "2026-12-17T02:23:03.936Z",
+    "checkedAt": "2026-12-17T02:38:06.437Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -17,6 +17,13 @@
     "monitoredCount": 8
   },
   "events": [
+    {
+      "detectedAt": "2026-12-17T02:38:06.437Z",
+      "store": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
+      "name": "【フラットガシャポン】mofusand ミニおりたたみコンテナ",
+      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027372",
+      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/"
+    },
     {
       "detectedAt": "2026-12-17T01:38:02.800Z",
       "store": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
@@ -1409,13 +1416,6 @@
       "name": "ソニック ドットフィギュア めじるしアクセサリー",
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769888434",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/"
-    },
-    {
-      "detectedAt": "2026-12-08T03:38:40.359Z",
-      "store": "ガシャポンのデパート イトーヨーカドー明石店",
-      "name": "いちご100％ Comics Charm Collection02",
-      "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027587",
-      "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
     }
   ]
 }
