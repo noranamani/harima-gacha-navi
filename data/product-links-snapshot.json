@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T10:23:43.971Z",
+  "updatedAt": "2026-12-17T10:38:41.272Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -180,10 +180,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118186980"
         },
         {
-          "name": "HG HUNTER×HUNTER Vol.2",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769968389"
-        },
-        {
           "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027174"
         },
@@ -254,6 +250,10 @@
         {
           "name": "なめこ栽培キット ミニチュアパッケージチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071115"
+        },
+        {
+          "name": "ペコちゃん お菓子のぬいぐるみクリップ",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
         }
       ]
     },
@@ -370,10 +370,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095128"
         },
         {
-          "name": "けいおん！ めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095289"
-        },
-        {
           "name": "GUNDAM × hololive production カプセルラバーマスコット2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129472"
         },
@@ -424,6 +420,10 @@
         {
           "name": "プリキュアオールスターズ なりきりプリキュアDX3～ファイトコレクション～",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070507"
+        },
+        {
+          "name": "なめこ栽培キット ミニチュアパッケージチャーム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071115"
         }
       ]
     },
@@ -437,10 +437,6 @@
         {
           "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027174"
-        },
-        {
-          "name": "スタジオUG にしむらゆうじ めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070408"
         },
         {
           "name": "たかはたまさお 木彫り風 FIGURE COLLECTION３ 冬じたく熊",
@@ -507,8 +503,12 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
         },
         {
-          "name": "るかっぷミニチュアコレクション 銀魂",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4535123852138"
+          "name": "mofusand 宇宙飛行士にゃん",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995224"
+        },
+        {
+          "name": "機動戦士ガンダム CAPSULE INDEX 04",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995729"
         }
       ]
     },
@@ -673,18 +673,18 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
         },
         {
-          "name": "るかっぷミニチュアコレクション 銀魂",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4535123852138"
+          "name": "mofusand 宇宙飛行士にゃん",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995224"
         },
         {
-          "name": "Art in Gashapon 昆虫骨格標本",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118105998"
+          "name": "機動戦士ガンダム CAPSULE INDEX 04",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769995729"
         }
       ]
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-17T10:23:08.053Z",
+    "checkedAt": "2026-12-17T10:38:03.084Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
