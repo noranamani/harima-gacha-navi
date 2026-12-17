@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastComparedAt": "2026-12-17T01:23:40.451Z",
+  "lastComparedAt": "2026-12-17T01:38:35.364Z",
   "retentionDays": 30,
   "coverage": {
-    "checkedAt": "2026-12-17T01:23:03.218Z",
+    "checkedAt": "2026-12-17T01:38:02.800Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -17,6 +17,20 @@
     "monitoredCount": 8
   },
   "events": [
+    {
+      "detectedAt": "2026-12-17T01:38:02.800Z",
+      "store": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
+      "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
+      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140798",
+      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/"
+    },
+    {
+      "detectedAt": "2026-12-17T01:38:02.800Z",
+      "store": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
+      "name": "スタジオUG にしむらゆうじ めじるしアクセサリー",
+      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070408",
+      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/"
+    },
     {
       "detectedAt": "2026-12-16T09:38:03.629Z",
       "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
@@ -1401,20 +1415,6 @@
       "store": "ガシャポンのデパート イトーヨーカドー明石店",
       "name": "いちご100％ Comics Charm Collection02",
       "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027587",
-      "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
-    },
-    {
-      "detectedAt": "2026-12-08T03:38:40.359Z",
-      "store": "ガシャポンのデパート イトーヨーカドー明石店",
-      "name": "ポケットモンスター スイングコレクションType:Water",
-      "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770081770",
-      "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
-    },
-    {
-      "detectedAt": "2026-12-08T03:38:40.359Z",
-      "store": "ガシャポンのデパート イトーヨーカドー明石店",
-      "name": "パペットスンスン パッケージミニチュアチャーム",
-      "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582769927140",
       "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/"
     }
   ]
