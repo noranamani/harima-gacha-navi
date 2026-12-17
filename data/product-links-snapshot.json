@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:08:43.908Z",
+  "updatedAt": "2026-12-17T12:38:37.807Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -20,10 +20,6 @@
         {
           "name": "ラブライブ！シリーズ15周年記念企画 ラブライブレード！ミニチュアコレクション",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068986"
-        },
-        {
-          "name": "スタジオUG にしむらゆうじ めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070408"
         },
         {
           "name": "M-1グランプリ BIGフィギュアコレクション",
@@ -84,6 +80,10 @@
         {
           "name": "【フラットガシャポン】mofusand ミニおりたたみコンテナ",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027372"
+        },
+        {
+          "name": "ONE PIECE 海のごちそうレストラン ダブルアクリルチャーム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068900"
         }
       ]
     },
@@ -196,6 +196,10 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095128"
         },
         {
+          "name": "けいおん！ めじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095289"
+        },
+        {
           "name": "GUNDAM × hololive production カプセルラバーマスコット2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129472"
         },
@@ -250,10 +254,6 @@
         {
           "name": "ペコちゃん お菓子のぬいぐるみクリップ",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
-        },
-        {
-          "name": "るかっぷミニチュアコレクション 銀魂",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4535123852138"
         }
       ]
     },
@@ -350,10 +350,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118186980"
         },
         {
-          "name": "HG HUNTER×HUNTER Vol.2",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769968389"
-        },
-        {
           "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027174"
         },
@@ -424,6 +420,10 @@
         {
           "name": "なめこ栽培キット ミニチュアパッケージチャーム",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071115"
+        },
+        {
+          "name": "ペコちゃん お菓子のぬいぐるみクリップ",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
         }
       ]
     },
@@ -588,12 +588,12 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130454"
         },
         {
-          "name": "ジュエルポッド ミニチュアチャームコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186942"
-        },
-        {
           "name": "ほっぺちゃん ゆめかわキラキラチャーム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770070293"
+        },
+        {
+          "name": "ポンデクルール ジュエルペット 香り付き保湿バーム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770098860"
         }
       ]
     },
@@ -684,7 +684,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-17T12:23:12.592Z",
+    "checkedAt": "2026-12-17T12:38:03.283Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
