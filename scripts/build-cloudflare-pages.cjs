@@ -8,6 +8,8 @@ const {readCityCatalog,regionalPage,inventoryDirectory}=require("./cloudflare-ci
 const {addSiteMetadata}=require("./cloudflare-site-metadata.cjs");
 const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
 const adConfig=readConfig(root);
+const {readAffiliate,applyAffiliate,css:affiliateCss}=require("./rakuten-affiliate.cjs");
+const affiliateEnabled=readAffiliate(root);
 const {readAnalytics,addAnalytics,privacy:analyticsPrivacy}=require("./ga4.cjs");
 execFileSync(process.execPath,[path.join(root,"scripts/generate-city-pages.cjs")],{cwd:root,stdio:"inherit"});
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
@@ -81,6 +83,7 @@ for(const file of paths){
    html=html.replace("<body>",'<body><a class="skip-link" href="#main-content">本文へ移動</a>')
     .replace('<main class="wrap">','<main class="wrap" id="main-content" tabindex="-1">');
   }
+  html=applyAffiliate(html,file,affiliateEnabled);
   html=addAnalytics(addSiteMetadata(html,url),measurementId);
  }
  fs.writeFileSync(p,html);
@@ -92,6 +95,7 @@ if(production)fs.appendFileSync(path.join(out,"style.css"),`
 .skip-link:focus-visible,main:focus-visible,.links a:focus-visible{outline:3px solid #1761ba;outline-offset:3px}
 nav.links a,nav .links a{display:inline-flex;align-items:center;min-height:44px}
 `);
+if(production&&affiliateEnabled)fs.appendFileSync(path.join(out,"style.css"),affiliateCss);
 fs.appendFileSync(path.join(out,"style.css"),"\n.editorial-table-wrap{overflow-x:auto}.editorial-table{border-collapse:collapse;width:100%;font-size:.95rem}.editorial-table th,.editorial-table td{padding:10px 12px;border-bottom:1px solid #dce5f1;text-align:left;vertical-align:top}.editorial-table thead{background:#eef3fa}.editorial-guides li,.notice li{line-height:1.8;margin-bottom:6px}\n");
 fs.writeFileSync(path.join(out,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join("\n")+'\n</urlset>\n');
 // Redirect only the two public JSON endpoints. No server-side fetch or Functions.

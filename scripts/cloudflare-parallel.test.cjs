@@ -3,6 +3,7 @@ const test=require("node:test"),assert=require("node:assert/strict"),fs=require(
 const root=require("./cloudflare-test-root.cjs").testRoot(test);
 const {readAnalytics,tag,addAnalytics,assertAnalytics}=require("./ga4.cjs");
 const {addSiteMetadata}=require("./cloudflare-site-metadata.cjs");
+const {readAffiliate,applyAffiliate,assertAffiliate}=require("./rakuten-affiliate.cjs");
 test("structured navigation requires the real site and cannot inject or duplicate markup",()=>{
  const url="https://harima-gacha-navi.pages.dev/city/test/";
  const html='<head><title>A &amp; B</title><link rel="canonical" href="'+url+'"><meta name="description" content="&quot;site&quot;"></head>'+
@@ -25,6 +26,7 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","google9f147e00b9e052c3.html")),false);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/schema\.org\/?|property="og:site_name"/);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/googletagmanager\.com\/gtag\/js|G-2LVGFMJ17Z/);
+ for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assertAffiliate(fs.readFileSync(f,"utf8"),path.relative(path.join(root,"dist-cloudflare"),f).split(path.sep).join("/"),false);
  execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs"],{cwd:root});
  const out=path.join(root,"dist-cloudflare");
  for(const f of ["index.html","city/kobe-nishi/index.html","product-updates.html","stores.js","app.js","sitemap.xml","guide.html","about.html","privacy.html"])assert.ok(fs.existsSync(path.join(out,f)),f);
@@ -48,7 +50,12 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.equal(gaId,"G-2LVGFMJ17Z");
  const pages=htmlFiles(out).filter(f=>!f.endsWith("google9f147e00b9e052c3.html"));
  assert.equal(pages.length,(sitemap.match(/<loc>/g)||[]).length);
- for(const f of pages){assertAnalytics(fs.readFileSync(f,"utf8"),gaId);}
+ for(const f of pages){
+  const html=fs.readFileSync(f,"utf8");
+  assertAnalytics(html,gaId);
+  assertAffiliate(html,path.relative(out,f).split(path.sep).join("/"),readAffiliate(root));
+ }
+ assert.doesNotMatch(fs.readFileSync(path.join(root,"index.html"),"utf8"),/hb\.afl\.rakuten\.co\.jp/);
  assert.doesNotMatch(fs.readFileSync(path.join(root,"index.html"),"utf8"),/googletagmanager\.com\/gtag\/js/);
  assert.match(fs.readFileSync(path.join(out,"privacy.html"),"utf8"),/Google Analytics 4/);
  assert.match(fs.readFileSync(path.join(out,"privacy.html"),"utf8"),/オプトアウトアドオン/);
@@ -199,4 +206,23 @@ test("Production regional pages expose catalogue-based counts and editorial navi
  assert.ok(!result.includes("<unsafe"));
  assert.ok(result.includes("公式商品一覧へのリンクがある店舗は0件"));
  assert.throws(()=>regionalPage(sample,new Map()));
+});
+
+
+test("Rakuten affiliate rollback, exact owner links, placement and malformed anchors",()=>{
+ const plain='<html><main>店舗一覧</main></html>';
+ const policy='<main><h2>広告について</h2></main>';
+ for(const file of ["index.html","guide.html","city/akashi/index.html","product-updates.html","about.html","privacy.html"]){
+  const source=file==="privacy.html"?policy:plain;
+  const enabled=applyAffiliate(source,file,true);
+  assertAffiliate(enabled,file,true);
+  assert.equal(applyAffiliate(source,file,false),source);
+  if(file==="index.html"||file==="guide.html"){
+   assert.ok(enabled.indexOf('店舗一覧')<enabled.indexOf('rakuten-affiliate-title'));
+   assert.throws(()=>applyAffiliate(enabled,file,true));
+   assert.throws(()=>applyAffiliate('<main>missing close',file,true));
+  }
+ }
+ assert.throws(()=>applyAffiliate('<main>missing policy heading</main>',"privacy.html",true));
+ assert.throws(()=>assertAffiliate(applyAffiliate(plain,"index.html",true).replace('rel="nofollow sponsored noopener"','rel="nofollow"'),"index.html",true));
 });
