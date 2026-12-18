@@ -9,6 +9,10 @@ on:
       - 'scripts/regional-*.cjs'
       - 'scripts/source-*.cjs'
       - 'finder-core.js'
+      - 'finder.js'
+      - 'finder.css'
+      - 'scripts/finder-page.cjs'
+      - 'scripts/finder-page.test.cjs'
       - 'scripts/approved-sources.cjs'
       - 'stores.js'
       - 'scripts/build-cloudflare-pages.cjs'
@@ -116,6 +120,8 @@ jobs:
           node --test scripts/official-product-links.test.cjs
           node --test scripts/source-safety.test.cjs
           node --test scripts/regional-core.test.cjs
+          node --check finder.js
+          node --test scripts/finder-page.test.cjs
           node --test scripts/product-coverage.test.cjs
           node --check scripts/collect-official-product-links.cjs
           node scripts/build-product-link-diff.cjs

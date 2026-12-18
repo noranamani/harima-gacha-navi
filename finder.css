@@ -1,0 +1,58 @@
+:root{--ink:#17355f;--muted:#465c76;--line:#cbd9ea;--nav:#1357a4}
+.finder-hero{position:relative}
+.finder-hero a{display:inline-flex;min-height:44px;align-items:center;color:#fff;font-weight:700;text-underline-offset:4px}
+.finder-hero h1{font-size:clamp(1.55rem,4.6vw,2.65rem);line-height:1.3;margin:8px 0 12px}
+.finder-hero p{font-size:.97rem;line-height:1.65;max-width:85%}
+.capsules{position:absolute;top:8px;right:24px;width:18%;max-width:150px}
+header{padding:14px 0 54px;background:linear-gradient(120deg,#132f56,#1c5795 77%,#166282)}
+.finder-box{margin:-62px 0 24px;position:relative;padding:16px 24px 20px;background:white;border-radius:18px;box-shadow:0 4px 22px #17355f12}
+.finder-box [hidden],button[hidden]{display:none}
+.finder-box label{margin:0;font-size:.9rem;color:var(--ink)}
+.finder-box input,.finder-box select{color:var(--ink);font-family:inherit;min-width:0;padding:11px 9px;min-height:46px}
+.finder-box input::placeholder{color:#657382}
+.finder-box button,.finder-star{font:inherit;cursor:pointer;min-height:44px;color:var(--nav);background:white;border:0}
+.finder-top,.finder-result,.finder-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.finder-top button{font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#query{background:#f5f9ff;border-color:#9cb8d6;font-size:1.05rem;padding-left:14px}
+.finder-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:15px 0}
+.finder-selects label{min-width:0}
+.finder-selects select{display:block;margin-top:5px}
+.finder-switches{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e0e8f2;padding-bottom:14px;margin-bottom:12px}
+.finder-switches button,.finder-switches label{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:24px;min-height:44px;font-size:.9rem;padding:6px 14px;font-weight:700;cursor:pointer}
+.finder-switches button[aria-pressed=true]{background:#19539b;color:#fff;border-color:#19539b}
+.finder-switches input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--nav)}
+.finder-switches label:has(input:checked){color:#704601;border-color:#e5b245;background:#fff6d9}
+#source-state,.finder-note{font-size:.88rem;color:var(--muted);line-height:1.6;margin:5px 0 0}
+#source-state[data-state=limited]{color:#7e4000;font-weight:700}
+.finder-result h2{font-size:1.32rem;color:var(--ink);margin:0}
+#summary,#favorite-state{color:var(--muted);font-size:.92rem}
+#favorite-state{margin:12px 0}
+.finder-card{overflow-wrap:anywhere;min-width:0;padding:16px 18px 18px;gap:10px}
+.finder-card h3{color:var(--ink);font-size:1.06rem;line-height:1.55}
+.finder-card .city{align-self:center;font-weight:700}
+.finder-star{min-width:44px;font-size:1.6rem;border-radius:50%;background:#f4f7fc;color:#325581}
+.finder-star[aria-pressed=true]{color:#865600;background:#fff1c5}
+.finder-card p.finder-type{font-size:.8rem;color:#345979}
+.finder-card p.finder-address{font-size:.91rem}
+.finder-card .links a{display:flex;min-height:44px;align-items:center}
+#more{margin:22px auto 0;min-width:200px}
+#more:not([hidden]){display:block}
+.finder-help{margin:30px 0 0}
+.finder-help summary{cursor:pointer;font-weight:700;color:var(--nav);padding:12px 0}
+.finder-help ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.finder-help li a{display:inline-flex;align-items:center;min-height:44px}
+.finder-box :focus-visible,.finder-card :focus-visible{outline:3px solid #974905;outline-offset:3px}
+@media(max-width:640px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .finder-hero p{font-size:.89rem;max-width:100%}
+  .capsules{top:-2px;right:10px;width:70px}
+  .finder-box{padding:10px 14px 14px}
+  .finder-selects{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .finder-selects label:last-child,.finder-selects label:first-child{grid-column:1/-1}
+  .finder-selects select{padding:8px 3px}
+  .finder-switches{gap:6px}
+  .finder-switches label,.finder-switches button{font-size:.83rem;padding:6px 10px}
+  .finder-card{padding:12px 15px 16px}
+  .finder-help{padding:16px}
+}
+@media(max-width:370px){.capsules{width:54px}.finder-switches button,.finder-switches label{padding:5px 8px}}

@@ -34,6 +34,8 @@
     return desired;
   }
   window.HARIMA_FAVORITES={
+    // The finder loads one prefecture at a time. Never drop other saved keys.
+    register:keys=>{for(const k of keys)if(typeof k==="string"&&k&&k.length<=250)valid.add(k);},
     has:name=>valid.has(name)&&saved.has(name),
     toggle,
     count:()=>[...valid].filter(name=>saved.has(name)).length,

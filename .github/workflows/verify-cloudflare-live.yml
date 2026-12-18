@@ -3,6 +3,14 @@ on:
   push:
     branches: [main]
     paths:
+      - 'finder.js'
+      - 'finder-core.js'
+      - 'finder.css'
+      - 'config/regional-links.json'
+      - 'config/territories.json'
+      - 'scripts/finder-page.cjs'
+      - 'scripts/regional-catalog.cjs'
+      - 'scripts/regional-output.cjs'
       - 'scripts/build-cloudflare-pages.cjs'
       - 'scripts/cloudflare-editorial-guides.cjs'
       - 'scripts/cloudflare-city-seo.cjs'
