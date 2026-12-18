@@ -24,6 +24,7 @@ header{padding:14px 0 54px;background:linear-gradient(120deg,#132f56,#1c5795 77%
 .finder-switches label:has(input:checked){color:#704601;border-color:#e5b245;background:#fff6d9}
 #source-state,.finder-note{font-size:.88rem;color:var(--muted);line-height:1.6;margin:5px 0 0}
 #source-state[data-state=limited]{color:#7e4000;font-weight:700}
+.checked-time{display:inline-block}
 .finder-result h2{font-size:1.32rem;color:var(--ink);margin:0}
 #summary,#favorite-state{color:var(--muted);font-size:.92rem}
 #favorite-state{margin:12px 0}

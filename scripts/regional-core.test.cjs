@@ -97,7 +97,7 @@ test("full width, kana, product, area, X, favorite and chain filters can combine
   assert.equal(search({q:"姫路 かぷせる ＡＢＣ",favorite:true,chain:"bandai",area:"28201"})[0].items.length,1);
   assert.equal(search({mode:"product",q:"ｶﾌﾟｾﾙ"}).length,1);
   assert.equal(search({mode:"product",q:"ABC 星"}).length,0);
-  assert.equal(search({mode:"social"}).length,8);
+  assert.equal(search({mode:"social"}).length,16);
   assert.equal(search({mode:"directory"}).length,24);
   assert.equal(search({mode:"monitored"}).length,8);
   assert.equal(search({area:"28100"}).length,4);
@@ -107,6 +107,62 @@ test("full width, kana, product, area, X, favorite and chain filters can combine
 const sample={storeId:legacy[1].id,chain:"bandai",kind:"arrival",product:"試験商品",publishedAt:at(-500),
   detectedAt:at(-100),url:legacy[1].x+"/status/123",revision:1};
 const parse=r=>manual(r,storeMap,now);
+test("Hyogo pilot adds 11 directory records, not fresh products or patrols",()=>{
+  const part=split(shops).get("28"),all=finder.index(part);
+  const areas=Object.values(part.areas);
+  assert.equal(shops.length,43);
+  assert.equal(areas.length,19);
+  assert.equal(new Set(areas.map(a=>a.parent||a.id)).size,16);
+  assert.equal(new Set(areas.map(a=>a.district)).size,8);
+  assert.equal(part.parents["28100"].name,"神戸市");
+  assert.equal(finder.select(all,{area:"28100"}).length,7);
+  assert.equal(finder.select(all,{area:"28110"}).length,1);
+  assert.equal(finder.select(all,{mode:"monitored"}).length,8);
+  assert.equal(finder.select(all,{mode:"social"}).length,26);
+  assert.equal(finder.select(all,{mode:"catalog"}).length,20);
+  assert.equal(shops.filter(s=>s.instagram).length,4);
+  assert.equal(shops.filter(s=>s.x).length,23);
+  assert.equal(shops.filter(s=>s.sharedX).length,2);
+  assert.equal(shops.filter(s=>s.brandX).length,1);
+  for(const s of shops.filter(s=>!s.legacy)){
+    assert.ok(s.sourceId==="link-"+s.id&&!s.inventory&&s.checked&&s.official);
+    assert.equal(s.itemGuide,s.official+"item/");
+    assert.equal(require("../store-card-gachas.js").safeInventoryUrl(s.itemGuide),true);
+    assert.equal(finder.key(s),s.id);
+  }
+  for(const s of shops.filter(s=>s.sharedX||s.brandX)){
+    assert.throws(()=>parse({...sample,storeId:s.id,chain:s.chain,url:(s.sharedX||s.brandX)+"/status/123"}),/ACCOUNT/);
+  }
+  const west=storeMap.get("hg-0029");
+  assert.ok(!west.inventory&&west.itemGuide.endsWith("/sc_nishikobe/item/")&&west.x);
+  assert.equal(finder.select(all,{mode:"monitored",q:"西神戸"}).length,0);
+  const ctx={window:{}};
+  require("node:vm").runInNewContext(require("node:fs").readFileSync("stores.js","utf8"),ctx,{timeout:1000});
+  const current=ctx.window.HARIMA_STORES;
+  const t=require("./approved-sources.cjs").targets([...current,...shops.filter(s=>!s.legacy)],
+    {publicationApproved:true,stores:shops});
+  assert.equal(t.size,29);
+  assert.equal([...t.values()].filter(s=>s.captureProducts).length,8);
+  assert.ok(!t.has(west.itemGuide));
+});
+test("no directory entry can confer product approval or overwrite a verified account",()=>{
+  const ctx={window:{}};
+  require("node:vm").runInNewContext(require("node:fs").readFileSync("stores.js","utf8"),ctx,{timeout:1000});
+  const list=ctx.window.HARIMA_STORES,links=require("../config/regional-links.json");
+  const profiles=require("../config/official-profiles.json"),first=links[0];
+  for(const change of [{id:"hg-0002"},{area:"28201"},{automatic:true},{inventory:first.official+"item/"},
+    {mode:"bandai"},{official:first.official+"?x=1"},{x:sample.url},{review:"pending"},
+    {itemGuide:links[1].itemGuide},{checked:"2026-02-31"},{checked:"2026-12-19"},{evidence:first.official},{x:profiles[0].x}]){
+    assert.throws(()=>catalog(list,[{...first,...change}],now),/CATALOG/);
+  }
+  const mutate=(id,change)=>catalog(list,[],now,profiles.map(p=>p.id===id?{...p,...change}:p));
+  for(const change of [{x:profiles[0].x},{itemGuide:first.official+"item/"},{source:first.official}])
+    assert.throws(()=>mutate("hg-0029",change),/PROFILE_BINDING|ITEM_GUIDE/);
+  assert.throws(()=>mutate("hg-0021",{sharedX:"https://x.com/other"}),/SHARED_ACCOUNT/);
+  assert.throws(()=>mutate("hg-0006",{instagram:"https://www.instagram.com.evil.invalid/example/"}),/INSTAGRAM/);
+  assert.throws(()=>catalog(list,[first,{...first,id:"hg-6001",name:first.name+"別名"}],now),/SOURCE/);
+  assert.equal(catalog(list,[{...first,status:"closed"}],now).length,32);
+});
 test("manual review is offline and rejects account confusion, future evidence and copied fields",()=>{
   const e=parse(sample);
   assert.equal(e.publicationApproved,false);

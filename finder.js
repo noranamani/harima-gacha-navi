@@ -29,7 +29,8 @@
   }
   function areas(){
     const choices=Object.values(part.areas).filter(a=>!district.value||a.district===district.value);
-    options(area,"すべての市区町",choices.map(a=>[a.id,a.name]));
+    const parents=Object.values(part.parents||{}).filter(p=>choices.some(a=>a.parent===p.id));
+    options(area,"すべての市区町",[...parents.map(p=>[p.id,p.name+"（掲載全区）"]),...choices.map(a=>[a.id,a.name])]);
   }
   function choose(value){
     mode=value;
@@ -48,8 +49,20 @@
     if(external){a.target="_blank";a.rel="noopener noreferrer";}
     return a;
   }
+  found.addEventListener("click",event=>{
+    const a=event.target.closest("a[href]");
+    if(!a||a.protocol!=="https:")return;
+    const type=a.hostname==="x.com"?"x":a.hostname==="www.instagram.com"?"instagram":
+      a.hostname==="bandainamco-am.co.jp"?(a.pathname.endsWith("/item/")?"catalog":
+        a.pathname.endsWith("item_details.html")?"product":"shop"):null;
+    if(!type)return;
+    const code=a.closest(".finder-card")?.dataset.area;
+    if(!/^\d{5}$/.test(code))return;
+    try{window.gtag?.("event","gacha_finder_source",{area_code:code,source_type:type});}catch{}
+  });
   function card({store:s,area:a,items}){
     const box=el("article","card finder-card"),head=el("div","finder-card-top");
+    box.dataset.area=s.area;
     const fav=el("button","finder-star");
     fav.type="button";fav.dataset.key=s.id;
     reflect(fav,s);
@@ -65,14 +78,19 @@
       }else reflect(fav,s);
     });
     head.append(el("span","city",a.name),fav);
-    const badge=s.inventory?"新着チェック対象":"店舗案内のみ";
+    const badge=s.inventory?"新着チェック対象":s.itemGuide?"公式一覧あり・自動検出なし":"店舗案内のみ";
     box.append(head,el("h3","",s.name),el("p","finder-address",s.address+(s.facility?"　"+s.facility:"")),
       el("p","finder-type",badge+(s.checked?" ・ "+s.checked+" 確認":"")));
     const links=el("div","links");
     if(s.inventory&&cards.safeInventoryUrl(s.inventory))links.append(link("公式商品一覧",s.inventory,true));
+    if(s.itemGuide&&!s.inventory&&cards.safeInventoryUrl(s.itemGuide))links.append(link("公式商品一覧を見る",s.itemGuide,true));
     if(!s.legacy&&/^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/store\/[a-z0-9_-]+\/$/.test(s.official))
       links.append(link("公式店舗案内",s.official,true));
     if(s.x&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.x))links.append(link("公式X",s.x,true));
+    if(s.sharedX&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.sharedX))links.append(link("公式X（2店共通）",s.sharedX,true));
+    if(s.brandX&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.brandX))links.append(link("公式X（ブランド）",s.brandX,true));
+    if(s.instagram&&/^https:\/\/www\.instagram\.com\/[a-z0-9._]{1,30}\/$/i.test(s.instagram))
+      links.append(link("公式Instagram",s.instagram,true));
     if(a.slug&&/^[a-z0-9-]+$/.test(a.slug))links.append(link("地域の店舗・地図","/city/"+a.slug+"/"));
     box.append(links);
     if(items.length)cards.attach(box,items,document);
@@ -107,8 +125,8 @@
       if(!feed)throw Error();
       items=cards.byStore(feed,now,watched);
       const proof=window.HARIMA_PRODUCT_EVIDENCE(feed,watched,now);
-      info.textContent=proof.limited?proof.message.replace("下の公式一覧","店舗の公式一覧"):
-        "公式一覧 "+watched.size+"店舗を確認 ・ "+proof.checkedLabel+"（日本時間）";
+      if(proof.limited)info.textContent=proof.message.replace("下の公式一覧","店舗の公式一覧");
+      else info.replaceChildren("新着チェック "+watched.size+"店舗　",el("span","checked-time",proof.checkedLabel+"（日本時間）"));
       info.dataset.state=proof.limited?"limited":"ok";
       if(proof.until>now)next=proof.until;
       for(const list of items.values())for(const i of list)next=Math.min(next,Date.parse(i.detectedAt)+8*3600000);
@@ -147,9 +165,10 @@
       stars.register(part.stores.map(core.key));
       const districts=[...new Set(Object.values(part.areas).map(a=>a.district))];
       options(district,"すべての地域",districts.map(d=>[d,d]));
-      if(wanted&&Object.hasOwn(part.areas,wanted))district.value=part.areas[wanted].district;
+      const target=wanted&&/^\d{5}$/.test(wanted)&&(part.areas[wanted]||part.parents?.[wanted]);
+      if(target)district.value=target.district;
       areas();
-      if(wanted&&Object.hasOwn(part.areas,wanted))area.value=wanted;
+      if(target)area.value=wanted;
       options(chain,"全チェーン",Object.entries(part.chains).sort((a,b)=>a[1].localeCompare(b[1],"ja")));
       byId("controls").hidden=false;
       info.textContent="新着商品を確認しています。";
