@@ -19,9 +19,10 @@ test("legacy register: exact 29 requests, 8 opted-in inventories, no extra sourc
  assert.equal(pins.length,32);
  assert.equal(t.size,29);
  assert.equal([...t.values()].filter(s=>s.captureProducts).length,8);
- assert.deepEqual([...t.keys()].sort(),legacy.filter(s=>!s.official.endsWith("/shoplist/")).map(s=>s.inventory||s.official).sort());
- for(const s of legacy){
-   const row=pins.find(p=>p.legacyName===s.name);
+ assert.deepEqual([...t.keys()].sort(),pins.filter(p=>p.mode!=="link").map(p=>p.url).sort());
+ for(const row of pins){
+   const s=legacy.find(s=>s.name===row.legacyName);
+   assert.ok(s,"pin must match a catalog entry");
    assert.equal(row.url,s.inventory||s.official);
    assert.equal(row.mode==="bandai",!!s.inventory);
  }

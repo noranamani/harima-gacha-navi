@@ -4,8 +4,12 @@ on:
   pull_request:
     paths:
       - 'config/source-register.json'
+      - 'config/territories.json'
+      - 'config/regional-links.json'
+      - 'scripts/regional-*.cjs'
+      - 'scripts/source-*.cjs'
+      - 'finder-core.js'
       - 'scripts/approved-sources.cjs'
-      - 'scripts/source-safety.test.cjs'
       - 'stores.js'
       - 'scripts/build-cloudflare-pages.cjs'
       - 'scripts/cloudflare-city-seo.cjs'
@@ -111,6 +115,7 @@ jobs:
           node --check recent-products.js
           node --test scripts/official-product-links.test.cjs
           node --test scripts/source-safety.test.cjs
+          node --test scripts/regional-core.test.cjs
           node --test scripts/product-coverage.test.cjs
           node --check scripts/collect-official-product-links.cjs
           node scripts/build-product-link-diff.cjs
