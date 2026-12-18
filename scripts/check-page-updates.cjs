@@ -3,7 +3,8 @@
 const fs = require("node:fs");
 const vm = require("node:vm");
 const crypto = require("node:crypto");
-const {extractOfficialProducts,updateApprovedProducts,withCapture} = require("./official-product-links.cjs");
+const {updateApprovedProducts,withCapture} = require("./official-product-links.cjs");
+const {targets: approvedTargets,fromResponse,observedLedger}=require("./approved-sources.cjs");
 const source = fs.readFileSync("stores.js", "utf8");
 const sandbox = {window: {}};
 vm.runInNewContext(source, sandbox, {timeout: 1000});
@@ -33,10 +34,11 @@ async function inspect(url, monitorContent, captureProducts) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
   try {
-    const response = await fetch(url, {method: "GET", redirect: "follow", signal: controller.signal,
+    const response = await fetch(url, {method: "GET", redirect: captureProducts?"error":"follow", signal: controller.signal,
       headers: {"User-Agent": "HarimaGachaNavi-MetadataCheck/1.0"}});
     if (!response.ok) return {errorCode: "HTTP_" + response.status};
-    const html = (await response.text()).slice(0, 600000);
+    const body = await response.text();
+    const html = body.slice(0, 600000);
     const match = html.match(/最終更新日[：:\s\u00a0]*(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})\s+(\d{1,2}):(\d{2})/);
     const publishedUpdate = match ? [match[1], match[2].padStart(2,"0"), match[3].padStart(2,"0")].join("-") + " " + match[4].padStart(2,"0") + ":" + match[5] : null;
     const lastModified = response.headers.get("last-modified");
@@ -45,23 +47,14 @@ async function inspect(url, monitorContent, captureProducts) {
     const contentHash = content.length >= 80 ? crypto.createHash("sha256").update(content).digest("hex") : null;
     return {etag: etag || null, lastModified: lastModified && !Number.isNaN(Date.parse(lastModified)) ? lastModified : null, publishedUpdate, contentHash,
       // A redirected catalogue is not evidence for the original store.
-      products: captureProducts && response.url===new URL(url).href ?
-        extractOfficialProducts(html,url) : null};
+      products: captureProducts ? fromResponse(url,response,body) : null};
   } catch (error) {
     return {errorCode: error?.name === "AbortError" || error?.name === "TimeoutError" ? "TIMEOUT" : "NETWORK_ERROR"};
   } finally { clearTimeout(timer); }
 }
 (async () => {
-  const targets = new Map();
-  for (const store of stores) {
-    const url = store.inventory || store.official;
-    if (!url || !/^https:\/\//.test(url)) continue;
-    // Shared chain directory pages are not store-specific: their changes cannot be attributed to a store.
-    if (!store.inventory && /\/shoplist\/?(?:\?.*)?$/.test(url)) continue;
-    if (!targets.has(url)) targets.set(url, {names: [], monitorContent: !store.inventory, captureProducts: false});
-    if (store.inventory && approvedNames.has(store.name)) targets.get(url).captureProducts = true;
-    targets.get(url).names.push(store.name);
-  }
+  const targets = approvedTargets(stores,approved);
+  if(!targets.size)throw Error("NO_REGISTERED_TARGETS");
   for (const [url, target] of targets) {
     const old = previous.pages?.[url] || {};
     const metadata = await inspect(url, target.monitorContent, target.captureProducts);
@@ -106,7 +99,7 @@ async function inspect(url, monitorContent, captureProducts) {
   fs.mkdirSync("data", {recursive: true});
   fs.writeFileSync(file, JSON.stringify({schemaVersion: 1, lastCheckedAt: now, pages}, null, 2) + "\n");
   if (approved.publicationApproved === true) {
-    const next=updateApprovedProducts(approved,productObservations);
+    const next=updateApprovedProducts(approved,productObservations,observedLedger());
     // A successful metadata request can still contain a truncated product list.
     // Record the shops that passed product validation, including unchanged lists.
     fs.writeFileSync(approvedPath,JSON.stringify(withCapture(next,now),null,2)+"\n");
