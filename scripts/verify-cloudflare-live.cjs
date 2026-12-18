@@ -78,9 +78,20 @@ const get=async url=>{
    assert.ok(urls.length>=1&&urls.every(u=>u.startsWith(base)));
    assert.ok(urls.includes(base+"product-updates"),"Missing product update URL");
     assert.ok(urls.includes(base+"finder")&&html.includes('href="/finder"'),"Finder not yet linked");
+    assert.ok(urls.includes(base+"tools")&&html.includes('href="/tools"'),"Outing tools not yet linked");
    for(const url of urls){
     const page=url===base?html:await (await get(url)).text();
     assertAnalytics(page,id);
+    assert.doesNotMatch(page,/fantasy\.co\.jp|gashapon\.jp/i);
+    if(url===base+"tools"){
+      const count=require("./regional-catalog.cjs").directory().length;
+      assert.equal((page.match(/data-watched=/g)||[]).length,count);
+      for(const f of ["tools.css","tools-core.js","tools.js"]){
+        assert.ok(page.includes('"'+f+'"'));
+        assert.ok((await (await get(base+f)).text())===require("node:fs").readFileSync(path.resolve(__dirname,"..",f),"utf8"),f+" deployment mismatch");
+      }
+      console.log("OUTING_TOOLS_VERIFIED",count);
+    }
     const relative=url===base?"index.html":url.slice(base.length);
     const filename=relative.endsWith("/")?relative+"index.html":relative.endsWith(".html")?relative:relative+".html";
     assertAffiliate(page,filename,readAffiliate(path.resolve(__dirname,"..")));

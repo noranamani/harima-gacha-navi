@@ -64,6 +64,27 @@ test("link and collection holds cannot enroll sources or advance timestamps",()=
    else assert.equal(JSON.stringify(s),JSON.stringify(legacy[i]));
  }
 });
+test("offline note contract: held-only edits do not advance the baseline or suppress other changes",t=>{
+ const cwd=require("./cloudflare-test-root.cjs").testRoot(t);
+ const file=f=>require("node:path").join(cwd,f);
+ const run=()=>{
+   require("node:child_process").execFileSync(process.execPath,["scripts/build-note-weekly.cjs"],{cwd});
+   return JSON.parse(fs.readFileSync(file("note/latest/manifest.json"))).status;
+ };
+ assert.equal(run(),"skip");
+ const before=fs.readFileSync(file("note/store-snapshot.json"),"utf8");
+ const rows=JSON.parse(JSON.stringify(legacy));
+ const save=()=>fs.writeFileSync(file("stores.js"),"window.HARIMA_STORES="+JSON.stringify(rows)+";");
+ rows.find(s=>s.official.includes("fantasy.co.jp")).facility="held";save();
+ assert.equal(run(),"skip");
+ assert.equal(fs.readFileSync(file("note/store-snapshot.json"),"utf8"),before);
+ rows[0].facility="permitted";save();
+ assert.equal(run(),"ready");
+ const body=fs.readFileSync(file("note/latest/article.md"),"utf8");
+ assert.ok(body.includes(rows[0].official));
+ assert.doesNotMatch(body,/fantasy\.co\.jp/);
+ assert.equal(run(),"skip");
+});
 test("single response adapter rejects redirects, oversized bodies, errors and wrong stores",()=>{
  const url=shop.inventory,response={url,ok:true},html='<a href="'+item(1).url+'">商品1</a>';
  assert.equal(fromResponse(url,response,html).length,1);

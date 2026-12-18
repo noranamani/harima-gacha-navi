@@ -4,6 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const {onHold}=require("./source-policy.cjs");
 const root = path.resolve(__dirname, "..");
 const latest = path.join(root, "note", "latest");
 const stateFile = path.join(root, "note", "store-snapshot.json");
@@ -18,7 +19,13 @@ for (const p of stores) {
   clean[key] = {name: p.name, city: p.city, official: p.official, facility: p.facility || ""};
 }
 const previous = fs.existsSync(stateFile) ? JSON.parse(fs.readFileSync(stateFile, "utf8")) : null;
-const changes = previous ? Object.entries(clean).filter(([k, v]) => !previous[k] || JSON.stringify(previous[k]) !== JSON.stringify(v)) : [];
+// A digest entry must carry a permitted official source. Keep the last
+// baseline for held stores so an unreviewed change is not acknowledged.
+if(previous)for(const [key,row] of Object.entries(clean)){
+  if(onHold(row.official)&&previous[key])clean[key]=previous[key];
+}
+const changes = previous ? Object.entries(clean).filter(([k, v]) =>
+  !onHold(v.official)&&(!previous[k] || JSON.stringify(previous[k]) !== JSON.stringify(v))) : [];
 const now = new Date();
 const jstDay = new Date(now.toLocaleString("en-US", {timeZone:"Asia/Tokyo"}));
 const jan4 = new Date(Date.UTC(jstDay.getFullYear(), 0, 4));
