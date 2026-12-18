@@ -516,6 +516,18 @@
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "items": [
         {
+          "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186980"
+        },
+        {
+          "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027174"
+        },
+        {
+          "name": "ラブライブ！シリーズ15周年記念企画 ラブライブレード！ミニチュアコレクション",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770068986"
+        },
+        {
           "name": "M-1グランプリ BIGフィギュアコレクション",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770081527"
         },
@@ -550,18 +562,6 @@
         {
           "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
-        },
-        {
-          "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186980"
-        },
-        {
-          "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027174"
-        },
-        {
-          "name": "ラブライブ！シリーズ15周年記念企画 ラブライブレード！ミニチュアコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770068986"
         },
         {
           "name": "Polly Pocket™ ミニチュアチャーム3",
@@ -673,18 +673,18 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
         },
         {
-          "name": "いちご100％ Comics Charm Collection02",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027587"
+          "name": "るかっぷミニチュアコレクション 銀魂",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4535123852138"
         },
         {
-          "name": "マクロスF(フロンティア) ミニCDコレクション2",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027648"
+          "name": "Art in Gashapon 昆虫骨格標本",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118105998"
         }
       ]
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-18T04:38:14.469Z",
+    "checkedAt": "2026-12-18T04:53:08.176Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "f477503348f188cf72d4b109d01027156cddd5b0fb26b85c06093a02ffa33fe1"
+    "sampleSha256": "079cffefb84738004bfbe5b53b4f2703b1bbc9aa964402579f8900a42a98ef12"
   }
 }
