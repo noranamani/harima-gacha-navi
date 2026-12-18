@@ -24,6 +24,7 @@ test("Cloudflare output includes city and product pages but not internal files o
  execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs","--preview"],{cwd:root});
  assert.match(fs.readFileSync(path.join(root,"dist-cloudflare/_headers"),"utf8"),/^\/\*\n/);
  assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","google9f147e00b9e052c3.html")),false);
+ assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","finder.html")),false);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/schema\.org\/?|property="og:site_name"/);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/googletagmanager\.com\/gtag\/js|G-2LVGFMJ17Z/);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assertAffiliate(fs.readFileSync(f,"utf8"),path.relative(path.join(root,"dist-cloudflare"),f).split(path.sep).join("/"),false);
@@ -39,6 +40,14 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.match(fs.readFileSync(path.join(out,"index.html"),"utf8"),/href="privacy.html"/);
  assert.ok(!fs.readFileSync(path.join(out,"index.html"),"utf8").includes("legacy-migration-start"));
  const storeHome=fs.readFileSync(path.join(out,"index.html"),"utf8");
+ assert.ok(storeHome.includes('href="/finder"'));
+ const finder=fs.readFileSync(path.join(out,"finder.html"),"utf8");
+ assert.ok(finder.includes('rel="canonical" href="https://harima-gacha-navi.pages.dev/finder"'));
+ const catalog=JSON.parse(fs.readFileSync(path.join(out,"catalog/28.json"),"utf8"));
+ assert.equal(catalog.stores.filter(s=>s.legacy).length,32);
+ assert.equal(catalog.stores.filter(s=>s.inventory).length,8);
+ assert.ok(finder.includes("掲載"+catalog.stores.length+"店舗"));
+ assert.ok(!fs.existsSync(path.join(out,"config")));
  for(const id of ["favorite-start","store-favorites","store-all","store-note","store-heading"]){
   assert.equal(storeHome.split('id="'+id+'"').length,2,id);
  }

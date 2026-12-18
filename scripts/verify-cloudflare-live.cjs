@@ -77,12 +77,25 @@ const get=async url=>{
    const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
    assert.ok(urls.length>=1&&urls.every(u=>u.startsWith(base)));
    assert.ok(urls.includes(base+"product-updates"),"Missing product update URL");
+    assert.ok(urls.includes(base+"finder")&&html.includes('href="/finder"'),"Finder not yet linked");
    for(const url of urls){
     const page=url===base?html:await (await get(url)).text();
     assertAnalytics(page,id);
     const relative=url===base?"index.html":url.slice(base.length);
     const filename=relative.endsWith("/")?relative+"index.html":relative.endsWith(".html")?relative:relative+".html";
     assertAffiliate(page,filename,readAffiliate(path.resolve(__dirname,"..")));
+    if(url===base+"finder"){
+      const catalog=await (await get(base+"catalog/28.json")).json();
+      const expected=require("./regional-catalog.cjs").directory().filter(s=>s.area.startsWith("28"));
+      assert.deepEqual(catalog.stores,expected,"Public directory differs from reviewed stores");
+      assert.ok(page.includes('rel="canonical" href="'+base+'finder"')&&page.includes('id="query"'));
+      for(const f of ["finder.css","finder-core.js","finder.js"]){
+        assert.ok(page.includes('"'+f+'"'));
+        const body=await (await get(base+f)).text();
+        assert.ok(body===require("node:fs").readFileSync(path.resolve(__dirname,"..",f),"utf8"),f+" deployment mismatch");
+      }
+      console.log("FINDER_DIRECTORY_VERIFIED",catalog.stores.length);
+    }
     if(url===base+"product-updates"){
      const approved=require("../data/product-links-input.json");
      const count=approved.publicationApproved===true?approved.stores.length:0;

@@ -17,7 +17,7 @@
   const count=c.verifiedStores.length;
   const text=dateTime(at)+"（日本時間）の確認　"+shops.size+"店舗中"+count+"店舗の一覧を取得。";
   if(now-at>=HOUR)return {limited:true,message:text+"更新が遅れています。最新の掲載は各店でご確認ください。"};
-  return {limited:count<shops.size,until:at+HOUR,message:text+(count<shops.size?
+  return {limited:count<shops.size,until:at+HOUR,checkedLabel:dateTime(at),message:text+(count<shops.size?
    "残り"+(shops.size-count)+"店舗は確認できていません。":"掲載の変化を調べています。入荷・在庫の確認ではありません。")};
  }
 
@@ -29,6 +29,7 @@
   return out.sort((a,b)=>Date.parse(b.detectedAt)-Date.parse(a.detectedAt));
  }
  if(typeof module==="object"&&module.exports){module.exports={evidence,select};return;}
+ if(typeof window!=="undefined")window.HARIMA_PRODUCT_EVIDENCE=evidence;
 
  async function start(){
   const get=id=>document.getElementById(id);
