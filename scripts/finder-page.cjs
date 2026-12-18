@@ -37,7 +37,8 @@ function page(view,base){
 <button type="button" data-mode="" aria-pressed="true">すべて</button>
 <button type="button" data-mode="product" aria-pressed="false">新着 8時間</button>
 <button type="button" data-mode="social" aria-pressed="false">公式Xあり</button>
-<button type="button" data-mode="monitored" aria-pressed="false">公式商品一覧あり</button>
+<button type="button" data-mode="catalog" aria-pressed="false">公式商品一覧あり</button>
+<button type="button" data-mode="monitored" aria-pressed="false">新着チェック対象</button>
 <label><input type="checkbox" id="favorite">お気に入り</label>
 </div></div>
 <p id="source-state" role="status">店舗情報を読み込んでいます。</p>
@@ -49,8 +50,8 @@ function page(view,base){
 <section id="found" aria-labelledby="results-title" class="grid"></section>
 <button type="button" class="store-action" id="more" hidden>続きを表示</button>
 <section class="notice finder-help" id="area-links"><h2>お出かけ前の確認</h2>
-<p>目的の商品があるときは、まず「新着 8時間」で商品名を検索。見つからないときはキーワードを消して「すべて」に戻し、地域とチェーンからお店を探せます。商品の掲載順と入荷順は異なる場合があります。</p>
-<p>取り扱いは支店やフロアごとに異なります。店舗の公式一覧や公式Xで売り切れ・臨時休業の案内を確認してください。「店舗案内のみ」のお店は商品名の自動検出対象外です。</p>
+<p>目的の商品があるときは、まず「新着 8時間」で商品名を検索。見つからないときはキーワードを消して「公式商品一覧あり」を選ぶと、新着チェックの対象外を含む各店の一覧を開けます。商品の掲載順と入荷順は異なる場合があります。</p>
+<p>取り扱いは支店やフロアごとに異なります。「新着チェック対象」以外のお店は、公式サイトから商品や営業状況をご確認ください。共通の公式Xを見るときは、投稿にある店名も確認しましょう。</p>
 ${view.guides}
 <p><a href="/product-updates">新着ガチャ一覧</a> ・ <a href="/gacha-shopping-route">お店を巡る前に</a> ・ <a href="./">従来の店舗一覧</a></p>
 </section></main>

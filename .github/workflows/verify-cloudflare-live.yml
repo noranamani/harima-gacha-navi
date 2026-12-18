@@ -7,6 +7,7 @@ on:
       - 'finder-core.js'
       - 'finder.css'
       - 'config/regional-links.json'
+      - 'config/official-profiles.json'
       - 'config/territories.json'
       - 'scripts/finder-page.cjs'
       - 'scripts/regional-catalog.cjs'

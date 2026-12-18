@@ -6,6 +6,7 @@ on:
       - 'config/source-register.json'
       - 'config/territories.json'
       - 'config/regional-links.json'
+      - 'config/official-profiles.json'
       - 'scripts/regional-*.cjs'
       - 'scripts/source-*.cjs'
       - 'finder-core.js'
