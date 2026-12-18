@@ -9,13 +9,13 @@
  * unreliable old "new" events and warm up for 24h; do not invent arrivals.
  */
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
-const {readCapture,officialProduct}=require("./official-product-links.cjs");
+const {readCapture,officialProduct,MAX_SEEN_PER_STORE}=require("./official-product-links.cjs");
 const inputPath="data/product-links-input.json";
 const snapshotPath="data/product-links-snapshot.json";
 const diffPath="data/product-links-diff.json";
 const historyPath="data/product-links-history.json";
 const observedPath="data/product-links-observed.json";
-const KEEP_MS=30*86400000, WARMUP_MS=24*3600000, MAX_SEEN_PER_STORE=4000;
+const KEEP_MS=30*86400000, WARMUP_MS=24*3600000, LIVE_MS=8*3600000;
 const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
 
 function validItem(item){
@@ -29,13 +29,14 @@ function uniqueEvents(events,nowMs){
     Number.isFinite(Date.parse(e.detectedAt))&&
     Date.parse(e.detectedAt)>=nowMs-KEEP_MS&&
     Date.parse(e.detectedAt)<=nowMs)
-    .sort((a,b)=>b.detectedAt.localeCompare(a.detectedAt));
+    .sort((a,b)=>Date.parse(b.detectedAt)-Date.parse(a.detectedAt));
   const seen=new Set(),out=[];
   for(const e of filtered){
+    // Keep v1's compact archive, but never evict a still-visible event.
+    if(out.length>=200 && nowMs-Date.parse(e.detectedAt)>=LIVE_MS)break;
     const key=e.store+"\u0000"+e.url;
     if(seen.has(key))continue;
     seen.add(key);out.push(e);
-    if(out.length===200)break;
   }
   return out;
 }
@@ -85,10 +86,16 @@ function build({input,previous=null,history={schemaVersion:1,events:[]},
     const previousStore=beforeMap.get(entry.name);
     const oldUrls=new Set((previousStore?.items||[]).map(i=>i.url));
     pageMovement+=incoming.filter(i=>!oldUrls.has(i.url)).length;
+    const saved=observedMap.get(entry.name);
+    // Enrolment requires a verified first capture and no prior snapshot.
+    // A missing ledger for an existing shop is damage, not enrolment.
+    const enrolling=!migrating&&!previousStore&&!saved&&incoming.length>=3&&
+      coverage?.verifiedStores.includes(entry.name)===true&&
+      !history.events.some(e=>e?.store===entry.name);
     const seed=migrating?[
       ...(previousStore?.items||[]),
       ...(previouslyReported.get(entry.name)||[])
-    ]:observedMap.get(entry.name)?.items;
+    ]:enrolling?[]:saved?.items;
     if(!migrating && !Array.isArray(seed))
       throw Error("PRODUCT_OBSERVED_STORE_MISSING");
     const unique=new Map();
@@ -96,7 +103,11 @@ function build({input,previous=null,history={schemaVersion:1,events:[]},
       if(!validItem(item))throw Error("PRODUCT_OBSERVED_ITEM_INVALID");
       unique.set(item.url,{name:item.name,url:item.url});
     }
-    const eligible=!migrating && now.getTime()-Date.parse(observed.startedAt)>=WARMUP_MS;
+    const startedAt=enrolling?coverage.checkedAt:saved?.startedAt;
+    const start=Date.parse(startedAt??observed?.startedAt);
+    if(!migrating&&(!Number.isFinite(start)||start>now.getTime()))
+      throw Error("PRODUCT_OBSERVED_START_INVALID");
+    const eligible=!migrating&&!!previousStore&&Date.parse(coverage?.checkedAt||stamp)-start>=WARMUP_MS;
     const added=[];
     for(const item of incoming){
       if(unique.has(item.url))continue;
@@ -116,7 +127,7 @@ function build({input,previous=null,history={schemaVersion:1,events:[]},
       for(const item of incoming)unique.set(item.url,item);
     }
     if(unique.size>MAX_SEEN_PER_STORE)throw Error("PRODUCT_OBSERVED_LIMIT");
-    seenStores.push({name:entry.name,items:[...unique.values()]});
+    seenStores.push({name:entry.name,...(startedAt?{startedAt}:{}),items:[...unique.values()]});
     snapshot.push({name:entry.name,items:incoming});
     diff.push({
       name:entry.name,inventory:storeMap.get(entry.name).inventory,

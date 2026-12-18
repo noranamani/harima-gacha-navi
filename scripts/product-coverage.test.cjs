@@ -11,6 +11,7 @@ const at=ms=>new Date(now+ms).toISOString();
 const base="https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/";
 const stores=["店A","店B","非対象店"].map((name,i)=>({name,official:base+"store/s"+i+"/",inventory:base+"store/s"+i+"/item/"}));
 const shops=new Map(stores.slice(0,2).map(s=>[s.name,s.inventory]));
+const registry=stores.map((s,i)=>({id:"hg-000"+i,legacyName:s.name,mode:"bandai",url:s.inventory}));
 const url=id=>base+"item/item_details.html?product_code="+id;
 const item=n=>({name:"商品"+n,url:url(n)});
 const config={schemaVersion:1,publicationApproved:true,stores:stores.slice(0,2).map(s=>({
@@ -62,7 +63,7 @@ test("manual capture is approval-limited and isolates failures without skipping 
   if(u===shops.get("店A"))throw Error("timeout");
   return {ok:true,url:u,text:async()=>[1,2,6].map(n=>'<a href="'+url(n)+'">商品'+n+'</a>').join("")};
  };
- const next=await collect(config,stores,req,async ms=>delays.push(ms));
+ const next=await collect(config,stores,req,async ms=>delays.push(ms),registry);
  assert.deepEqual(calls,[...shops.values()]);
  assert.deepEqual(delays,[1200,1200]);
  assert.deepEqual(next.capture.verifiedStores,["店B"]);
@@ -80,6 +81,8 @@ test("scheduled capture through diff: one shop fails, rerun is a duplicate, reco
  const read=key=>JSON.parse(fs.readFileSync(file(key),"utf8"));
  try{
   fs.mkdirSync(path.join(temp,"data"));
+  fs.mkdirSync(path.join(temp,"config"));
+  fs.writeFileSync(path.join(temp,"config","source-register.json"),JSON.stringify(registry));
   fs.writeFileSync(path.join(temp,"stores.js"),"window.HARIMA_STORES="+JSON.stringify(stores.slice(0,2))+";");
   fs.writeFileSync(file("input"),JSON.stringify(config));
   const previous={schemaVersion:1,updatedAt:at(-hour),stores:config.stores};
