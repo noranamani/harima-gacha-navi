@@ -8,6 +8,8 @@ on:
       - 'scripts/cloudflare-city-seo.cjs'
       - 'scripts/adsense-preparation.cjs'
       - 'config/adsense.json'
+      - 'config/rakuten-affiliate.json'
+      - 'scripts/rakuten-affiliate.cjs'
       - 'config/analytics.json'
       - 'scripts/ga4.cjs'
       - 'scripts/verify-cloudflare-live.cjs'

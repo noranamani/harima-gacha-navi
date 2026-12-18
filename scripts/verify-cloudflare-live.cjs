@@ -5,6 +5,7 @@ const path=require("node:path");
 const {GUIDE_FILES}=require("./cloudflare-editorial-guides.cjs");
 const {readConfig,metaTag,adsTxt}=require("./adsense-preparation.cjs");
 const {readAnalytics,assertAnalytics}=require("./ga4.cjs");
+const {readAffiliate,assertAffiliate}=require("./rakuten-affiliate.cjs");
 const {compareFeed}=require("./cloudflare-feed-audit.cjs");
 const base="https://harima-gacha-navi.pages.dev/";
 const raw="https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/";
@@ -79,6 +80,9 @@ const get=async url=>{
    for(const url of urls){
     const page=url===base?html:await (await get(url)).text();
     assertAnalytics(page,id);
+    const relative=url===base?"index.html":url.slice(base.length);
+    const filename=relative.endsWith("/")?relative+"index.html":relative.endsWith(".html")?relative:relative+".html";
+    assertAffiliate(page,filename,readAffiliate(path.resolve(__dirname,"..")));
     if(url===base+"product-updates"){
      const approved=require("../data/product-links-input.json");
      const count=approved.publicationApproved===true?approved.stores.length:0;
