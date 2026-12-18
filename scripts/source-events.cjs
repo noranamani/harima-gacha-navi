@@ -35,7 +35,7 @@ function normalize(row,source,store,now){
   const product=row.product?.normalize("NFKC").replace(/\s+/g," ").trim();
   check(!goods.has(row.kind)||!!product,"PRODUCT");
   if(product!==undefined)check(product.length>0&&product.length<=120&&!/[<>\x00-\x1f]|https?:/i.test(product),"PRODUCT");
-  check(!row.productId||product&&/^[a-zA-Z0-9_-]{1,60}$/.test(row.productId),"PRODUCT_ID");
+  check(row.productId===undefined||product&&typeof row.productId==="string"&&/^[a-zA-Z0-9_-]{1,60}$/.test(row.productId),"PRODUCT_ID");
   check(Number.isSafeInteger(row.revision)&&row.revision>=1&&
     (row.deleted===undefined||typeof row.deleted==="boolean"),"REVISION");
   const productId=product?key(row.chain,row.productId||product):null;
@@ -46,11 +46,15 @@ function normalize(row,source,store,now){
     startsAt:row.startsAt||null,endsAt:row.endsAt||null,url:row.url,publicationApproved:false};
 }
 function manual(row,stores,now){
-  const s=stores.get(row.storeId);
   const match=typeof row.url==="string"&&/^https:\/\/(?:x|twitter)\.com\/([a-zA-Z0-9_]{1,15})\/status\/([1-9]\d{0,19})$/.exec(row.url);
-  check(match&&s?.x&&s.x.toLowerCase()==="https://x.com/"+match[1].toLowerCase(),"ACCOUNT");
+  check(match,"ACCOUNT");
+  // Resolve only a unique shop profile. Shared or brand links are not sources.
+  const url="https://x.com/"+match[1].toLowerCase();
+  const matched=[...stores.values()].filter(s=>s.x?.toLowerCase()===url);
+  const s=matched[0];
+  check(matched.length===1&&(row.storeId===undefined||row.storeId===s.id),"ACCOUNT");
   check(row.kind!=="listing","NOT_LISTING");
-  return normalize({...row,url:s.x+"/status/"+match[2]},
+  return normalize({storeId:s.id,chain:s.chain,...row,url:s.x+"/status/"+match[2]},
     {id:"manual-x-"+s.id,scope:"store",chain:s.chain},s,now);
 }
 function catalogItem(row,now){
@@ -66,14 +70,30 @@ function catalogItem(row,now){
 }
 function applyBatch(ledger,rows,parse){
   const next=new Map(ledger);
-  for(const raw of rows){
-    const e=parse(raw),prior=next.get(e.id);
+  const owners=new Map();
+  function bind(e){
+    if(!e.sourceId.startsWith("manual-x-"))return;
+    const post=e.url.split("/").pop();
+    check(!owners.has(post)||owners.get(post)===e.storeId,"ACCOUNT");
+    owners.set(post,e.storeId);
+  }
+  for(const e of ledger.values())bind(e);
+  for(let e of rows.map(row=>parse(row)).sort((a,b)=>a.revision-b.revision)){
+    bind(e);
+    const prior=next.get(e.id);
     if(prior&&prior.revision>e.revision)continue;
+    if(!prior)check(e.revision===1,"BASELINE");
+    else if(e.revision>1){
+      // A corrected version has its own review time but cannot reset the 8h clock.
+      check(instant(e.detectedAt)>=instant(prior.revisedAt||prior.detectedAt)&&
+        e.publishedAt===prior.publishedAt&&e.revision<=prior.revision+1,"ORDER");
+      check(!prior.deleted||e.deleted,"DELETED");
+      e={...e,revisedAt:e.detectedAt,detectedAt:prior.detectedAt};
+    }
     if(prior&&prior.revision===e.revision){
       check(JSON.stringify(prior)===JSON.stringify(e),"CONFLICT");
       continue;
     }
-    if(prior)check(instant(e.detectedAt)>=instant(prior.detectedAt)&&e.publishedAt===prior.publishedAt,"ORDER");
     next.set(e.id,e);
   }
   return next;
@@ -101,17 +121,24 @@ function review(ledger,stores,now){
   }
   return buckets;
 }
+function candidates(rows,stores,now){
+  check(Array.isArray(rows)&&rows.length<=100,"BATCH");
+  const ledger=applyBatch(new Map(),rows,row=>{
+    check(row&&typeof row==="object"&&!Array.isArray(row),"ROW");
+    return Object.hasOwn(row,"category")?catalogItem(row,now):manual(row,stores,now);
+  });
+  const result=review(ledger,stores,now);
+  return {reviewOnly:true,counts:{inputs:rows.length,unique:ledger.size},
+    stores:Object.fromEntries(result.stores),chains:Object.fromEntries(result.chains),
+    scheduled:result.schedule,other:result.announcements};
+}
 if(require.main===module){
   try{
     const fs=require("node:fs"),file=process.argv[2];
     check(file&&fs.statSync(file).isFile()&&fs.statSync(file).size<=150000,"FILE");
     const rows=JSON.parse(fs.readFileSync(file,"utf8"));
-    check(Array.isArray(rows)&&rows.length<=100,"BATCH");
     const stores=new Map(directory().map(s=>[s.id,s])),now=Date.now();
-    const ledger=applyBatch(new Map(),rows,r=>manual(r,stores,now));
-    const result=review(ledger,stores,now);
-    console.log(JSON.stringify({reviewOnly:true,counts:{inputs:rows.length,unique:ledger.size},
-      stores:Object.fromEntries(result.stores),scheduled:result.schedule,other:result.announcements},null,2));
+    console.log(JSON.stringify(candidates(rows,stores,now),null,2));
   }catch(e){console.error(/^EVENT_[A-Z_]+$/.test(e.message)?e.message:"EVENT_INVALID_INPUT");process.exitCode=1;}
 }
-module.exports={types,manual,catalogItem,applyBatch,review};
+module.exports={types,manual,catalogItem,applyBatch,review,candidates};
