@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T10:23:36.796Z",
+  "updatedAt": "2026-12-18T10:38:38.489Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -42,10 +42,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770130461"
         },
         {
-          "name": "星のカービィ めじるしアクセサリー3 フロッキーver.",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770131529"
-        },
-        {
           "name": "ReGLOSS おなまえぷっくりラバーマスコット",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770139976"
         },
@@ -84,6 +80,10 @@
         {
           "name": "プリキュアオールスターズ なりきりプリキュアDX3～ファイトコレクション～",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070507"
+        },
+        {
+          "name": "たまごっち ブリスターパッケージコレクション2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770071030"
         }
       ]
     },
@@ -285,10 +285,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095289"
         },
         {
-          "name": "GUNDAM × hololive production カプセルラバーマスコット2",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129472"
-        },
-        {
           "name": "豆ガシャ本 「キングダム」",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770130461"
         },
@@ -339,6 +335,10 @@
         {
           "name": "ペコちゃん お菓子のぬいぐるみクリップ",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
+        },
+        {
+          "name": "るかっぷミニチュアコレクション 銀魂",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4535123852138"
         }
       ]
     },
@@ -684,7 +684,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-18T10:23:09.219Z",
+    "checkedAt": "2026-12-18T10:38:07.758Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
