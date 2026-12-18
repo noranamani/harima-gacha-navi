@@ -9,6 +9,8 @@
   let entries=[],part=null,feed=null,mode="",limit=step,generation=0,expiry,metric;
   const local=new URLSearchParams(location.search);
   const requested=local.get("area");
+  const view=local.get("view");
+  if(!core||!stars||!cards)return;
   const el=(tag,cls,label)=>{
     const node=document.createElement(tag);
     if(cls)node.className=cls;
@@ -200,6 +202,8 @@
   });
   document.addEventListener("harima:favorites-sync",render);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&part)update();});
+  if(view==="favorites")favorite.checked=true;
+  else if(["product","social","catalog","monitored"].includes(view))choose(view);
   if(requested&&/^\d{5}$/.test(requested)&&[...pref.options].some(o=>o.value===requested.slice(0,2)))pref.value=requested.slice(0,2);
   load(pref.value,requested);
 })();

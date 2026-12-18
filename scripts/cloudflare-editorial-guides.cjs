@@ -24,7 +24,7 @@ function namedList(rows,names){
 function page(file,title,description,body,base){
  return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | 播磨ガチャ入荷ナビ</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+base+file.replace(/\.html$/,"")+'"><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><p class="eyebrow">HARIMA GACHA NAVI</p><h1>'+esc(title)+'</h1></div></header><main class="wrap"><p><a href="./">← 店舗検索へ戻る</a></p>'+body+section("掲載情報の根拠",p("本記事は運営者が編集した利用ガイドです。店舗名・所在地・施設名・規模は本サイトの公式案内に基づく掲載台帳を参照しています。実際の訪問記録や入荷・在庫を保証する情報ではありません。営業・交通・駐車条件は出発前に各公式案内をご確認ください。"))+nav()+'</main><footer><div class="wrap">播磨ガチャ入荷ナビ · <a href="guide.html">使い方</a> · <a href="about.html">運営・お問い合わせ</a> · <a href="privacy.html">プライバシーポリシー</a></div></footer></body></html>\n';
 }
-function writeGuides(root,out,base){
+function writeGuides(root,out,base,view){
  const rows=catalog(root);
  const counts=AREAS.map(([city,slug])=>({city,slug,stores:rows.filter(s=>s.city===city)})).filter(x=>x.stores.length);
  const areaTable='<div class="editorial-table-wrap"><table class="editorial-table"><thead><tr><th scope="col">地域</th><th scope="col">掲載店舗</th><th scope="col">公式商品一覧リンク</th></tr></thead><tbody>'+counts.map(x=>'<tr><th scope="row"><a href="city/'+x.slug+'/">'+esc(x.city)+'</a></th><td>'+x.stores.length+'件</td><td>'+x.stores.filter(s=>s.inventory).length+'件</td></tr>').join("")+'</tbody></table></div>'+p("掲載店舗数は本サイトの台帳の件数であり、地域内の全店舗数ではありません。公式商品一覧リンク数はリンクの有無を示し、差分監視の成功数ではありません。");
@@ -45,6 +45,15 @@ function writeGuides(root,out,base){
  section("目当ての商品を探す手順",'<ol><li><a href="product-updates.html">新しく掲載されたガチャ</a>で対象店舗を絞り込みます。</li><li>商品名リンクを開いて正式な商品名・シリーズを確かめます。</li><li>店舗カードの公式情報で店舗を確認し、販売状況や営業日を確認します。</li><li>候補が複数なら移動しやすい順に選びます。遠方の場合は来店前に在庫確認を優先します。</li><li>よく利用する店舗はお気に入りに登録します。端末やサイトを変更した場合は登録が引き継がれないことがあります。</li></ol>')+
  section("確認頻度と注意点",p("巡回は最短15分間隔ですが、公式側の更新・アクセス制限、処理の遅延、キャッシュにより反映が遅れることがあります。対象一覧の先頭範囲だけを確認するため、全商品や全店舗の入荷は把握できません。初回観測時には比較の基準を作るため新着判定を抑制します。商品画像や在庫を独自に再掲載せず、公式の確認先へ案内します。"));
  const bodies=[area,shopping,newItem],descs=["掲載台帳の地域別件数と設置規模、目的に合わせた店舗選びを解説します。","姫路・加古川・明石・神戸市西区の買い物ついでの立ち寄り候補を整理します。","15分巡回と8時間の新着表示を正しく読み、公式情報で確認する手順を案内します。"];
+ if(view){
+  const guidance=require("./visitor-guidance.cjs");
+  bodies[0]=guidance.areaGuide(view);
+  bodies[1]=guidance.shoppingGuide(view)+shopping;
+  bodies[2]=guidance.itemGuide(view)+newItem;
+  descs[0]="兵庫県の掲載"+view.rows.length+"店舗を市区町別に比較。施設や売場、設置面数と種類の違い、目的別の選び方をまとめます。";
+  descs[1]="家族の予算を守りながら、姫路・加古川・明石・神戸で買い物のついでに立ち寄るお店を選ぶ方法。";
+  descs[2]="欲しいガチャが検索に出ないときの探し方。発売日・入荷日・新着時刻の違いとSNS、公式一覧の使い分けを解説します。";
+ }
  GUIDE_FILES.forEach((file,i)=>fs.writeFileSync(path.join(out,file),page(file,TITLES[i],descs[i],bodies[i],base)));
  return GUIDE_FILES;
 }

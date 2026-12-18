@@ -6,6 +6,7 @@ const {execFileSync}=require("node:child_process");
 const {writeGuides,nav}=require("./cloudflare-editorial-guides.cjs");
 const {readCityCatalog,regionalPage,inventoryDirectory}=require("./cloudflare-city-seo.cjs");
 const {addSiteMetadata}=require("./cloudflare-site-metadata.cjs");
+const {publicList,publicHTML}=require("./source-policy.cjs");
 const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
 const adConfig=readConfig(root);
 const {readAffiliate,applyAffiliate,css:affiliateCss}=require("./rakuten-affiliate.cjs");
@@ -15,6 +16,7 @@ execFileSync(process.execPath,[path.join(root,"scripts/generate-city-pages.cjs")
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 const files=["index.html","product-updates.html","guide.html","about.html","privacy.html","style.css","stores.js","app.js","favorites.js","store-card-gachas.js","city-gacha-cards.js","product-updates.js","recent-products.js","x-embed.js","timeline-board.js","robots.txt","sitemap.xml"];
 for(const file of files)fs.copyFileSync(path.join(root,file),path.join(out,file));
+fs.writeFileSync(path.join(out,"stores.js"),publicList(fs.readFileSync(path.join(root,"stores.js"),"utf8")));
 fs.cpSync(path.join(root,"city"),path.join(out,"city"),{recursive:true});
 // Production Pages URLs are self-canonical; GitHub Pages stays available.
 const production=!process.argv.includes("--preview");
@@ -27,12 +29,17 @@ const oldBase="https://noranamani.github.io/harima-gacha-navi/",base=production?
 const cityDirs=fs.readdirSync(path.join(out,"city"),{withFileTypes:true}).filter(d=>d.isDirectory()&&fs.existsSync(path.join(out,"city",d.name,"index.html"))).map(d=>d.name);
 const paths=["index.html","product-updates.html","guide.html","about.html","privacy.html",...cityDirs.map(d=>"city/"+d+"/index.html")];
 const urls=[];
-paths.push(...writeGuides(root,out,base));
-if(production)paths.push(require("./finder-page.cjs").writeFinder(root,out,base));
+const view=production?require("./visitor-catalog.cjs").visitors(root):null;
+paths.push(...writeGuides(root,out,base,view));
+if(production){
+ paths.push(require("./finder-page.cjs").writeFinder(root,out,base));
+ paths.push(require("./tools-page.cjs").writeTools(root,out,base));
+}
 for(const file of paths){
  const suffix=file==="index.html"?"":file.endsWith("/index.html")?file.slice(0,-"index.html".length):file.replace(/\.html$/,"");
  const url=base+(production?suffix:(file.endsWith(".html")&&!file.endsWith("index.html")?file:suffix));urls.push(url);
  const p=path.join(out,file);let html=fs.readFileSync(p,"utf8");
+ html=publicHTML(html);
  html=html.replace(/<!-- legacy-migration-start -->[\s\S]*?<!-- legacy-migration-end -->/g,"");
  if(!/<link rel="canonical" href="[^"]+">/.test(html))throw Error("Missing canonical: "+file);
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
@@ -48,7 +55,9 @@ for(const file of paths){
  // Put the primary destination above the filters, not below the store cards.
  if(file==="index.html"&&production){
   const quick='<nav class="notice quick-nav" aria-label="ガチャ情報のショートカット"><h2>ガチャ情報を探す</h2>'+
-   '<div class="links"><a href="/finder">兵庫の店舗・商品を探す</a><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
+   '<div class="links"><a href="/finder">地域・チェーンで探す（'+view.rows.length+'店）</a><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
+   '<a href="#category">店舗タイプ・両替機で探す</a><a href="/finder?view=favorites">お気に入りから探す</a>'+
+   '<a href="/gacha-shopping-route">ガチャ巡りガイド</a><a class="outing-cta" href="/tools">無料ツール｜予算・訪問・持ち物</a>'+
    '<a href="#area-directory">市町村別の店舗一覧</a><a href="gacha-new-item-guide.html">新着情報の見方</a></div>'+
    '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p>'+
    '<div class="store-shortcut"><button type="button" class="store-action" id="favorite-start" aria-controls="stores" hidden>店舗一覧へ</button>'+
@@ -82,6 +91,7 @@ for(const file of paths){
  const prefix=file.startsWith("city/")?"../../":"";
  if(!html.includes('href="'+prefix+'privacy.html"'))html=html.replace("</footer>",'<div class="wrap"><a href="'+prefix+'guide.html">使い方</a> · <a href="'+prefix+'about.html">運営・お問い合わせ</a> · <a href="'+prefix+'privacy.html">プライバシーポリシー</a></div></footer>');
  if(production){
+  html=require("./visitor-guidance.cjs").enhance(html,file,view);
   if(file==="privacy.html")html=html.replace("<h2>外部リンク</h2>",analyticsPrivacy+"<h2>外部リンク</h2>");
   if(html.includes("<body>")&&html.includes('<main class="wrap">')&&!html.includes('id="main-content"')){
    html=html.replace("<body>",'<body><a class="skip-link" href="#main-content">本文へ移動</a>')
@@ -98,6 +108,18 @@ if(production)fs.appendFileSync(path.join(out,"style.css"),`
 .skip-link:focus{transform:none}
 .skip-link:focus-visible,main:focus-visible,.links a:focus-visible{outline:3px solid #1761ba;outline-offset:3px}
 nav.links a,nav .links a{display:inline-flex;align-items:center;min-height:44px}
+.quick-nav .links a.outing-cta{background:#096456;color:#fff}
+.outing{overflow-wrap:anywhere;line-height:1.75}
+.outing summary,.outing .links a{min-height:44px;padding-block:11px;cursor:pointer;font-weight:700}
+.outing summary{color:#174a75;border-bottom:1px solid #d5e3f0}
+.outing :is(ol,ul){padding-inline-start:1.4em}
+.outing dt{font-weight:700;color:#174a75}
+.outing dd{margin:4px 0 15px}
+.outing details>ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));padding:0;gap:8px}
+.outing details li{border:1px solid #d5e3f0;border-radius:12px;padding:14px;margin:0}
+.outing details li small{color:#435976;font-size:.91rem}
+.outing details li strong a{display:inline-block;min-height:44px;padding-block:7px}
+@media(max-width:560px){.quick-nav .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.quick-nav .links a{font-size:.88rem;padding:9px 10px}.notice.outing{padding:17px}}
 `);
 if(production&&affiliateEnabled)fs.appendFileSync(path.join(out,"style.css"),affiliateCss);
 fs.appendFileSync(path.join(out,"style.css"),"\n.editorial-table-wrap{overflow-x:auto}.editorial-table{border-collapse:collapse;width:100%;font-size:.95rem}.editorial-table th,.editorial-table td{padding:10px 12px;border-bottom:1px solid #dce5f1;text-align:left;vertical-align:top}.editorial-table thead{background:#eef3fa}.editorial-guides li,.notice li{line-height:1.8;margin-bottom:6px}\n");

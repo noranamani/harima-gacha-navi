@@ -14,12 +14,12 @@ const item=id=>({name:"商品"+id,url:"https://bandainamco-am.co.jp/others/gasha
 const now=Date.parse("2026-12-18T00:00:00Z"),hour=3600000;
 const time=age=>new Date(now-age).toISOString();
 
-test("legacy register: exact 29 requests, 8 opted-in inventories, no extra source via catalog or input",async()=>{
+test("legacy register: 24 requests after 5 holds, all 8 approved inventories, no expansion",async()=>{
  const pins=readRegister(),t=targets(legacy,approval);
  assert.equal(pins.length,32);
- assert.equal(t.size,29);
+ assert.equal(t.size,24);
  assert.equal([...t.values()].filter(s=>s.captureProducts).length,8);
- assert.deepEqual([...t.keys()].sort(),pins.filter(p=>p.mode!=="link").map(p=>p.url).sort());
+ assert.deepEqual([...t.keys()].sort(),pins.filter(p=>p.mode!=="link"&&!p.url.includes("fantasy.co.jp")).map(p=>p.url).sort());
  for(const row of pins){
    const s=legacy.find(s=>s.name===row.legacyName);
    assert.ok(s,"pin must match a catalog entry");
@@ -40,6 +40,50 @@ test("legacy register: exact 29 requests, 8 opted-in inventories, no extra sourc
  assert.equal(calls,1);
  assert.match(ua,/harima-gacha-navi\.pages\.dev/);assert.doesNotMatch(ua,/non-commercial/i);
  assert.ok(![...t.keys()].some(u=>u.includes("x.com/")||u.includes("twitter.com/")));
+});
+test("link and collection holds cannot enroll sources or advance timestamps",()=>{
+ const {onHold,retained,publicList,publicHTML}=require("./source-policy.cjs");
+ const subset=legacy.filter(s=>onHold(s.official));
+ assert.equal(subset.length,5);
+ const url=subset[0].official,old={status:"OBSERVED",checkedAt:time(hour),lastAttemptAt:time(hour)};
+ assert.deepEqual(retained({[url]:old,[shop.official]:old}),{[url]:{...old,status:"HELD"}});
+ assert.equal(old.status,"OBSERVED");
+ assert.equal(onHold("https://gashapon.jp/"),true);
+ assert.equal(onHold("https://WWW.FANTASY.CO.JP./"),true);
+ assert.equal(onHold("https://notfantasy.co.jp/"),false);
+ assert.equal(onHold(shop.official),false);
+ const html=publicHTML('<a href="'+url+'" target="_blank">店名</a><a href="'+shop.official+'">公式</a>');
+ assert.equal(html,'店名<a href="'+shop.official+'">公式</a>');
+ assert.throws(()=>publicHTML('<iframe src="'+url+'"></iframe>'),/HELD/);
+ const ctx={window:{}};
+ vm.runInNewContext(publicList(fs.readFileSync("stores.js","utf8")),ctx,{timeout:1000});
+ const shown=Array.from(ctx.window.HARIMA_STORES);
+ assert.deepEqual(shown.map(s=>s.name),legacy.map(s=>s.name));
+ for(const [i,s] of shown.entries()){
+   if(subset.includes(legacy[i]))assert.equal(s.official,"");
+   else assert.equal(JSON.stringify(s),JSON.stringify(legacy[i]));
+ }
+});
+test("offline note contract: held-only edits do not advance the baseline or suppress other changes",t=>{
+ const cwd=require("./cloudflare-test-root.cjs").testRoot(t);
+ const file=f=>require("node:path").join(cwd,f);
+ const run=()=>{
+   require("node:child_process").execFileSync(process.execPath,["scripts/build-note-weekly.cjs"],{cwd});
+   return JSON.parse(fs.readFileSync(file("note/latest/manifest.json"))).status;
+ };
+ assert.equal(run(),"skip");
+ const before=fs.readFileSync(file("note/store-snapshot.json"),"utf8");
+ const rows=JSON.parse(JSON.stringify(legacy));
+ const save=()=>fs.writeFileSync(file("stores.js"),"window.HARIMA_STORES="+JSON.stringify(rows)+";");
+ rows.find(s=>s.official.includes("fantasy.co.jp")).facility="held";save();
+ assert.equal(run(),"skip");
+ assert.equal(fs.readFileSync(file("note/store-snapshot.json"),"utf8"),before);
+ rows[0].facility="permitted";save();
+ assert.equal(run(),"ready");
+ const body=fs.readFileSync(file("note/latest/article.md"),"utf8");
+ assert.ok(body.includes(rows[0].official));
+ assert.doesNotMatch(body,/fantasy\.co\.jp/);
+ assert.equal(run(),"skip");
 });
 test("single response adapter rejects redirects, oversized bodies, errors and wrong stores",()=>{
  const url=shop.inventory,response={url,ok:true},html='<a href="'+item(1).url+'">商品1</a>';

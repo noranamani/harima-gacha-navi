@@ -37,7 +37,7 @@ const canFilter=!!(favorites&&toolbar&&favoriteOnly&&favoriteStart&&showAll&&sto
 function refreshFavoriteStatus(){
   if(!canFilter)return;
   const n=favorites.count();
-  favoriteStart.textContent=n?"★ お気に入りを見る（"+n+"店舗）":"店舗一覧へ ・ ☆でお気に入りを選ぶ";
+  favoriteStart.textContent=n?"★ 下の店舗一覧で絞る（"+n+"店舗）":"店舗一覧へ ・ ☆でお気に入りを選ぶ";
   const hint=favorites.persistent?.()===false
     ?"端末に保存できません。変更はこのページを開いている間だけ有効です。"
     :"お気に入りはこのサイトの同じブラウザに保存されます。";
@@ -169,6 +169,8 @@ function createCard(s){
   }};
 }
 function render(){
+  if(!stores.length&&document.getElementById("store-fallback"))return;
+  document.getElementById("store-fallback")?.remove();
   const q=search.value.trim().toLocaleLowerCase("ja");
   const only=canFilter&&favoriteOnly.checked;
   const filtered=stores.filter(s=>

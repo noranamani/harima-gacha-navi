@@ -4,8 +4,14 @@ on:
     branches: [main]
     paths:
       - 'finder.js'
+      - 'app.js'
       - 'finder-core.js'
       - 'finder.css'
+      - 'tools*.js'
+      - 'tools.css'
+      - 'scripts/tools-page.cjs'
+      - 'scripts/visitor-*.cjs'
+      - 'scripts/source-policy.cjs'
       - 'config/regional-links.json'
       - 'config/official-profiles.json'
       - 'config/territories.json'
