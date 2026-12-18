@@ -4,6 +4,7 @@
  * The first page is not a complete store inventory.
  */
 const HOST = "bandainamco-am.co.jp";
+const MAX_SEEN_PER_STORE=4000;
 const {createHash}=require("node:crypto");
 const sampleHash=stores=>createHash("sha256").update(JSON.stringify(stores)).digest("hex");
 
@@ -49,11 +50,12 @@ function extractOfficialProducts(html, inventoryUrl) {
   return out;
 }
 
-function updateApprovedProducts(config, observations) {
+function updateApprovedProducts(config, observations, observed=null) {
   if(config?.schemaVersion!==1 || config?.publicationApproved!==true||
       !Array.isArray(config.stores) || !(observations instanceof Map))
     throw Error("PRODUCT_CAPTURE_CONFIG_INVALID");
   let updated=0, skipped=0;
+  const seenByName=new Map((observed?.stores||[]).map(row=>[row.name,row.items]));
   const verifiedStores=[];
   const result=config.stores.map(s=>{
     const latest=observations.get(s.name);
@@ -68,6 +70,12 @@ function updateApprovedProducts(config, observations) {
     if(latest.some(x=>!officialProduct(x?.url)||typeof x.name!=="string"||
         x.name.length<2||x.name.length>180||/[\x00-\x1f<>]/.test(x.name))||
         new Set(latest.map(x=>x.url)).size!==latest.length){
+      skipped++;return s;
+    }
+    const ledger=seenByName.get(s.name);
+    if(ledger&&ledger.length+latest.length>MAX_SEEN_PER_STORE&&
+       new Set([...ledger,...latest].map(i=>i.url)).size>MAX_SEEN_PER_STORE){
+      // A full shop must not erase identities or block its peers.
       skipped++;return s;
     }
     verifiedStores.push(s.name);
@@ -91,4 +99,4 @@ function readCapture(input,now){
     throw Error("PRODUCT_CAPTURE_EVIDENCE_INVALID");
   return {checkedAt:c.checkedAt,verifiedStores:c.verifiedStores,monitoredCount:names.size};
 }
-module.exports={HOST,extractOfficialProducts,updateApprovedProducts,officialProduct,withCapture,readCapture};
+module.exports={HOST,extractOfficialProducts,updateApprovedProducts,officialProduct,withCapture,readCapture,MAX_SEEN_PER_STORE};

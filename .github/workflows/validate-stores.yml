@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'config/source-register.json'
+      - 'scripts/approved-sources.cjs'
+      - 'scripts/source-safety.test.cjs'
       - 'stores.js'
       - 'scripts/build-cloudflare-pages.cjs'
       - 'scripts/cloudflare-city-seo.cjs'
@@ -107,6 +110,7 @@ jobs:
           node --test scripts/official-store-links.test.cjs
           node --check recent-products.js
           node --test scripts/official-product-links.test.cjs
+          node --test scripts/source-safety.test.cjs
           node --test scripts/product-coverage.test.cjs
           node --check scripts/collect-official-product-links.cjs
           node scripts/build-product-link-diff.cjs
