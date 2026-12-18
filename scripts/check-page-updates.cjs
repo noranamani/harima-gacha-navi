@@ -12,7 +12,7 @@ const stores = sandbox.window.HARIMA_STORES;
 const file = "data/page-status.json";
 let previous = {pages: {}};
 try { previous = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { if (e.code !== "ENOENT") throw e; }
-const pages = {};
+const pages = require("./source-policy.cjs").retained(previous.pages);
 const approvedPath = "data/product-links-input.json";
 const approved = JSON.parse(fs.readFileSync(approvedPath, "utf8"));
 const approvedNames = new Set(approved.publicationApproved === true ?

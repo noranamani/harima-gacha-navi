@@ -6,6 +6,7 @@ const {execFileSync}=require("node:child_process");
 const {writeGuides,nav}=require("./cloudflare-editorial-guides.cjs");
 const {readCityCatalog,regionalPage,inventoryDirectory}=require("./cloudflare-city-seo.cjs");
 const {addSiteMetadata}=require("./cloudflare-site-metadata.cjs");
+const {publicList,publicHTML}=require("./source-policy.cjs");
 const {readConfig,applyVerification}=require("./adsense-preparation.cjs");
 const adConfig=readConfig(root);
 const {readAffiliate,applyAffiliate,css:affiliateCss}=require("./rakuten-affiliate.cjs");
@@ -15,6 +16,7 @@ execFileSync(process.execPath,[path.join(root,"scripts/generate-city-pages.cjs")
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 const files=["index.html","product-updates.html","guide.html","about.html","privacy.html","style.css","stores.js","app.js","favorites.js","store-card-gachas.js","city-gacha-cards.js","product-updates.js","recent-products.js","x-embed.js","timeline-board.js","robots.txt","sitemap.xml"];
 for(const file of files)fs.copyFileSync(path.join(root,file),path.join(out,file));
+fs.writeFileSync(path.join(out,"stores.js"),publicList(fs.readFileSync(path.join(root,"stores.js"),"utf8")));
 fs.cpSync(path.join(root,"city"),path.join(out,"city"),{recursive:true});
 // Production Pages URLs are self-canonical; GitHub Pages stays available.
 const production=!process.argv.includes("--preview");
@@ -33,6 +35,7 @@ for(const file of paths){
  const suffix=file==="index.html"?"":file.endsWith("/index.html")?file.slice(0,-"index.html".length):file.replace(/\.html$/,"");
  const url=base+(production?suffix:(file.endsWith(".html")&&!file.endsWith("index.html")?file:suffix));urls.push(url);
  const p=path.join(out,file);let html=fs.readFileSync(p,"utf8");
+ html=publicHTML(html);
  html=html.replace(/<!-- legacy-migration-start -->[\s\S]*?<!-- legacy-migration-end -->/g,"");
  if(!/<link rel="canonical" href="[^"]+">/.test(html))throw Error("Missing canonical: "+file);
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');

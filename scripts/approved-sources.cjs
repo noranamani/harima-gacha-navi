@@ -2,6 +2,7 @@
 // Legacy scope only. A directory entry, an X link or a publication flag alone
 // never enrolls a new endpoint. New adapters have a separate rights review.
 const fs=require("node:fs");
+const {onHold}=require("./source-policy.cjs");
 const {extractOfficialProducts}=require("./official-product-links.cjs");
 const BAND="/others/(?:gashapon-bandai-officialshop|capsule-toy-store)/store/";
 const bandai=new RegExp("^https://bandainamco-am\\.co\\.jp"+BAND+"[A-Za-z0-9_-]+/item/$");
@@ -20,6 +21,7 @@ function targets(stores,approval,register=readRegister()){
   for(const s of stores){
     const row=index.get(s.name),url=s.inventory||s.official;
     if(!row||!["bandai","metadata"].includes(row.mode)||row.url!==url||!/^https:\/\//.test(url))continue;
+    if(onHold(url))continue;
     const u=new URL(url);
     if(u.username||u.password||u.port||u.hash||/(^|\.)(x|twitter)\.com$/.test(u.hostname))continue;
     const inventory=row.mode==="bandai";
