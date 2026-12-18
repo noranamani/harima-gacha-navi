@@ -41,7 +41,8 @@ function page(view,base){
 <button type="button" data-mode="monitored" aria-pressed="false">新着チェック対象</button>
 <label><input type="checkbox" id="favorite">お気に入り</label>
 </div></div>
-<p id="source-state" role="status">店舗情報を読み込んでいます。</p>
+<p id="source-state" role="status">検索条件が表示されない場合は、下の地域一覧からも探せます。</p>
+<div class="links"><a href="/gacha-area-guide#places">全店の売場・規模を比べる</a><a href="/tools#plan">☆のお店で訪問計画を作る</a></div>
 <p class="finder-note">商品検索は直近8時間の新規掲載のみ。入荷や在庫は未確認です。<a href="/gacha-new-item-guide">新着の見方</a></p>
 <noscript><p>検索にはJavaScriptが必要です。下の地域一覧をご利用ください。</p></noscript>
 </section>

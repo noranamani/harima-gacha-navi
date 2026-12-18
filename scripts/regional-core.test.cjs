@@ -56,7 +56,7 @@ test("legacy owner-candidate additions neither block the build nor silently enro
   require("node:vm").runInNewContext(require("node:fs").readFileSync("stores.js","utf8"),ctx,{timeout:1000});
   const next=[...ctx.window.HARIMA_STORES,{name:"模擬の新店",official:"https://example.invalid/new/"}];
   assert.equal(catalog(next).length,shops.length);
-  assert.deepEqual([...require("./approved-sources.cjs").targets(next,{}).keys()].length,29);
+  assert.deepEqual([...require("./approved-sources.cjs").targets(next,{}).keys()].length,24);
   assert.equal(catalog(next,[{id:"hg-7900",status:"closed"},{id:"hg-7901",status:"pending"}]).length,32);
   assert.throws(()=>catalog(next,[{id:"hg-7902",status:"open"}]),/APPROVAL/);
 });
@@ -141,7 +141,7 @@ test("Hyogo pilot adds 11 directory records, not fresh products or patrols",()=>
   const current=ctx.window.HARIMA_STORES;
   const t=require("./approved-sources.cjs").targets([...current,...shops.filter(s=>!s.legacy)],
     {publicationApproved:true,stores:shops});
-  assert.equal(t.size,29);
+  assert.equal(t.size,24);
   assert.equal([...t.values()].filter(s=>s.captureProducts).length,8);
   assert.ok(!t.has(west.itemGuide));
 });

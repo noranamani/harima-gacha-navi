@@ -12,6 +12,13 @@ on:
       - 'finder-core.js'
       - 'finder.js'
       - 'finder.css'
+      - 'tools*.js'
+      - 'tools.css'
+      - 'scripts/tools-*.cjs'
+      - 'scripts/visitor-*.cjs'
+      - 'scripts/check-links.cjs'
+      - 'scripts/build-note-weekly.cjs'
+      - 'app.js'
       - 'scripts/finder-page.cjs'
       - 'scripts/finder-page.test.cjs'
       - 'scripts/approved-sources.cjs'
@@ -122,6 +129,8 @@ jobs:
           node --test scripts/source-safety.test.cjs
           node --test scripts/regional-core.test.cjs
           node --check finder.js
+          node --check tools.js
+          node --test scripts/tools-page.test.cjs
           node --test scripts/finder-page.test.cjs
           node --test scripts/product-coverage.test.cjs
           node --check scripts/collect-official-product-links.cjs
