@@ -25,7 +25,8 @@
          filters.district&&filters.district!==area.district||
          filters.chain&&filters.chain!==store.chain||
          filters.favorite&&!isSaved(key(store))||
-         filters.mode==="social"&&!store.x||
+         filters.mode==="social"&&!store.x&&!store.sharedX&&!store.brandX||
+         filters.mode==="catalog"&&!store.inventory&&!store.itemGuide||
          filters.mode==="monitored"&&!store.inventory||
          filters.mode==="directory"&&store.inventory)continue;
       const rest=filters.mode==="product"?q:q.filter(word=>!row.terms.some(t=>t.includes(word)));

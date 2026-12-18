@@ -9,6 +9,11 @@ test("directory has static orientation and legacy exits but no injected products
   assert.match(html,/href="https:\/\/harima-gacha-navi\.pages\.dev\/finder"/);
   assert.ok(html.includes("掲載"+view.total+"店舗"));
   assert.ok(html.includes("/city/kobe-nishi/"));
+  assert.ok(html.includes('id="shop-links"'));
+  const extra=directory().filter(s=>!s.legacy);
+  assert.equal(extra.length,11);
+  for(const s of extra)assert.ok(html.includes('href="'+s.official+'" target="_blank" rel="noopener noreferrer"'));
+  assert.doesNotMatch(html,/https:\/\/x\.com\/|https:\/\/www\.instagram\.com\//);
   assert.ok(html.includes("商品の掲載順と入荷順"));
   assert.doesNotMatch(html,/stores\.js|\.afl\.rakuten|adsbygoogle|item_details|<form/);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

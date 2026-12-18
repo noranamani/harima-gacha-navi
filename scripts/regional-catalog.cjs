@@ -5,6 +5,7 @@ const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const territories=require("../config/territories.json");
 const register=require("../config/source-register.json");
 const links=require("../config/regional-links.json");
+const profiles=require("../config/official-profiles.json");
 const idPattern=/^hg-\d{4,8}$/;
 const text=value=>typeof value==="string"&&!!value.trim()&&!/[\x00-\x1f<>]/.test(value)&&value.length<=200;
 function requireThat(value,reason){if(!value)throw Error("CATALOG_"+reason);}
@@ -31,9 +32,16 @@ function geography(input=territories){
   }
   return {prefs,areas,chains:input.chains};
 }
-function catalog(legacy,additional=links,now=Date.now()){
+function validDay(day,now){
+  const time=Date.parse(day+"T00:00:00+09:00");
+  return /^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(time)&&time<=now&&
+    new Date(time+9*3600000).toISOString().slice(0,10)===day;
+}
+function catalog(legacy,additional=links,now=Date.now(),profileRows=profiles){
   const {areas,chains}=geography(),byName=new Map(legacy.map(s=>[s.name,s]));
   const shops=[],names=new Set(),officials=new Set(),units=new Set(),social=new Set();
+  const profileById=keyed(profileRows,"id",idPattern);
+  const shared=new Map(),instagram=new Set();
   // Pre-existing owner candidate PRs can append a store to stores.js. It is
   // not enrolled in this directory or the monitor by that operation alone.
   requireThat(byName.size===legacy.length&&byName.size>=register.length,"REGISTER");
@@ -42,9 +50,21 @@ function catalog(legacy,additional=links,now=Date.now()){
     const key=s.name.normalize("NFKC").replace(/\s+/g,"").toLowerCase();
     requireThat(!names.has(key),"DUPLICATE");
     names.add(key);
-    if(s.x){
-      requireThat(/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.x)&&!social.has(s.x.toLowerCase()),"SOCIAL");
-      social.add(s.x.toLowerCase());
+    if(s.x||s.brandX){
+      const profile=s.x||s.brandX;
+      requireThat(!(s.x&&s.brandX)&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(profile)&&!social.has(profile.toLowerCase()),"SOCIAL");
+      social.add(profile.toLowerCase());
+    }
+    if(s.sharedX){
+      requireThat(!s.x&&!s.brandX&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.sharedX),"SHARED_ACCOUNT");
+      const k=s.sharedX.toLowerCase();
+      if(!shared.has(k))shared.set(k,[]);
+      shared.get(k).push(s);
+    }
+    if(s.instagram){
+      requireThat(/^https:\/\/www\.instagram\.com\/[a-z0-9._]{1,30}\/$/i.test(s.instagram)&&
+        !instagram.has(s.instagram.toLowerCase()),"INSTAGRAM");
+      instagram.add(s.instagram.toLowerCase());
     }
     shops.push(s);
   }
@@ -53,25 +73,41 @@ function catalog(legacy,additional=links,now=Date.now()){
     requireThat(a?.slug&&s&&s.city===a.name&&(s.inventory||s.official)===row.url,"BINDING");
     requireThat((row.mode==="bandai")===!!s.inventory,"INVENTORY");
     officials.add(s.official);
+    const profile=profileById.get(row.id);
+    if(profile){
+      requireThat(profile.source===s.official&&validDay(profile.checked,now)&&
+        !(s.x&&(profile.x||profile.sharedX||profile.brandX)),"PROFILE_BINDING");
+      requireThat(!profile.itemGuide||row.chain==="bandai"&&!s.inventory&&
+        profile.itemGuide===s.official+"item/"&&/^https:\/\/bandainamco-am\.co\.jp\/others\/gashapon-bandai-officialshop\/store\/[a-z0-9_-]+\/item\/$/.test(profile.itemGuide),"ITEM_GUIDE");
+      profileById.delete(row.id);
+    }
     add({id:row.id,area:row.area,chain:row.chain,name:s.name,address:s.address,
       facility:s.facility||"",category:s.category,legacy:true,
-      ...(s.x?{x:s.x}:{}),...(s.inventory?{inventory:s.inventory}:{}),
+      ...(s.x||profile?.x?{x:s.x||profile.x}:{}),...(s.inventory?{inventory:s.inventory}:{}),
+      ...(profile?.sharedX?{sharedX:profile.sharedX}:{}),
+      ...(profile?.brandX?{brandX:profile.brandX}:{}),
+      ...(profile?.instagram?{instagram:profile.instagram}:{}),
+      ...(profile?.itemGuide?{itemGuide:profile.itemGuide}:{}),
       sourceId:row.mode+"-"+row.id});
   }
+  requireThat(!profileById.size,"UNBOUND_PROFILE");
+  for(const [account,group] of shared)requireThat(!social.has(account)&&group.length===2&&
+    group.every(s=>s.chain===group[0].chain&&s.area===group[0].area),"SHARED_ACCOUNT");
   keyed([...register,...additional],"id",idPattern);
   for(const s of additional){
     if(s.status==="closed"||s.status==="pending")continue;
     requireThat(!byName.has(s.name)&&!legacy.some(row=>row.official===s.official),"DUPLICATE");
     requireThat(s.status==="open"&&s.mode==="link-only"&&s.review==="ordinary-link"&&
       !s.inventory&&!s.automatic&&s.category==="専門店"&&text(s.facility)&&text(s.unit),"APPROVAL");
-    const time=Date.parse(s.checked+"T00:00:00+09:00");
-    requireThat(/^\d{4}-\d{2}-\d{2}$/.test(s.checked)&&Number.isFinite(time)&&time<=now&&
-      new Date(time+9*3600000).toISOString().slice(0,10)===s.checked,"DATE");
+    requireThat(validDay(s.checked,now),"DATE");
+    requireThat(/^https:\/\/[A-Za-z0-9.-]+\//.test(s.evidence)&&s.evidence!==s.official,"EVIDENCE");
+    requireThat(!s.x||!shared.has(s.x.toLowerCase()),"SHARED_ACCOUNT");
     const segment={bandai:"gashapon-bandai-officialshop",department:"capsule-toy-store"}[s.chain];
     requireThat(segment&&s.name.includes(chains[s.chain])&&
       s.official.startsWith("https://bandainamco-am.co.jp/others/"+segment+"/store/")&&
       /^https:\/\/bandainamco-am\.co\.jp\/others\/[a-z-]+\/store\/[a-z0-9_-]+\/$/.test(s.official)&&
       !officials.has(s.official),"SOURCE");
+    requireThat(!s.itemGuide||s.itemGuide===s.official+"item/","ITEM_GUIDE");
     const area=areas.get(s.area);
     requireThat(area&&s.address.startsWith("兵庫県"+area.name),"ADDRESS");
     const unit=[s.area,s.address,s.chain,s.unit].join("/").normalize("NFKC").replace(/\s/g,"");
@@ -79,7 +115,8 @@ function catalog(legacy,additional=links,now=Date.now()){
     units.add(unit);
     officials.add(s.official);
     add({id:s.id,area:s.area,chain:s.chain,name:s.name,address:s.address,facility:s.facility,
-      category:s.category,checked:s.checked,official:s.official,sourceId:"link-"+s.id,...(s.x?{x:s.x}:{})});
+      category:s.category,checked:s.checked,official:s.official,sourceId:"link-"+s.id,
+      ...(s.itemGuide?{itemGuide:s.itemGuide}:{}),...(s.x?{x:s.x}:{})});
   }
   return shops;
 }
@@ -97,6 +134,10 @@ function split(shops,geo=geography()){
     if(!parts.has(pref))parts.set(pref,{version:1,pref:geo.prefs.get(pref),areas:{},chains:{},stores:[]});
     const part=parts.get(pref);
     part.areas[shop.area]=area;
+    if(area.parent){
+      part.parents??={};
+      part.parents[area.parent]=geo.areas.get(area.parent);
+    }
     part.chains[shop.chain]=geo.chains[shop.chain];
     part.stores.push(shop);
   }
