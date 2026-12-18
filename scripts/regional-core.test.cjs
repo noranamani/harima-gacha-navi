@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
 const {catalog,directory,geography,route,split}=require("./regional-catalog.cjs");
-const {manual,catalogItem,applyBatch,review}=require("./source-events.cjs");
+const {manual,catalogItem,applyBatch,review,candidates}=require("./source-events.cjs");
 const {plan,settle}=require("./source-budget.cjs");
 const finder=require("../finder-core.js");
 const {partition}=require("./regional-history.cjs");
@@ -209,6 +209,57 @@ const source={id:"mock",url:"https://shop.invalid/a",origin:"https://shop.invali
   commercial:true,storage:true,robotsChecked:true,allowFetch:true,allowPublish:true,scope:"chain",
   evidence:"simulation only",reviewedAt:at(-1),reviewBy:at(24*hour),interval:60,gap:1500};
 const budget={requests:4,perOrigin:2,windowMs:120000};
+test("corrections preserve first detection, support reversed inputs and never replay removed posts",()=>{
+  const old={...sample,publishedAt:at(-10*hour),detectedAt:at(-8*hour)};
+  const fix={...old,revision:2,product:"訂正版",detectedAt:at(-1)};
+  const first=applyBatch(new Map(),[old],parse);
+  const revised=applyBatch(first,[fix],parse);
+  assert.equal(review(revised,storeMap,now).stores.size,0);
+  assert.equal([...revised.values()][0].detectedAt,old.detectedAt);
+  assert.equal([...revised.values()][0].revisedAt,fix.detectedAt);
+  assert.deepEqual(applyBatch(new Map(),[fix,old,fix],parse),revised);
+  assert.deepEqual(applyBatch(revised,[old,fix],parse),revised);
+  assert.throws(()=>applyBatch(new Map(),[fix],parse),/BASELINE/);
+  assert.throws(()=>applyBatch(revised,[{...fix,revision:3,detectedAt:at(-2)}],parse),/ORDER/);
+  const removed=applyBatch(revised,[{...fix,revision:3,deleted:true}],parse);
+  assert.throws(()=>applyBatch(removed,[{...fix,revision:4}],parse),/DELETED/);
+});
+test("one offline review file separates official profile facts, two chains and schedules",()=>{
+  const {storeId,chain,...auto}=sample;
+  const item={...auto,kind:"product",category:"capsule",url:"https://www.fantasy.co.jp/prize/123/",chain:"palo"};
+  const coco={...item,chain:"gashacoco",url:"https://gashacoco.jp/items/123"};
+  const event={...coco,url:coco.url+"1",kind:"release",startsAt:at(hour)};
+  const result=candidates([auto,auto,item,coco,event],storeMap,now);
+  assert.deepEqual(result.counts,{inputs:5,unique:4});
+  assert.equal(result.reviewOnly,true);
+  assert.equal(result.stores[storeId][0].chain,chain);
+  assert.equal(result.stores[storeId].length,1);
+  assert.equal(result.chains.palo[0].storeId,null);
+  assert.equal(result.chains.gashacoco.length,1);
+  assert.equal(result.scheduled.length,1);
+  for(const entry of [...Object.values(result.chains).flat(),...result.stores[storeId],...result.scheduled])
+    assert.equal(entry.publicationApproved,false);
+  assert.throws(()=>candidates([{...item,storeId}],storeMap,now));
+  assert.throws(()=>candidates([{...auto,url:storeMap.get("hg-0021").sharedX+"/status/123"}],storeMap,now),/ACCOUNT/);
+  assert.throws(()=>candidates([auto,{...auto,url:legacy[0].x+"/status/123"}],storeMap,now),/ACCOUNT/);
+  assert.throws(()=>candidates([{...auto,storeId:legacy[0].id}],storeMap,now),/ACCOUNT/);
+  assert.throws(()=>candidates([{...auto,storeId,chain:"palo"}],storeMap,now),/BINDING/);
+});
+test("malformed sources and incomplete approval windows cannot break or replace healthy slots",()=>{
+  const bad={...source,url:"https://x.com./profile",origin:"https://x.com.",id:"alias"};
+  const short={...source,id:"short",url:source.url+"1",reviewBy:at(11000)};
+  const result=plan([null,{},42,source,bad,short],new Map(),now,budget);
+  assert.deepEqual(result.slots.map(v=>v.source.id),["mock"]);
+  assert.equal(result.invalid,3);
+  assert.equal(result.deferred,0);
+  const duplicate={...source,id:"unapproved",commercial:false};
+  assert.equal(plan([source,duplicate],new Map(),now,budget).slots.length,0);
+  assert.equal(plan([duplicate,source],new Map(),now,budget).slots.length,0);
+  for(const change of [{reviewBy:"2027-02-31T00:00:00Z"},{reviewedAt:"2026-12-10"},
+    {reviewBy:at(12000)},{url:source.url+"#"}]){
+    assert.equal(plan([{...source,...change}],new Map(),now,budget).slots.length,0);
+  }
+});
 test("unknown rights, expiry and duplicate feed conflicts fail closed",()=>{
   for(const change of [{enabled:false},{evidence:""},{allowFetch:false},{allowPublish:false},
     {robotsChecked:false},{reviewBy:at(0)},{storage:false},{commercial:false},{interval:15},
@@ -216,6 +267,11 @@ test("unknown rights, expiry and duplicate feed conflicts fail closed",()=>{
     assert.equal(plan([{...source,...change}],new Map(),now,budget).slots.length,0);
   assert.equal(plan([source,{...source,id:"other"}],new Map(),now,budget).slots.length,0);
   assert.equal(plan([source,{...source,url:source.url+"2"}],new Map(),now,budget).slots.length,0);
+});
+test("a day of duplicate subscribers consumes one request per unique feed each hour including 304",()=>{
+  const {simulateDay}=require("./regional-load.cjs");
+  const day=simulateDay([source,source],now,budget);
+  assert.deepEqual(day,{calls24h:24,reused304:23,lastFirstMin:0,maxGapMin:60});
 });
 test("shared lists, budget and pacing, ETag/Last-Modified reuse and isolated backoff",()=>{
   const peers=[1,2,3].map(n=>({...source,id:"s"+n,url:source.url+n}));
@@ -227,7 +283,8 @@ test("shared lists, budget and pacing, ETag/Last-Modified reuse and isolated bac
   const slot=slots[0],id=slot.source.id,url=slot.source.url;
   const ok=settle(slot,null,{url,status:200,etag:"v1",modified:"d",body:["A"]},v=>v);
   const cache=new Map([[id,ok]]);
-  assert.equal(plan([slot.source],cache,now+hour-1,budget).slots.length,0);
+  assert.equal(plan([slot.source],cache,now+hour-budget.windowMs,budget).slots.length,0);
+  assert.equal(plan([slot.source],cache,now+hour-1,budget).slots[0].at,now+hour);
   const next=plan([slot.source],cache,now+hour,budget).slots[0];
   assert.deepEqual(next.headers,{"If-None-Match":"v1","If-Modified-Since":"d"});
   assert.equal(settle(next,ok,{url,status:304}).changed,false);
@@ -238,4 +295,18 @@ test("shared lists, budget and pacing, ETag/Last-Modified reuse and isolated bac
     const recovered=settle({...next,at:failed.next},failed,{url,status:200,body:["B"]},v=>v);
     assert.equal(recovered.changed,true);assert.equal(recovered.failures,0);
   }
+});
+test("staggered peers keep a full hour between requests without missing the next tick",()=>{
+  const {simulateDay}=require("./regional-load.cjs");
+  const peer={...source,id:"peer",url:source.url+"2"};
+  const day=simulateDay([source,peer],now,budget);
+  assert.equal(day.calls24h,48);
+  assert.equal(day.maxGapMin,60);
+  const timeOffset=budget.windowMs-12000;
+  const cache=new Map([[source.id,{url:source.url,value:["x"],next:now+timeOffset}]]);
+  const requests=plan([source,peer],cache,now,budget).slots;
+  assert.deepEqual(requests.map(r=>r.at),[now,now+timeOffset]);
+  assert.equal(plan([{...source,reviewBy:at(timeOffset+12000)}],cache,now,budget).slots.length,0);
+  const strict=plan([source,{...peer,gap:5250}],new Map(),now,budget).slots;
+  assert.equal(strict[1].at-strict[0].at,5250);
 });
