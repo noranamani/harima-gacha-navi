@@ -28,6 +28,7 @@ const cityDirs=fs.readdirSync(path.join(out,"city"),{withFileTypes:true}).filter
 const paths=["index.html","product-updates.html","guide.html","about.html","privacy.html",...cityDirs.map(d=>"city/"+d+"/index.html")];
 const urls=[];
 paths.push(...writeGuides(root,out,base));
+if(production)paths.push(require("./finder-page.cjs").writeFinder(root,out,base));
 for(const file of paths){
  const suffix=file==="index.html"?"":file.endsWith("/index.html")?file.slice(0,-"index.html".length):file.replace(/\.html$/,"");
  const url=base+(production?suffix:(file.endsWith(".html")&&!file.endsWith("index.html")?file:suffix));urls.push(url);
@@ -47,7 +48,7 @@ for(const file of paths){
  // Put the primary destination above the filters, not below the store cards.
  if(file==="index.html"&&production){
   const quick='<nav class="notice quick-nav" aria-label="ガチャ情報のショートカット"><h2>ガチャ情報を探す</h2>'+
-   '<div class="links"><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
+   '<div class="links"><a href="/finder">兵庫の店舗・商品を探す</a><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
    '<a href="#area-directory">市町村別の店舗一覧</a><a href="gacha-new-item-guide.html">新着情報の見方</a></div>'+
    '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p>'+
    '<div class="store-shortcut"><button type="button" class="store-action" id="favorite-start" aria-controls="stores" hidden>店舗一覧へ</button>'+
@@ -66,6 +67,9 @@ for(const file of paths){
    '<p id="store-note" role="status"></p></div>');
  }
  // Contextual navigation for visitors, not a sitewide link network.
+ if(production&&(file==="guide.html"||file==="product-updates.html")){
+  html=html.replace("</main>",'<p class="notice"><a href="/finder">兵庫の店舗を地域・チェーン・新着商品で絞り込む</a></p></main>');
+ }
  if(file==="index.html"&&production){
   const related='<section class="notice" aria-labelledby="related-sites-title"><h2 id="related-sites-title">ガチャ探しと一緒に、おでかけの準備</h2>'+
    '<p>同じ運営者の無料情報サイトです。</p><ul>'+

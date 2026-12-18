@@ -1,0 +1,186 @@
+"use strict";
+(function(){
+  const byId=id=>document.getElementById(id);
+  const core=window.HARIMA_FINDER,stars=window.HARIMA_FAVORITES,cards=window.HARIMA_GACHA_CARDS;
+  const pref=byId("pref"),district=byId("district"),area=byId("area"),chain=byId("chain"),
+    query=byId("query"),favorite=byId("favorite"),found=byId("found"),more=byId("more"),
+    info=byId("source-state"),summary=byId("summary");
+  const modes=Array.from(document.querySelectorAll("[data-mode]")),step=12;
+  let entries=[],part=null,feed=null,mode="",limit=step,generation=0,expiry,metric;
+  const local=new URLSearchParams(location.search);
+  const requested=local.get("area");
+  const el=(tag,cls,label)=>{
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(label!==undefined)node.textContent=label;
+    return node;
+  };
+  async function json(file){
+    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);
+    try{
+      const res=await fetch(file,{cache:"no-cache",credentials:"omit",signal:abort.signal});
+      if(!res.ok)throw Error("UNAVAILABLE");
+      return await res.json();
+    }finally{clearTimeout(timer);}
+  }
+  function options(select,name,items){
+    select.replaceChildren(new Option(name,""));
+    for(const [value,label] of items)select.add(new Option(label,value));
+  }
+  function areas(){
+    const choices=Object.values(part.areas).filter(a=>!district.value||a.district===district.value);
+    options(area,"すべての市区町",choices.map(a=>[a.id,a.name]));
+  }
+  function choose(value){
+    mode=value;
+    for(const b of modes)b.setAttribute("aria-pressed",String(mode===b.dataset.mode));
+  }
+  function reflect(fav,s){
+    const saved=stars.has(core.key(s));
+    fav.textContent=saved?"★":"☆";
+    fav.setAttribute("aria-pressed",String(saved));
+    fav.setAttribute("aria-label",s.name+(saved?"をお気に入りから外す":"をお気に入りに追加"));
+    fav.title=saved?"お気に入りから外す":"お気に入りに追加";
+  }
+  function link(label,url,external=false){
+    const a=el("a","",label);
+    a.href=url;
+    if(external){a.target="_blank";a.rel="noopener noreferrer";}
+    return a;
+  }
+  function card({store:s,area:a,items}){
+    const box=el("article","card finder-card"),head=el("div","finder-card-top");
+    const fav=el("button","finder-star");
+    fav.type="button";fav.dataset.key=s.id;
+    reflect(fav,s);
+    fav.addEventListener("click",()=>{
+      const prior=[...found.querySelectorAll(".finder-star")].indexOf(fav);
+      const saved=stars.toggle(core.key(s));
+      const message=stars.persistent()?(saved?"追加しました。":"解除しました。"):"端末に保存できないため変更はこのページ内だけで有効です。";
+      byId("favorite-state").textContent=message;
+      if(favorite.checked){
+        render();
+        const buttons=found.querySelectorAll(".finder-star");
+        (buttons[Math.min(prior,buttons.length-1)]||favorite).focus();
+      }else reflect(fav,s);
+    });
+    head.append(el("span","city",a.name),fav);
+    const badge=s.inventory?"新着チェック対象":"店舗案内のみ";
+    box.append(head,el("h3","",s.name),el("p","finder-address",s.address+(s.facility?"　"+s.facility:"")),
+      el("p","finder-type",badge+(s.checked?" ・ "+s.checked+" 確認":"")));
+    const links=el("div","links");
+    if(s.inventory&&cards.safeInventoryUrl(s.inventory))links.append(link("公式商品一覧",s.inventory,true));
+    if(!s.legacy&&/^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/store\/[a-z0-9_-]+\/$/.test(s.official))
+      links.append(link("公式店舗案内",s.official,true));
+    if(s.x&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.x))links.append(link("公式X",s.x,true));
+    if(a.slug&&/^[a-z0-9-]+$/.test(a.slug))links.append(link("地域の店舗・地図","/city/"+a.slug+"/"));
+    box.append(links);
+    if(items.length)cards.attach(box,items,document);
+    return box;
+  }
+  function render(){
+    if(!part)return;
+    const results=core.select(entries,{q:query.value,district:district.value,area:area.value,
+      chain:chain.value,favorite:favorite.checked,mode},stars.has);
+    results.sort((a,b)=>(Date.parse(b.items[0]?.detectedAt)||0)-(Date.parse(a.items[0]?.detectedAt)||0)||
+      a.store.area.localeCompare(b.store.area)||a.store.id.localeCompare(b.store.id));
+    const size=Math.min(limit,results.length);
+    for(const c of found.querySelectorAll(".card"))cards.detach(c);
+    found.replaceChildren(...results.slice(0,size).map(card));
+    summary.textContent=results.length+"店舗"+(size<results.length?"（"+size+"件表示）":"");
+    more.hidden=size===results.length;
+    if(!more.hidden)more.textContent="さらに"+Math.min(step,results.length-size)+"店舗を表示";
+    if(!results.length){
+      let message="条件に合う店舗がありません。キーワードや地域を変えてみてください。";
+      if(favorite.checked)message="該当するお気に入りがありません。条件を解除して☆を選んでください。";
+      else if(mode==="product"||query.value.trim())message="一致する情報を表示できません。商品検索は直近8時間の新規掲載に限られます。店頭の在庫は公式情報をご確認ください。";
+      found.append(el("p","empty",message));
+    }
+  }
+  function update(){
+    if(!part)return;
+    clearTimeout(expiry);
+    const watched=new Map(part.stores.filter(s=>s.inventory).map(s=>[s.name,s.inventory]));
+    let items=new Map(),next=Infinity;
+    const now=Date.now();
+    try{
+      if(!feed)throw Error();
+      items=cards.byStore(feed,now,watched);
+      const proof=window.HARIMA_PRODUCT_EVIDENCE(feed,watched,now);
+      info.textContent=proof.limited?proof.message.replace("下の公式一覧","店舗の公式一覧"):
+        "公式一覧 "+watched.size+"店舗を確認 ・ "+proof.checkedLabel+"（日本時間）";
+      info.dataset.state=proof.limited?"limited":"ok";
+      if(proof.until>now)next=proof.until;
+      for(const list of items.values())for(const i of list)next=Math.min(next,Date.parse(i.detectedAt)+8*3600000);
+    }catch{
+      items=new Map();
+      info.textContent="現在、新着の確認ができません。店舗検索と公式リンクはご利用いただけます。";
+      info.dataset.state="limited";
+    }
+    if(Number.isFinite(next))expiry=setTimeout(update,Math.max(1,next-now+1));
+    entries=core.index(part,items);
+    render();
+  }
+  function change(){
+    limit=step;
+    render();
+    clearTimeout(metric);
+    metric=setTimeout(()=>{
+      // No raw search text, store, account, product, or saved keys.
+      try{window.gtag?.("event","gacha_finder_use",{area_code:area.value||pref.value,
+        filter_type:mode||"all",has_keyword:query.value.trim()?"yes":"no"});}catch{}
+    },700);
+  }
+  async function load(code,wanted){
+    if(!/^\d{2}$/.test(code))return;
+    const token=++generation;
+    clearTimeout(expiry);
+    part=null;feed=null;entries=[];limit=step;
+    found.replaceChildren();summary.textContent="";more.hidden=true;
+    info.textContent="店舗情報を読み込んでいます。";
+    try{
+      const catalog=await json("/catalog/"+code+".json");
+      if(token!==generation)return;
+      if(catalog.pref.id!==code)throw Error();
+      entries=core.index(catalog);
+      part=catalog;
+      stars.register(part.stores.map(core.key));
+      const districts=[...new Set(Object.values(part.areas).map(a=>a.district))];
+      options(district,"すべての地域",districts.map(d=>[d,d]));
+      if(wanted&&Object.hasOwn(part.areas,wanted))district.value=part.areas[wanted].district;
+      areas();
+      if(wanted&&Object.hasOwn(part.areas,wanted))area.value=wanted;
+      options(chain,"全チェーン",Object.entries(part.chains).sort((a,b)=>a[1].localeCompare(b[1],"ja")));
+      byId("controls").hidden=false;
+      info.textContent="新着商品を確認しています。";
+      render();
+    }catch{
+      part=null;
+      info.textContent="店舗一覧を取得できませんでした。下の地域一覧からお探しください。";
+      info.dataset.state="limited";
+      return;
+    }
+    const result=await json("/data/product-links-history.json").catch(()=>null);
+    if(token!==generation)return;
+    feed=result;update();
+  }
+  pref.addEventListener("change",()=>load(pref.value));
+  district.addEventListener("change",()=>{areas();change();});
+  for(const input of [area,chain,favorite])input.addEventListener("change",change);
+  query.addEventListener("input",change);
+  for(const b of modes)b.addEventListener("click",()=>{choose(b.dataset.mode);change();});
+  byId("clear").addEventListener("click",()=>{
+    choose("");district.value="";areas();chain.value="";query.value="";favorite.checked=false;
+    byId("favorite-state").textContent="";
+    change();query.focus();
+  });
+  more.addEventListener("click",()=>{
+    const start=limit;limit+=step;render();
+    const heading=found.children[start]?.querySelector("h3");
+    if(heading){heading.tabIndex=-1;heading.focus();}
+  });
+  document.addEventListener("harima:favorites-sync",render);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&part)update();});
+  if(requested&&/^\d{5}$/.test(requested)&&[...pref.options].some(o=>o.value===requested.slice(0,2)))pref.value=requested.slice(0,2);
+  load(pref.value,requested);
+})();
