@@ -516,6 +516,30 @@
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "items": [
         {
+          "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186980"
+        },
+        {
+          "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027174"
+        },
+        {
+          "name": "ラブライブ！シリーズ15周年記念企画 ラブライブレード！ミニチュアコレクション",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770068986"
+        },
+        {
+          "name": "M-1グランプリ BIGフィギュアコレクション",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770081527"
+        },
+        {
+          "name": "プロ野球スピリッツA 調子くん ならぶんです。セントラル・リーグ（ビジターVer.）",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770095128"
+        },
+        {
+          "name": "けいおん！ めじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770095289"
+        },
+        {
           "name": "GUNDAM × hololive production カプセルラバーマスコット2",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770129472"
         },
@@ -542,30 +566,6 @@
         {
           "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
-        },
-        {
-          "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186980"
-        },
-        {
-          "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027174"
-        },
-        {
-          "name": "ラブライブ！シリーズ15周年記念企画 ラブライブレード！ミニチュアコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770068986"
-        },
-        {
-          "name": "M-1グランプリ BIGフィギュアコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770081527"
-        },
-        {
-          "name": "プロ野球スピリッツA 調子くん ならぶんです。セントラル・リーグ（ビジターVer.）",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770095128"
-        },
-        {
-          "name": "けいおん！ めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770095289"
         },
         {
           "name": "Polly Pocket™ ミニチュアチャーム3",
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-19T05:38:05.185Z",
+    "checkedAt": "2026-12-19T05:53:09.213Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "4bf843956983d1b5eae6ecf3b4fa0b47eacc8ef17753073243100ff6e5f43350"
+    "sampleSha256": "dfa368111f71d83760801bbb6a504f67a614fa173f16a5bfd6ce783c05865ae6"
   }
 }
