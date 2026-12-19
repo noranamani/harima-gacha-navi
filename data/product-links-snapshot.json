@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T17:38:44.585Z",
+  "updatedAt": "2026-12-19T17:53:33.482Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -418,12 +418,12 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770121759"
         },
         {
-          "name": "のびのび！ぼにゃる ねこちゃあぁぁん",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770076783"
+          "name": "ざわざわ森のがんこちゃん ミニチュアパッケージチャーム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181701"
         },
         {
-          "name": "いきもの大図鑑アドバンス クワガタ03",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770076806"
+          "name": "つめとぎにゃんこ",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118185273"
         }
       ]
     },
@@ -516,26 +516,6 @@
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "items": [
         {
-          "name": "豆ガシャ本 「キングダム」",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130461"
-        },
-        {
-          "name": "ReGLOSS おなまえぷっくりラバーマスコット",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770139976"
-        },
-        {
-          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140798"
-        },
-        {
-          "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140972"
-        },
-        {
-          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
-        },
-        {
           "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186980"
         },
@@ -566,6 +546,26 @@
         {
           "name": "たかはたまさお 木彫り風 FIGURE COLLECTION３ 冬じたく熊",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770129649"
+        },
+        {
+          "name": "豆ガシャ本 「キングダム」",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130461"
+        },
+        {
+          "name": "ReGLOSS おなまえぷっくりラバーマスコット",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770139976"
+        },
+        {
+          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140798"
+        },
+        {
+          "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140972"
+        },
+        {
+          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
         },
         {
           "name": "Polly Pocket™ ミニチュアチャーム3",
@@ -684,7 +684,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-19T17:38:09.274Z",
+    "checkedAt": "2026-12-19T17:53:07.786Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
