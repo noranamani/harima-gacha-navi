@@ -516,6 +516,10 @@
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "items": [
         {
+          "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186980"
+        },
+        {
           "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027174"
         },
@@ -562,10 +566,6 @@
         {
           "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
-        },
-        {
-          "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118186980"
         },
         {
           "name": "Polly Pocket™ ミニチュアチャーム3",
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-19T08:42:31.261Z",
+    "checkedAt": "2026-12-19T08:53:06.022Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "a6a6747d6c5a0830d4ebd8afadfb13d1370fbcaace93828a74148d3e09bb55a9"
+    "sampleSha256": "f2f0f8b5d6f9ad1590c743d82a561683b5c552f890b6bca67f292efb84857e71"
   }
 }
