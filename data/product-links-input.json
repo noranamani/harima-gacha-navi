@@ -516,26 +516,6 @@
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "items": [
         {
-          "name": "豆ガシャ本 「キングダム」",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130461"
-        },
-        {
-          "name": "ReGLOSS おなまえぷっくりラバーマスコット",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770139976"
-        },
-        {
-          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140798"
-        },
-        {
-          "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140972"
-        },
-        {
-          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
-        },
-        {
           "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027174"
         },
@@ -556,12 +536,32 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770129472"
         },
         {
-          "name": "Polly Pocket™ ミニチュアチャーム3",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118185174"
+          "name": "豆ガシャ本 「キングダム」",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130461"
+        },
+        {
+          "name": "ReGLOSS おなまえぷっくりラバーマスコット",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770139976"
+        },
+        {
+          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140798"
+        },
+        {
+          "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140972"
+        },
+        {
+          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
         },
         {
           "name": "ペコちゃん お菓子のぬいぐるみクリップ",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
+        },
+        {
+          "name": "Polly Pocket™ ミニチュアチャーム3",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118185174"
         },
         {
           "name": "Art in Gashapon 昆虫骨格標本",
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-20T20:38:06.679Z",
+    "checkedAt": "2026-12-20T20:53:07.677Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "f9f8f757a29f6525d5a0912b742330172620b285dd12260e012b90de1b18db98"
+    "sampleSha256": "e8fa4443694f9f8ea92892b5ef95d9035ac1865e3cb73b4552a8c488f454e2f6"
   }
 }
