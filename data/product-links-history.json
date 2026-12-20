@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lastComparedAt": "2026-12-20T08:23:37.005Z",
+  "lastComparedAt": "2026-12-20T08:38:40.725Z",
   "retentionDays": 30,
   "coverage": {
-    "checkedAt": "2026-12-20T08:23:08.045Z",
+    "checkedAt": "2026-12-20T08:38:09.718Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -17,6 +17,13 @@
     "monitoredCount": 8
   },
   "events": [
+    {
+      "detectedAt": "2026-12-20T08:38:09.718Z",
+      "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店",
+      "name": "クレヨンしんちゃん キーチャーム",
+      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068597",
+      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/"
+    },
     {
       "detectedAt": "2026-12-20T07:38:04.361Z",
       "store": "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店",
@@ -1408,13 +1415,6 @@
       "store": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
       "name": "スタジオUG にしむらゆうじ めじるしアクセサリー",
       "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770070408",
-      "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/"
-    },
-    {
-      "detectedAt": "2026-12-16T04:38:02.354Z",
-      "store": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
-      "name": "たかはたまさお 木彫り風 FIGURE COLLECTION３ 冬じたく熊",
-      "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129649",
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/"
     }
   ]
