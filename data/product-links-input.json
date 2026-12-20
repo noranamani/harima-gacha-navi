@@ -556,12 +556,12 @@
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
         },
         {
-          "name": "ペコちゃん お菓子のぬいぐるみクリップ",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
-        },
-        {
           "name": "Polly Pocket™ ミニチュアチャーム3",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4570118185174"
+        },
+        {
+          "name": "ペコちゃん お菓子のぬいぐるみクリップ",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770121759"
         },
         {
           "name": "Art in Gashapon 昆虫骨格標本",
@@ -600,6 +600,34 @@
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店",
       "items": [
+        {
+          "name": "GUNDAM × hololive production カプセルラバーマスコット2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129472"
+        },
+        {
+          "name": "たかはたまさお 木彫り風 FIGURE COLLECTION３ 冬じたく熊",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129649"
+        },
+        {
+          "name": "豆ガシャ本 「キングダム」",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770130461"
+        },
+        {
+          "name": "ReGLOSS おなまえぷっくりラバーマスコット",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770139976"
+        },
+        {
+          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140798"
+        },
+        {
+          "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140972"
+        },
+        {
+          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770141047"
+        },
         {
           "name": "LITTLE NIGHTMARES ミニチュアパッケージコレクション",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118186980"
@@ -645,34 +673,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095425"
         },
         {
-          "name": "GUNDAM × hololive production カプセルラバーマスコット2",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129472"
-        },
-        {
-          "name": "たかはたまさお 木彫り風 FIGURE COLLECTION３ 冬じたく熊",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770129649"
-        },
-        {
-          "name": "豆ガシャ本 「キングダム」",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770130461"
-        },
-        {
-          "name": "ReGLOSS おなまえぷっくりラバーマスコット",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770139976"
-        },
-        {
-          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140798"
-        },
-        {
-          "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140972"
-        },
-        {
-          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770141047"
-        },
-        {
           "name": "それいけ！アンパンマン アンパンマン DE おみせやさん☆5",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4570118181442"
         },
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-20T20:08:06.250Z",
+    "checkedAt": "2026-12-20T20:23:17.038Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "e8fa4443694f9f8ea92892b5ef95d9035ac1865e3cb73b4552a8c488f454e2f6"
+    "sampleSha256": "f1aa06de5af4d07c7a04ac0edcf503f3f9cb47bb6b1027e708e60a26779c8f5e"
   }
 }
