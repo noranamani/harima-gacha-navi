@@ -141,4 +141,4 @@ if(require.main===module){
     console.log(JSON.stringify(candidates(rows,stores,now),null,2));
   }catch(e){console.error(/^EVENT_[A-Z_]+$/.test(e.message)?e.message:"EVENT_INVALID_INPUT");process.exitCode=1;}
 }
-module.exports={types,manual,catalogItem,applyBatch,review,candidates};
+module.exports={types,manual,catalogItem,applyBatch,review,candidates,normalize};
