@@ -13,6 +13,30 @@ function officialProduct(raw){
   return new URL(raw).href===raw;
 }
 
+// A stable comparison key, not a claim of anonymity or usage permission.
+// The full canonical URL is used to preserve the v1 product identity.
+function productIdentity(url){
+  if(!officialProduct(url))throw Error("PRODUCT_IDENTITY_INVALID");
+  return createHash("sha256").update(url,"utf8").digest("hex");
+}
+function observedIdentity(item,version){
+  if(version===2){
+    if(typeof item!=="string"||! /^[0-9a-f]{64}$/.test(item))
+      throw Error("PRODUCT_OBSERVED_ITEM_INVALID");
+    return item;
+  }
+  if(version!==1||!item||typeof item.name!=="string"||
+     item.name.length<2||item.name.length>180||/[\x00-\x1f<>]/.test(item.name)||
+     !officialProduct(item.url))throw Error("PRODUCT_OBSERVED_ITEM_INVALID");
+  return productIdentity(item.url);
+}
+function observedIdentities(items,version){
+  if(!Array.isArray(items))throw Error("PRODUCT_OBSERVED_ITEMS_INVALID");
+  const keys=items.map(item=>observedIdentity(item,version));
+  if(version===2&&new Set(keys).size!==keys.length)throw Error("PRODUCT_OBSERVED_DUPLICATE_ID");
+  return keys;
+}
+
 function cleanText(html) {
   return String(html).replace(/<[^>]*>/g," ")
     .replace(/&amp;/gi,"&").replace(/&quot;/gi,'"')
@@ -55,7 +79,12 @@ function updateApprovedProducts(config, observations, observed=null) {
       !Array.isArray(config.stores) || !(observations instanceof Map))
     throw Error("PRODUCT_CAPTURE_CONFIG_INVALID");
   let updated=0, skipped=0;
-  const seenByName=new Map((observed?.stores||[]).map(row=>[row.name,row.items]));
+  if(observed!==null&&(![1,2].includes(observed.schemaVersion)||!Array.isArray(observed.stores)))
+    throw Error("PRODUCT_OBSERVED_STATE_INVALID");
+  const seenByName=new Map((observed?.stores||[]).map(row=>[
+    row.name,observedIdentities(row.items,observed.schemaVersion)
+  ]));
+  if(seenByName.size!==(observed?.stores||[]).length)throw Error("PRODUCT_OBSERVED_DUPLICATE_STORE");
   const verifiedStores=[];
   const result=config.stores.map(s=>{
     const latest=observations.get(s.name);
@@ -74,7 +103,7 @@ function updateApprovedProducts(config, observations, observed=null) {
     }
     const ledger=seenByName.get(s.name);
     if(ledger&&ledger.length+latest.length>MAX_SEEN_PER_STORE&&
-       new Set([...ledger,...latest].map(i=>i.url)).size>MAX_SEEN_PER_STORE){
+       new Set([...ledger,...latest.map(i=>productIdentity(i.url))]).size>MAX_SEEN_PER_STORE){
       // A full shop must not erase identities or block its peers.
       skipped++;return s;
     }
@@ -99,4 +128,4 @@ function readCapture(input,now){
     throw Error("PRODUCT_CAPTURE_EVIDENCE_INVALID");
   return {checkedAt:c.checkedAt,verifiedStores:c.verifiedStores,monitoredCount:names.size};
 }
-module.exports={HOST,extractOfficialProducts,updateApprovedProducts,officialProduct,withCapture,readCapture,MAX_SEEN_PER_STORE};
+module.exports={HOST,extractOfficialProducts,updateApprovedProducts,officialProduct,withCapture,readCapture,MAX_SEEN_PER_STORE,productIdentity,observedIdentity,observedIdentities};
