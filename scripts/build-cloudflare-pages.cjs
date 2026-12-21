@@ -127,7 +127,7 @@ fs.writeFileSync(path.join(out,"sitemap.xml"),'<?xml version="1.0" encoding="UTF
 // Redirect only the two public JSON endpoints. No server-side fetch or Functions.
 const raw="https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/";
 const feeds=["page-status.json","product-links-history.json"];
-fs.writeFileSync(path.join(out,"_redirects"),feeds.map(f=>"/data/"+f+" "+raw+f+" 302").join("\n")+"\n");
+fs.writeFileSync(path.join(out,"_redirects"),feeds.map(f=>"/data/"+f+" "+(f==="page-status.json"?raw+f:"https://harima-gacha-feed.noranamani.workers.dev/recent")+" 302").join("\n")+"\n");
 // Production is indexable; immutable deployment URLs are handled by Pages.
 fs.writeFileSync(path.join(out,"_headers"),(production?"/data/*":"/*")+"\n  X-Robots-Tag: noindex\n");
 fs.writeFileSync(path.join(out,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+base+"sitemap.xml\n");

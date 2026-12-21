@@ -25,17 +25,17 @@ function validItem(item){
       ||typeof item.url!=="string")return false;
   return officialProduct(item.url)&&!/[\x00-\x1f<>]/.test(item.name);
 }
-function uniqueEvents(events,nowMs){
+function uniqueEvents(events,nowMs,weekly=false){
   const filtered=events.filter(e=>e&&typeof e.store==="string"&&
     validItem(e)&&typeof e.detectedAt==="string"&&
     Number.isFinite(Date.parse(e.detectedAt))&&
-    Date.parse(e.detectedAt)>=nowMs-KEEP_MS&&
+    Date.parse(e.detectedAt)>=nowMs-(weekly?9*86400000-1:KEEP_MS)&&
     Date.parse(e.detectedAt)<=nowMs)
     .sort((a,b)=>Date.parse(b.detectedAt)-Date.parse(a.detectedAt));
   const seen=new Set(),out=[];
   for(const e of filtered){
     // Keep v1's compact archive, but never evict a still-visible event.
-    if(out.length>=200 && nowMs-Date.parse(e.detectedAt)>=LIVE_MS)break;
+    if(!weekly&&out.length>=200 && nowMs-Date.parse(e.detectedAt)>=LIVE_MS)break;
     const key=e.store+"\u0000"+e.url;
     if(seen.has(key))continue;
     seen.add(key);out.push(e);
@@ -43,7 +43,7 @@ function uniqueEvents(events,nowMs){
   return out;
 }
 function build({input,previous=null,history={schemaVersion:1,events:[]},
-  observed=null,storeMap,now=new Date()}){
+  weekly=false,observed=null,storeMap,now=new Date()}){
   if(input?.schemaVersion!==1||input.publicationApproved!==true||
     !Array.isArray(input.stores)||history?.schemaVersion!==1||
     !Array.isArray(history.events)||!(storeMap instanceof Map)||
@@ -145,16 +145,16 @@ function build({input,previous=null,history={schemaVersion:1,events:[]},
     if(!knownStores.has(name))throw Error("PRODUCT_OBSERVED_UNKNOWN_STORE");
   const unchanged=JSON.stringify((previous?.stores||[]).map(s=>({name:s.name,items:s.items})))===
     JSON.stringify(snapshot);
-  const kept=migrating?[]:uniqueEvents(history.events,now.getTime());
-  const all=uniqueEvents([...newEvents,...kept],now.getTime());
+  const kept=migrating?[]:uniqueEvents(history.events,now.getTime(),weekly);
+  const all=uniqueEvents([...newEvents,...kept],now.getTime(),weekly);
   return {
     snapshot:unchanged&&!coverage?null:{schemaVersion:1,
-      updatedAt:unchanged?previous.updatedAt:stamp,stores:snapshot,
+      updatedAt:weekly&&coverage?.verifiedStores.length?coverage.checkedAt:unchanged?previous.updatedAt:stamp,stores:snapshot,
       ...(coverage?{coverage}:{})},
     diff:{schemaVersion:1,updatedAt:stamp,
       notice:"新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
       stores:diff},
-    history:{schemaVersion:1,lastComparedAt:stamp,retentionDays:30,
+    history:{schemaVersion:1,lastComparedAt:stamp,retentionDays:weekly?9:30,
       ...(coverage?{coverage}:{}),
       events:all},
     observed:{schemaVersion:2,startedAt:migrating?stamp:observed.startedAt,
@@ -166,6 +166,10 @@ function build({input,previous=null,history={schemaVersion:1,events:[]},
 }
 function main(){
   const input=read(inputPath);
+  if(input.privateFeed||(fs.existsSync(historyPath)&&read(historyPath).privateRef)){
+    console.log("Private capture only. No comparison or timestamp change.");
+    return;
+  }
   if(input.publicationApproved!==true){
     console.log("Product link processing disabled until source/usage approval.");return;
   }

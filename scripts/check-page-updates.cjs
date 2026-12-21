@@ -15,6 +15,7 @@ try { previous = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { if (e.
 const pages = require("./source-policy.cjs").retained(previous.pages);
 const approvedPath = "data/product-links-input.json";
 const approved = JSON.parse(fs.readFileSync(approvedPath, "utf8"));
+if(approved.privateFeed)throw Error("USE_PRIVATE_CAPTURE");
 const approvedNames = new Set(approved.publicationApproved === true ?
   approved.stores.map(s => s.name) : []);
 const productObservations = new Map();

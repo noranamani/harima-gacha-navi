@@ -48,3 +48,9 @@ test("separate host intervals, response cap, holds before GET, no redirect",asyn
  assert.equal((await transport({request:async()=>new Response("a".repeat(1200001))})(u)).errorCode,"BODY_LIMIT");
  assert.equal((await transport({request:async()=>({url:u+"2",ok:true})})(u)).errorCode,"REDIRECT");
 });
+test("canonical percent-encoding is not a redirect, actual changes still fail closed",async()=>{
+ const src="https://example.org/shop/店/";
+ const run=url=>transport({request:async()=>({url,ok:true,text:async()=>"ok"})})(src);
+ assert.equal((await run(new URL(src).href)).body,"ok");
+ assert.equal((await run(new URL(src+"other").href)).errorCode,"REDIRECT");
+});

@@ -126,7 +126,8 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.equal(fs.existsSync(path.join(out,"_routes.json")),false);
  assert.equal(fs.existsSync(path.join(root,"functions/data/[file].js")),false);
  const redirects=fs.readFileSync(path.join(out,"_redirects"),"utf8").trim().split("\n");
- assert.deepEqual(redirects,["page-status.json","product-links-history.json"].map(f=>"/data/"+f+" https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/"+f+" 302"));
+ assert.deepEqual(redirects,["/data/page-status.json https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/page-status.json 302",
+ "/data/product-links-history.json https://harima-gacha-feed.noranamani.workers.dev/recent 302"]);
 
 });
 

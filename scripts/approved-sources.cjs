@@ -40,7 +40,7 @@ function targets(stores,approval,register=readRegister()){
 function fromResponse(url,response,html){
   if(!bandai.test(url)||response.url!==url||response.redirected||!response.ok||
      typeof html!=="string"||html.length>600000)return [];
-  return extractOfficialProducts(html,url);
+  return extractOfficialProducts(html,url).slice(0,20).filter(x=>x.name.length<=64);
 }
 function observedLedger(){
   const file="data/product-links-observed.json";
