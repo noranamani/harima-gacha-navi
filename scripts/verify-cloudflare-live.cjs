@@ -9,6 +9,17 @@ const {readAffiliate,assertAffiliate}=require("./rakuten-affiliate.cjs");
 const {compareFeed}=require("./cloudflare-feed-audit.cjs");
 const base="https://harima-gacha-navi.pages.dev/";
 const raw="https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/data/";
+function audit(name,key,source,live,at){
+ if(name==="page-status.json")return compareFeed(name,key,source,live);
+ const {lastComparedAt,coverage}=source;
+ const {digest}=require("./source-http.cjs");
+ const sourceChecks=source.privateRef?source.publicChecks:source.events.map(e=>({detectedAt:e.detectedAt,hash:digest(e)}));
+ if(source.privateRef)assert.equal(source.events.length,0);
+ const expected={schemaVersion:1,lastComparedAt,retentionHours:8,coverage,
+  events:sourceChecks.filter(e=>at-Date.parse(e.detectedAt)>=0&&at-Date.parse(e.detectedAt)<28800000)};
+ for(const e of live.events)assert.ok(at-Date.parse(e.detectedAt)>=0&&at-Date.parse(e.detectedAt)<28800000);
+ return compareFeed(name,key,expected,{...live,events:live.events.map(e=>({detectedAt:e.detectedAt,hash:digest(e)}))});
+}
 const get=async url=>{
  const r=await fetch(url,{signal:AbortSignal.timeout(20000),headers:{"Cache-Control":"no-cache"}});
  assert.equal(r.status,200,url);return r;
@@ -24,20 +35,29 @@ const get=async url=>{
   let source=await (await get(raw+name)).json();
   const redirect=await fetch(base+"data/"+name,{redirect:"manual",signal:AbortSignal.timeout(20000)});
   assert.equal(redirect.status,302,name+" not served by static redirect");
-  assert.equal(redirect.headers.get("location"),raw+name,name+" unexpected destination");
-  const response=await fetch(base+"data/"+name,{headers:{Origin:base.slice(0,-1)},signal:AbortSignal.timeout(20000)});
+  const target=name==="page-status.json"?raw+name:"https://harima-gacha-feed.noranamani.workers.dev/recent";
+  const legacyPR=process.env.GITHUB_EVENT_NAME==="pull_request"&&process.argv.includes("--skip-ga4")&&
+    name==="product-links-history.json"&&source.retentionDays===30&&redirect.headers.get("location")===raw+name;
+  if(legacyPR){
+   const current=await (await get(base+"data/"+name)).json();
+   assert.equal(compareFeed(name,key,source,current).status,"EXACT_MATCH");
+   console.log("PRE_CUTOVER: legacy redirect verified, checking candidate endpoint separately");
+  }else assert.equal(redirect.headers.get("location"),target,name+" unexpected destination");
+  const response=await fetch(legacyPR?target:base+"data/"+name,{headers:{Origin:base.slice(0,-1)},signal:AbortSignal.timeout(20000)});
   assert.equal(response.status,200,name+" live fetch");
   assert.ok(["*",base.slice(0,-1)].includes(response.headers.get("access-control-allow-origin")),name+" CORS is not available to site browsers");
   const live=await response.json();
   assert.equal(live.schemaVersion,1);
   assert.ok(name==="page-status.json"?live.pages&&typeof live.pages==="object":Array.isArray(live.events),name+" invalid structure");
 
-  let result=compareFeed(name,key,source,live);
+  const at=Date.parse(response.headers.get("date"));
+  if(name==="product-links-history.json")assert.match(response.headers.get("cache-control")||"",/no-store/);
+  let result=audit(name,key,source,live,at);
   // If a normal commit lands during the observation, re-read the source once.
   // Never mistake a merely close timestamp for a verified generation.
   if(result.status==="GENERATION_CHANGED_RETRY"){
    source=await (await get(raw+name)).json();
-   result=compareFeed(name,key,source,live);
+   result=audit(name,key,source,live,at);
   }
   console.log(JSON.stringify({file:name,github:source[key],cloudflare:live[key],...result}));
   assert.equal(result.status,"EXACT_MATCH",name+" generation changed; retry verification");

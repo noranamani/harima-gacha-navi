@@ -21,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   metadata:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,21 +33,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Inspect metadata and approved store product links once
-        run: node scripts/check-page-updates.cjs
-      - name: Compare new product links on every actual 15-minute check
-        # Inspect metadata already fetched the approved store pages. Reuse
-        # that same HTML response; never make a second official-site request.
-        run: |
-          node --check scripts/official-product-links.cjs
-          node --check scripts/build-product-link-diff.cjs
-          node scripts/build-product-link-diff.cjs
+      - name: Inspect approved pages once and persist private weekly evidence
+        id: capture
+        continue-on-error: true
+        env:
+          GACHA_WEEKLY_WRITER: ${{ secrets.GACHA_WEEKLY_WRITER }}
+        run: node scripts/private-capture.cjs
       - name: Avoid full Pages deploy for timestamp-only status checks
+        if: steps.capture.outcome == 'success'
         run: node scripts/reduce-noop-page-commits.cjs
       - name: Commit status if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ steps.capture.outcome }}" != success ]; then
+            git add data/page-status.json
+            if ! git diff --cached --quiet; then
+              git commit -m "data: preserve source access limits during capture hold"
+              git push
+            fi
+            exit 1
+          fi
           git add data/page-status.json data/product-links-input.json
           for file in data/product-links-snapshot.json data/product-links-diff.json data/product-links-history.json data/product-links-observed.json; do
             if test -f "$file"; then git add "$file"; fi

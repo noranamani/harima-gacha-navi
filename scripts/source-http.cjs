@@ -50,7 +50,7 @@ function transport({request=fetch,sleep=ms=>new Promise(r=>setTimeout(r,ms)),clo
       response=await request(url,{method:"GET",redirect:"error",signal:AbortSignal.timeout(12000),
         headers:{"User-Agent":"HarimaGachaNavi-MetadataCheck/1.0 (+https://harima-gacha-navi.pages.dev/about)",
           Accept:"text/html",...cond}});
-      if(response.redirected||response.url&&response.url!==url)return {errorCode:"REDIRECT"};
+      if(response.redirected||response.url&&response.url!==u.href)return {errorCode:"REDIRECT"};
       if(response.status===304){
         const tag=response.headers.get("etag");
         if(!Object.keys(cond).length||tag&&cond["If-None-Match"]&&tag!==cond["If-None-Match"])
