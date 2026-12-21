@@ -21,35 +21,15 @@ for (const store of stores) {
   }
 }
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-async function probe(url) {
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch(url, {
-        method: "GET",
-        redirect: "follow",
-        headers: {"User-Agent": "HarimaGachaNavi-LinkCheck/1.0 (weekly maintenance)"},
-        signal: controller.signal
-      });
-      // X and some commercial sites block automated checks. Never mark these as broken.
-      if ([401, 403, 405, 429].includes(response.status) || response.status >= 500) {
-        return {status: "REVIEW", detail: "HTTP " + response.status + " (may block bots)"};
-      }
-      if (response.status === 404 || response.status === 410) {
-        if (attempt === 0) { await sleep(1000); continue; }
-        return {status: "BROKEN_CANDIDATE", detail: "HTTP " + response.status + " twice"};
-      }
-      if (!response.ok) return {status: "REVIEW", detail: "HTTP " + response.status};
-      return {status: "OK", detail: "HTTP " + response.status};
-    } catch (error) {
-      if (attempt === 0) { await sleep(1000); continue; }
-      return {status: "REVIEW", detail: error.name === "AbortError" ? "timeout" : String(error.message)};
-    } finally {
-      clearTimeout(timer);
-    }
-  }
+// A weekly report must never retry a denied source or add new hosts.
+const previous=JSON.parse(fs.readFileSync("data/page-status.json","utf8"));
+function probe(url){
+  const item=previous.pages[url]||previous.pages[decodeURI(url)];
+  if(!item)return {status:"SKIPPED",detail:"Not monitored; HTTPS format only"};
+  const age=Date.now()-Date.parse(item.lastSuccessAt);
+  if(item.status!=="OBSERVED"||!(age>=0&&age<3*3600000))
+    return {status:"REVIEW",detail:"Monitor held, unavailable or stale"};
+  return {status:"OK",detail:"Verified by scheduled monitor"};
 }
 function escapeCell(value) {
   return String(value).replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
@@ -65,7 +45,7 @@ function escapeCell(value) {
       : await probe(url);
     results.push({url, refs, ...result});
     console.log(result.status + " " + result.detail + " " + url);
-    if (!skip) await sleep(250);
+
   }
   const counts = Object.fromEntries(["OK", "REVIEW", "BROKEN_CANDIDATE", "SKIPPED"].map(s => [s, results.filter(r => r.status === s).length]));
   const date = new Date().toISOString().slice(0, 10);
