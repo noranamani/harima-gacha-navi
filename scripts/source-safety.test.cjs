@@ -129,3 +129,180 @@ test("one full ledger retains its sample and identities while another shop proce
  assert.equal(result.config.stores[0],stores[0]);
  assert.equal(ledger.stores[0].items.length,4000);
 });
+
+const rights=require("./source-licenses.cjs");
+const storeIndex=new Map(require("./regional-catalog.cjs").directory().map(s=>[s.id,s]));
+const feed="https://gashacoco.jp";
+const contract={
+ id:"example-shop",state:"confirmed",method:"official-feed",scope:"store",chain:"gashacoco",
+ anchor:"hg-0031",storeId:"hg-0031",url:feed+"/fixture.xml",productBase:feed+"/items/",origin:feed,
+ reviewedAt:time(48*hour),reviewBy:time(-24*hour),keepHours:24,kinds:["listing"],
+ allowNames:true,allowLinks:true,free:true,ownerReviewed:true,allowFetch:true,allowPublish:true,
+ commercial:true,storage:true,robotsChecked:true,enabled:true,evidence:"fixture-only",interval:120,gap:2000
+};
+const listing={category:"capsule",kind:"listing",publishedAt:time(10*hour),detectedAt:time(hour),
+ storeId:contract.storeId,chain:contract.chain,productId:"12",product:"テスト商品",url:feed+"/items/12",revision:1};
+function simulated(rows=[listing],source=contract,cache=new Map()){
+ return rights.preview([source],new Map([[source.id,rows]]),storeIndex,readRegister(),now,cache);
+}
+
+test("owner flags and licensed intervals never perform a request or publish",()=>{
+ const good=simulated();
+ assert.equal(good.requestsSent,0);assert.equal(good.publishable,false);
+ assert.equal(good.slots.length,1);assert.equal(good.shops.size,1);
+ assert.equal(good.shops.get(contract.storeId)[0].publicationApproved,false);
+ const cache=new Map([[contract.id,{url:contract.url,next:now+2*hour}]]);
+ assert.equal(simulated([listing],contract,cache).slots.length,0);
+ assert.equal(simulated([listing],{...contract,method:"provided-file"}).slots.length,0);
+ for(const field of Object.keys(contract).filter(k=>contract[k]===true)){
+   const paused=simulated([listing],{...contract,[field]:false});
+   assert.deepEqual([paused.slots.length,paused.shops.size,paused.retained.size],[0,0,0],field);
+ }
+});
+
+test("automatic review stops before expiry, revocation and storage deadlines",()=>{
+ for(const change of [{state:"revoked"},{state:"pending"},{reviewBy:time(0)},{reviewBy:time(-11000)},
+   {reviewedAt:time(-24*hour)},{keepHours:721},{keepHours:0},{method:"web-scrape"},{anchor:"hg-0030"},
+   {evidence:" "},{interval:59},{scope:"chain"},{productBase:"https://example.invalid/items/"},
+   {url:"https://gashacoco.jp:443/some"},{url:"https://other.invalid/feed"},
+   {url:feed+"/feed?key=secret"},{url:"https://example.invalid@gashacoco.jp/feed"},
+   {chain:"palo",storeId:"hg-0011",anchor:"hg-0011",origin:"https://www.fantasy.co.jp",
+    url:"https://www.fantasy.co.jp/feed",productBase:"https://www.fantasy.co.jp/prize/"}]){
+    const result=simulated([listing],{...contract,...change});
+    assert.deepEqual([result.blocked.length,result.slots.length,result.retained.size],[1,0,0]);
+ }
+ assert.equal(simulated([listing],{...contract,keepHours:1}).expired,1);
+ assert.equal(simulated([listing],{...contract,reviewedAt:time(1234)}).retained.size,0);
+});
+
+test("bindings and strict article fields fail closed without storing raw bodies",()=>{
+ for(const change of [{category:"crane"},{productId:""},{storeId:"hg-0001"},{storeId:null},
+   {kind:"arrival"},{kind:"product"},{url:feed+"/items/13"},{url:feed+"/items/12?ref=1"},
+   {url:feed+"/items/../12"},{url:feed+".example.invalid/items/12"},{product:"<img src=x>"},
+   {text:"prose"},{image:"x"},{price:300},{stock:1},{detectedAt:time(-hour)}]){
+    const p=simulated([{...listing,...change}]);
+    assert.deepEqual([p.rejected,p.slots.length,p.shops.size,p.retained.size],[1,0,0,0]);
+ }
+});
+
+test("corrections cannot restart freshness and a withdrawal hides the earlier name",()=>{
+ const earlier={...listing,detectedAt:time(8*hour)};
+ const corrected={...listing,product:"修正後",revision:2};
+ const due=simulated([earlier,corrected]);
+ assert.equal(due.shops.size,0);assert.equal(due.retained.size,1);
+ const fresh=simulated([{...earlier,detectedAt:time(8*hour-1)},corrected,corrected]);
+ assert.equal(fresh.shops.get(contract.storeId).length,1);
+ assert.equal(fresh.shops.get(contract.storeId)[0].product,"修正後");
+ assert.equal(simulated([listing,{...corrected,deleted:true}]).retained.size,0);
+ assert.equal(simulated([earlier,corrected],{...contract,keepHours:8}).retained.size,0);
+ assert.equal(simulated([listing,{...listing,product:"衝突"}]).rejected,1);
+});
+
+test("a conflicting or expired chain source never silences an independent shop",()=>{
+ const common={...contract,id:"example-chain",url:feed+"/fixture2.xml",storeId:null,
+   scope:"chain",kinds:["product"],method:"official-api"};
+ const both=new Map([[contract.id,[listing]],[common.id,[{...listing,kind:"product",storeId:null}]]]);
+ const run=rows=>rights.preview(rows,both,storeIndex,readRegister(),now);
+ const mix=run([common,contract]);
+ assert.deepEqual([mix.shops.size,mix.chains.size,mix.slots.length],[1,1,2]);
+ assert.equal(mix.chains.get(common.chain)[0].storeId,null);
+ assert.equal(mix.slots[1].at-mix.slots[0].at,2000);
+ for(const extra of [{...common,state:"revoked"},{...common,url:feed+"/different"},{...common,id:"other"}]){
+   const result=run([common,extra,contract]);
+   assert.deepEqual([result.shops.size,result.chains.size,result.slots.length],[1,0,1]);
+ }
+ const withdrawn=run([{...common,state:"revoked"},contract]);
+ assert.deepEqual([withdrawn.retained.size,withdrawn.chains.size,withdrawn.shops.size],[1,0,1]);
+});
+
+test("one suspended inventory disappears from both the request list and historical view",()=>{
+ const held=readRegister().find(s=>s.mode==="bandai");
+ const history=require("../data/product-links-history.json");
+ const before=JSON.stringify({approval,history});
+ const p=rights.guideOnly(legacy,approval,history,[held.id]);
+ assert.equal(p.requests.size,23);assert.ok(!p.requests.has(held.url));
+ assert.equal(p.history.coverage.monitoredCount,7);
+ assert.ok(!p.history.events.some(e=>e.store===held.legacyName||e.inventory===held.url));
+ assert.ok(!p.history.coverage.verifiedStores.includes(held.legacyName));
+ assert.equal(p.disableHistoryRedirect,true);
+ assert.equal(JSON.stringify({approval,history}),before);
+ assert.throws(()=>rights.guideOnly(legacy,approval,history,["hg-0011"]),/WITHDRAW/);
+ assert.throws(()=>rights.guideOnly(legacy,approval,history,[held.id,held.id]),/WITHDRAW/);
+});
+
+test("isolated guide-only rehearsal removes the raw history redirect, preserves the rest",t=>{
+ const history=require("../data/product-links-history.json");
+ const result=rehearse(t,legacy,approval,history),root=result.root;
+ const read=name=>fs.readFileSync(require("node:path").join(root,"dist-cloudflare",name),"utf8");
+ assert.deepEqual([result.links.length,result.targets,result.removed],[8,16,history.events.length]);
+ assert.doesNotMatch(read("_redirects"),/product-links-history/);
+ assert.match(read("_redirects"),/page-status/);
+ assert.deepEqual(JSON.parse(read("data/product-links-history.json")).events,[]);
+ assert.equal(JSON.parse(read("catalog/28.json")).stores.length,43);
+ assert.doesNotMatch(read("catalog/28.json"),/"inventory":/);
+ assert.doesNotMatch(read("stores.js"),/"inventory":/);
+ for(const s of result.links)assert.ok(read("stores.js").includes(s.official));
+ assert.match(read("gacha-area-guide.html"),/自動で新着を確認するのは0店/);
+ assert.match(read("tools.html"),/予算/);
+ assert.match(read("finder.html"),/43/);
+ assert.equal((read("sitemap.xml").match(/<loc>/g)||[]).length,18);
+});
+
+// Provide an isolated build for a full switch to ordinary store links. Nothing here
+// writes to a normal Cloudflare checkout, a public redirect or an original ledger.
+function rehearse(t,stores,approval,history,register=readRegister()){
+  const root=require("./cloudflare-test-root.cjs").testRoot(t);
+  const check=(value,code)=>assert.ok(value,"RIGHTS_"+code);
+  const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
+  const base=fs.realpathSync(root),src=path.resolve(__dirname,"..");
+  check(path.dirname(base)===fs.realpathSync(os.tmpdir())&&/^harima-build-[a-zA-Z0-9]+$/.test(path.basename(base))
+    &&base!==src&&!fs.existsSync(path.join(base,".git"))&&!fs.existsSync(path.join(base,"dist-cloudflare")),
+    "SANDBOX");
+  const ids=register.filter(r=>r.mode==="bandai").map(r=>r.id);
+  const staged=rights.guideOnly(stores,approval,history,ids,register);
+  check(staged.history.events.length===0,"EVENTS");
+  const suspended=new Map(staged.links.map(s=>[s.name,s.official]));
+  const catalog=stores.map(s=>{
+    if(!suspended.has(s.name))return s;
+    const {inventory,...row}=s;
+    return row;
+  });
+  const pins=register.map(r=>ids.includes(r.id)?
+    {...r,mode:"link",url:suspended.get(r.legacyName)}:r);
+  const file=name=>path.join(base,name);
+  function put(name,value){
+    const dest=file(name);
+    check(fs.realpathSync(path.dirname(dest))===path.dirname(dest),"SYMLINK");
+    if(fs.existsSync(dest))check(fs.realpathSync(dest)===dest&&fs.lstatSync(dest).nlink===1,"OVERWRITE");
+    fs.writeFileSync(dest,value);
+  }
+  put("config/source-register.json",JSON.stringify(pins));
+  put("stores.js",'"use strict";\nwindow.HARIMA_STORES='+JSON.stringify(catalog)+';\n');
+  put("data/product-links-input.json",JSON.stringify({schemaVersion:1,publicationApproved:false,stores:[]}));
+  const next=targets(catalog,approval,pins);
+  check(next.size===staged.requests.size&&[...next].every(([url,s])=>
+    staged.requests.has(url)&&s.monitorContent&&!s.captureProducts),"ACTIVE");
+  require("node:child_process").execFileSync(process.execPath,["scripts/build-cloudflare-pages.cjs"],
+    {cwd:base,timeout:60000,stdio:"pipe"});
+  const out="dist-cloudflare/",redir=out+"_redirects",name="product-links-history.json";
+  const before=fs.readFileSync(file(redir),"utf8").split("\n");
+  const after=before.filter(row=>!row.startsWith("/data/"+name+" "));
+  check(before.length===after.length+1&&!after.some(x=>x.includes(name))&&
+    after.some(x=>x.startsWith("/data/page-status.json ")),"REDIRECT");
+  put(redir,after.join("\n"));
+  fs.mkdirSync(file(out+"data"),{recursive:true});
+  put(out+"data/"+name,JSON.stringify(staged.history));
+  return {root,targets:next.size,removed:history.events.length,links:staged.links};
+}
+test("review CLI reads an offline pending reply without printing the evidence or enabling anything",t=>{
+ const root=require("./cloudflare-test-root.cjs").testRoot(t);
+ const file=require("node:path").join(root,"pending.json");
+ fs.writeFileSync(file,JSON.stringify({sources:[{...contract,state:"pending"}],
+   batches:{[contract.id]:[listing]}}));
+ const cmd=require("node:child_process").spawnSync(process.execPath,
+   ["scripts/source-licenses.cjs","--review",file],{cwd:root,encoding:"utf8"});
+ assert.equal(cmd.status,2);
+ assert.doesNotMatch(cmd.stdout,/fixture|gashacoco|テスト商品/);
+ const row=JSON.parse(cmd.stdout);
+ assert.deepEqual([row.slots,row.shops,row.requestsSent,row.publishable],[0,0,0,false]);
+});
