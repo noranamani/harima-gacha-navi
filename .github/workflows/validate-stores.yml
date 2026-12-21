@@ -137,6 +137,7 @@ jobs:
           node scripts/build-product-link-diff.cjs
           node --check scripts/guard-candidate-merge.cjs
           node --check scripts/check-page-updates.cjs
+          node --test scripts/source-http.test.cjs
           node --check scripts/reduce-noop-page-commits.cjs
           node --test scripts/reduce-noop-page-commits.test.cjs
           node --test scripts/page-monitor-audit.test.cjs
