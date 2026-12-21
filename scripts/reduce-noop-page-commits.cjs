@@ -26,7 +26,7 @@ function statusCore(input){
   return {
     ...stable(input,["lastCheckedAt"]),
     pages:Object.fromEntries(Object.entries(input.pages).map(([url,row])=>[
-      url,stable(row,["lastAttemptAt","lastSuccessAt"])
+      url,stable(row,["lastAttemptAt","lastSuccessAt","sampleHash"])
     ]))
   };
 }
@@ -42,7 +42,7 @@ function unchangedHistory(previous,current){
   if(previous?.schemaVersion!==1 || current?.schemaVersion!==1 ||
      !Array.isArray(previous.events) || !Array.isArray(current.events))
     throw Error("PRODUCT_HISTORY_INVALID");
-  const core=row=>({...stable(row,["lastComparedAt"]),
+  const core=row=>({...stable(row,["lastComparedAt","privateRef","privateSlot","publicChecks"]),
     ...(row.coverage?{coverage:stable(row.coverage,["checkedAt"])}:{})});
   return equal(core(previous),core(current));
 }
