@@ -516,6 +516,22 @@
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "items": [
         {
+          "name": "ReGLOSS おなまえぷっくりラバーマスコット",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770139976"
+        },
+        {
+          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140798"
+        },
+        {
+          "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140972"
+        },
+        {
+          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
+        },
+        {
           "name": "カードキャプターさくら×サンリオキャラクターズ コラボチャーム",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770027174"
         },
@@ -538,22 +554,6 @@
         {
           "name": "豆ガシャ本 「キングダム」",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130461"
-        },
-        {
-          "name": "ReGLOSS おなまえぷっくりラバーマスコット",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770139976"
-        },
-        {
-          "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140798"
-        },
-        {
-          "name": "豆ガシャ本 「週刊少年ジャンプ ジャンプコミックスコレクション」06",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770140972"
-        },
-        {
-          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770141047"
         },
         {
           "name": "Polly Pocket™ ミニチュアチャーム3",
@@ -684,7 +684,7 @@
     }
   ],
   "capture": {
-    "checkedAt": "2026-12-21T02:53:05.559Z",
+    "checkedAt": "2026-12-21T03:23:06.485Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -695,6 +695,6 @@
       "ガシャポンのデパート イトーヨーカドー明石店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店山崎店"
     ],
-    "sampleSha256": "470b2ae4b57d2abd8b5b22da7d83bc726e7a05302cb58af421e7589241322850"
+    "sampleSha256": "57aa927579648768af515979ca37ca7c054d743cbecfe3743d93a8a12a5fd31f"
   }
 }
