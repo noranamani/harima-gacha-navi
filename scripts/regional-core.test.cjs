@@ -50,6 +50,8 @@ test("prefecture/district partition preserves seen and all fresh events without 
     assert.equal(p.known.get(p.events[0].storeId).size,330);
   }
   assert.equal(partition([{...a,closed:true},b],batch,ledger,now).size,1);
+  const hashed={schemaVersion:2,stores:ledger.stores.map(s=>({name:s.name,items:s.items.map(i=>require("./official-product-links.cjs").productIdentity(i.url))}))};
+  assert.deepEqual(partition(shops,batch,hashed,now),result);
 });
 test("legacy owner-candidate additions neither block the build nor silently enrol new sources",()=>{
   const ctx={window:{}};

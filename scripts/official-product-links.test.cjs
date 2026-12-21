@@ -1,6 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
-const {extractOfficialProducts,updateApprovedProducts,withCapture,readCapture}=require("./official-product-links.cjs");
+const {extractOfficialProducts,updateApprovedProducts,withCapture,readCapture,productIdentity}=require("./official-product-links.cjs");
 const {build}=require("./build-product-link-diff.cjs");
 const INVENTORY="https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/sample/item/";
 const item=id=>"https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code="+id;
@@ -181,4 +181,42 @@ test("malformed entities and ambiguous or noncanonical product links are isolate
   '<a href="'+item("999").replace("https://","https://bad@")+'">商品C</a>'+
   link("x","商品D");
  assert.deepEqual(extractOfficialProducts(html,INVENTORY),[{name:"商品A",url:item("555")}]);
+});
+
+// Migration preserves prior detections, coverage and the original baseline.
+test("v1 seen names migrate to v2 hashes without duplicate alerts or history loss",()=>{
+  const now=new Date("2026-11-05T00:15:00Z");
+  const seen={schemaVersion:1,startedAt:"2026-11-03T00:00:00Z",warmupHours:24,
+    stores:[{name:"公式テスト店",items:initial.stores[0].items}]};
+  const oldEvent={...initial.stores[0].items[0],store:"公式テスト店",inventory:INVENTORY,
+    detectedAt:"2026-11-04T23:00:00Z"};
+  const first=build({input:initial,previous:prev,observed:seen,
+    history:{schemaVersion:1,events:[oldEvent]},storeMap:catalog,now});
+  assert.equal(first.observed.schemaVersion,2);
+  assert.equal(first.observed.startedAt,seen.startedAt);
+  assert.deepEqual(first.observed.stores[0].items,initial.stores[0].items.map(i=>productIdentity(i.url)));
+  assert.ok(!JSON.stringify(first.observed).includes("商品A"));
+  assert.ok(!JSON.stringify(first.observed).includes("https://"));
+  assert.equal(first.addedCount,0);
+  assert.deepEqual(first.history.events,[oldEvent]);
+  assert.equal(first.migrating,false);
+  const again=build({input:initial,previous:prev,observed:first.observed,history:first.history,
+    storeMap:catalog,now:new Date("2026-11-05T00:30:00Z")});
+  assert.equal(again.addedCount,0);
+  assert.deepEqual(again.observed,first.observed);
+  const changed={...initial,stores:[{...initial.stores[0],items:[
+    ...initial.stores[0].items.slice(1),{name:"商品F",url:item("666")}
+  ]}]};
+  const next=build({input:changed,previous:prev,observed:again.observed,history:again.history,
+    storeMap:catalog,now:new Date("2026-11-05T00:45:00Z")});
+  assert.equal(next.addedCount,1);
+  const rotated=build({input:initial,previous:next.snapshot,observed:next.observed,history:next.history,
+    storeMap:catalog,now:new Date("2026-11-05T01:00:00Z")});
+  assert.equal(rotated.addedCount,0);
+  assert.equal(rotated.history.events.length,2);
+  const damaged=structuredClone(first.observed);
+  damaged.stores[0].items.shift();
+  assert.throws(()=>build({input:initial,previous:prev,observed:damaged,storeMap:catalog,now}),/BASELINE_MISSING/);
+  damaged.stores[0].items.push({name:"商品",url:item("111")});
+  assert.throws(()=>build({input:initial,previous:prev,observed:damaged,storeMap:catalog,now}),/ITEM_INVALID/);
 });
