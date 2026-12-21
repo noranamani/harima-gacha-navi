@@ -122,12 +122,17 @@ test("independent verified first baseline and 24h warmup do not suppress an esta
 });
 test("one full ledger retains its sample and identities while another shop proceeds",()=>{
  const stores=["full","live"].map(name=>({name,items:[1,2,3].map(item)}));
- const ledger={stores:[{name:"full",items:Array.from({length:4000},(_,i)=>item(i))}]};
+ const ledger={schemaVersion:1,stores:[{name:"full",items:Array.from({length:4000},(_,i)=>item(i))}]};
  const result=updateApprovedProducts({schemaVersion:1,publicationApproved:true,stores},
    new Map(stores.map(s=>[s.name,[1,2,4001].map(item)])),ledger);
  assert.deepEqual(result.verifiedStores,["live"]);
  assert.equal(result.config.stores[0],stores[0]);
  assert.equal(ledger.stores[0].items.length,4000);
+ const hashed={schemaVersion:2,stores:ledger.stores.map(s=>({name:s.name,items:s.items.map(i=>require("./official-product-links.cjs").productIdentity(i.url))}))};
+ const again=updateApprovedProducts({schemaVersion:1,publicationApproved:true,stores},
+   new Map(stores.map(s=>[s.name,[1,2,4001].map(item)])),hashed);
+ assert.deepEqual(again.verifiedStores,["live"]);
+ assert.equal(hashed.stores[0].items.length,4000);
 });
 
 const rights=require("./source-licenses.cjs");
