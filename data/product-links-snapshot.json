@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T03:23:33.976Z",
+  "updatedAt": "2026-12-21T05:38:43.781Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -58,10 +58,6 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095128"
         },
         {
-          "name": "けいおん！ めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095289"
-        },
-        {
           "name": "STAR WARS コレキャラ！めじるしアクセサリー",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095425"
         },
@@ -84,6 +80,10 @@
         {
           "name": "【フラットガシャポン】銀魂 ステッカーコレクション 2 ～ステッカーなんて集めれば集めるだけいい～",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770140798"
+        },
+        {
+          "name": "機動戦士ガンダム MSメカニカルバスト10 デスティニーガンダム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770141047"
         }
       ]
     },
@@ -115,16 +115,16 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027174"
         },
         {
+          "name": "うっかりペネロペ めじるしアクセサリー2",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027181"
+        },
+        {
           "name": "ブルーロック まちぼうけ2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770027907"
         },
         {
           "name": "UNDERTALE つまんでつなげてマスコット2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770055245"
-        },
-        {
-          "name": "めじるしアクセサリー miffy Winter",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770055252"
         },
         {
           "name": "クレヨンしんちゃん キーチャーム",
@@ -159,16 +159,16 @@
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095128"
         },
         {
-          "name": "けいおん！ めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095289"
-        },
-        {
           "name": "D.Gray-man Comics Charm Collection01",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770095517"
         },
         {
           "name": "豆ガシャ本 「キングダム」",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770130461"
+        },
+        {
+          "name": "星のカービィ めじるしアクセサリー3 フロッキーver.",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770131529"
         }
       ]
     },
@@ -194,10 +194,6 @@
         {
           "name": "UNDERTALE つまんでつなげてマスコット2",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770055245"
-        },
-        {
-          "name": "クレヨンしんちゃん キーチャーム",
-          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068597"
         },
         {
           "name": "DEATH NOTE もぐもぐ隊",
@@ -254,6 +250,10 @@
         {
           "name": "初音ミク のっかるんです♪フィギュア",
           "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582769981845"
+        },
+        {
+          "name": "ONE PIECE 海のごちそうレストラン ダブルアクリルチャーム",
+          "url": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/item/item_details.html?product_code=4582770068900"
         }
       ]
     },
@@ -516,6 +516,22 @@
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "items": [
         {
+          "name": "プロ野球スピリッツA 調子くん ならぶんです。セントラル・リーグ（ビジターVer.）",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770095128"
+        },
+        {
+          "name": "けいおん！ めじるしアクセサリー",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770095289"
+        },
+        {
+          "name": "GUNDAM × hololive production カプセルラバーマスコット2",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770129472"
+        },
+        {
+          "name": "豆ガシャ本 「キングダム」",
+          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130461"
+        },
+        {
           "name": "ReGLOSS おなまえぷっくりラバーマスコット",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770139976"
         },
@@ -538,22 +554,6 @@
         {
           "name": "ラブライブ！シリーズ15周年記念企画 ラブライブレード！ミニチュアコレクション",
           "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770068986"
-        },
-        {
-          "name": "プロ野球スピリッツA 調子くん ならぶんです。セントラル・リーグ（ビジターVer.）",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770095128"
-        },
-        {
-          "name": "けいおん！ めじるしアクセサリー",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770095289"
-        },
-        {
-          "name": "GUNDAM × hololive production カプセルラバーマスコット2",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770129472"
-        },
-        {
-          "name": "豆ガシャ本 「キングダム」",
-          "url": "https://bandainamco-am.co.jp/others/capsule-toy-store/item/item_details.html?product_code=4582770130461"
         },
         {
           "name": "Polly Pocket™ ミニチュアチャーム3",
@@ -684,7 +684,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-21T03:23:06.485Z",
+    "checkedAt": "2026-12-21T05:38:07.018Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
