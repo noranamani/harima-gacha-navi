@@ -62,6 +62,15 @@
     }
     return sum;
   }
+  // One row, with space only between adjacent pieces. Edge margins are
+  // already excluded from the usable width. Dimensions are whole mm.
+  function displayRow(width,piece,gap,count){
+    integer(width,1,9999);integer(piece,1,9999);integer(gap,0,9999);
+    integer(count,0,MAX_ITEMS*9999);
+    const capacity=Math.floor((width+gap)/(piece+gap));
+    const span=n=>n*piece+Math.max(0,n-1)*gap;
+    return {capacity,used:span(capacity),needed:span(count)};
+  }
   function parse(text,ids){
     ensure(typeof text==="string"&&text.length<=MAX_FILE);
     let v;
@@ -71,7 +80,7 @@
     budget(v);itinerary(v.stops,ids);collection(v.items);
     return v;
   }
-  const api={MAX_ITEMS,MAX_FILE,initial,number,budget,itinerary,collection,parse};
+  const api={MAX_ITEMS,MAX_FILE,initial,number,budget,itinerary,collection,displayRow,parse};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else root.HARIMA_TOOLS=api;
 })(typeof window==="undefined"?null:window);
