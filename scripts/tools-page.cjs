@@ -70,6 +70,13 @@ ${amounts}
 <label>表示を絞る<select id="show-items"><option value="all">すべて</option><option value="wish">欲しいもの</option><option value="owned">持っているもの</option><option value="extra">重複あり</option></select></label>
 <ul id="items" class="kit-grid"></ul>
 </div>
+<h3 id="case-width">ケースの横一列に何個飾れる？</h3>
+<p>内幅300mmに幅50mmのミニチュアを10mmずつ離すと、5個で290mmです。両端の余白や柱の分は先に内幅から引き、台座や突起を含む一番広い幅で試してください。</p>
+<div id="case-fields" hidden>
+<div class="money-row">${field("使える内幅（mm）","case-inner",300,4)}${field("1個の幅（mm）","case-piece",50,4)}${field("間隔（mm）","case-gap",10,4)}</div>
+<p id="case-result" role="status" class="receipt"></p>
+<p class="hint">一覧の絞り込みにかかわらず、全記録の所有数から重複を引いて試算します。寸法は保存されません。高さと奥行きも別に確認しましょう。</p>
+</div>
 <p><a href="/guide#storage">重複を分けて飾る方法とケースの測り方</a></p>
 </section>
 <section class="kit" id="backup" aria-labelledby="backup-heading">
