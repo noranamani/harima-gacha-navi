@@ -154,8 +154,29 @@
     $("item-state").textContent=i<0?"":"編集中です。編集を反映してから次の記録に移ってください。";
     if(i>=0)$("item-name").focus();
   }
+  // The dimensions are a scratch calculation, separate from the saved note.
+  const dimensions=$("case-fields");
+  function updateWidth(sum){
+    if(!dimensions||!core.displayRow)return;
+    const result=$("case-result"),count=sum.owned-sum.extra;
+    try{
+      const row=core.displayRow(value($("case-inner"),1,9999),value($("case-piece"),1,9999),
+        value($("case-gap"),0,9999),count);
+      const fit=row.capacity?"横一列に"+row.capacity+"個（使用幅 "+row.used+"mm）。":"1個の幅が内幅を超えます。";
+      result.textContent=fit+(count?" 重複を除く"+count+"個を同じ幅で一列に並べるには"+row.needed+"mm必要です。":"");
+      result.classList.remove("problem");
+    }catch{
+      result.textContent="内幅と1個の幅は1〜9999、間隔は0〜9999の整数で入力してください。";
+      result.classList.add("problem");
+    }
+  }
+  if(dimensions&&core.displayRow){
+    dimensions.hidden=false;
+    dimensions.addEventListener("input",()=>updateWidth(core.collection(state.items)));
+  }
   function renderItems(){
     const sum=core.collection(state.items),list=$("items"),show=$("show-items").value;
+    updateWidth(sum);
     $("totals").textContent="全"+state.items.length+"件　欲しい "+sum.wish+"件　所有 "+sum.owned+
       "個（うち重複 "+sum.extra+"個）　支払合計 "+yen(sum.yen);
     list.replaceChildren();
