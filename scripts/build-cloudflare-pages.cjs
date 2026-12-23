@@ -129,6 +129,8 @@ const raw="https://raw.githubusercontent.com/noranamani/harima-gacha-navi/main/d
 const feeds=["page-status.json","product-links-history.json"];
 fs.writeFileSync(path.join(out,"_redirects"),feeds.map(f=>"/data/"+f+" "+(f==="page-status.json"?raw+f:"https://harima-gacha-feed.noranamani.workers.dev/recent")+" 302").join("\n")+"\n");
 // Production is indexable; immutable deployment URLs are handled by Pages.
+// Stop Pages from serving index.html for arbitrary unknown URLs. No ads or tags.
+if(production)fs.writeFileSync(path.join(out,"404.html"),require("./cloudflare-not-found.cjs").missingHTML);
 fs.writeFileSync(path.join(out,"_headers"),(production?"/data/*":"/*")+"\n  X-Robots-Tag: noindex\n");
 fs.writeFileSync(path.join(out,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+base+"sitemap.xml\n");
 console.log("Cloudflare "+(production?"production":"preview")+" build: "+urls.length+" canonical URLs.");
