@@ -25,6 +25,7 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.match(fs.readFileSync(path.join(root,"dist-cloudflare/_headers"),"utf8"),/^\/\*\n/);
  assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","google9f147e00b9e052c3.html")),false);
  assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","finder.html")),false);
+ assert.equal(fs.existsSync(path.join(root,"dist-cloudflare","404.html")),false);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/schema\.org\/?|property="og:site_name"/);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assert.doesNotMatch(fs.readFileSync(f,"utf8"),/googletagmanager\.com\/gtag\/js|G-2LVGFMJ17Z/);
  for(const f of htmlFiles(path.join(root,"dist-cloudflare")))assertAffiliate(fs.readFileSync(f,"utf8"),path.relative(path.join(root,"dist-cloudflare"),f).split(path.sep).join("/"),false);
@@ -57,7 +58,10 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes('id="favorite-start"'));
  const sitemap=fs.readFileSync(path.join(out,"sitemap.xml"),"utf8");
  assert.equal(gaId,"G-2LVGFMJ17Z");
- const pages=htmlFiles(out).filter(f=>!f.endsWith("google9f147e00b9e052c3.html"));
+ const missing=path.join(out,"404.html");
+ assert.equal(fs.readFileSync(missing,"utf8"),require("./cloudflare-not-found.cjs").missingHTML);
+ assert.ok(!sitemap.includes("/404"));
+ const pages=htmlFiles(out).filter(f=>!f.endsWith("google9f147e00b9e052c3.html")&&f!==missing);
  assert.equal(pages.length,(sitemap.match(/<loc>/g)||[]).length);
  for(const f of pages){
   const html=fs.readFileSync(f,"utf8");
@@ -72,7 +76,7 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.ok(!sitemap.includes("github.io"));
  assert.deepEqual(fs.readFileSync(path.join(out,"google9f147e00b9e052c3.html")),fs.readFileSync(path.join(root,"google9f147e00b9e052c3.html")));
  assert.ok(!sitemap.includes("google9f147e00b9e052c3.html"));
- for(const file of htmlFiles(out).filter(p=>!path.basename(p).startsWith("google"))){
+ for(const file of pages){
   const html=fs.readFileSync(file,"utf8");
   const canonical=/<link rel="canonical" href="([^"]+)">/.exec(html)[1];
   assert.equal((html.match(/href="#main-content"/g)||[]).length,1);
@@ -180,6 +184,21 @@ test("GA4 config is evaluated once and does not enable advertising features",()=
  assert.equal(calls.length,2);assert.equal(calls[1][0],"config");assert.equal(calls[1][1],gaId);
  assert.equal(calls[1][2].allow_google_signals,false);assert.equal(calls[1][2].allow_ad_personalization_signals,false);
  assert.throws(()=>tag("G-<script>"));assert.throws(()=>addAnalytics("<head>"+tag(gaId)+"</head>",gaId));
+});
+
+test("Missing routes require the error status, exact static bytes and known absolute paths",async()=>{
+ const {missingHTML,verifyMissingPage}=require("./cloudflare-not-found.cjs");
+ assert.ok(missingHTML.includes('name="robots" content="noindex,follow"'));
+ assert.doesNotMatch(missingHTML,/<script|<img|<iframe|<form|canonical|http-equiv|google|rakuten/);
+ assert.deepEqual(Array.from(missingHTML.matchAll(/href="([^"]+)"/g),m=>m[1]),["/finder","/tools","/"]);
+ const get=(status,body=missingHTML,mime="text/html; charset=utf-8")=>async(url,opts)=>{
+  assert.equal(opts.redirect,"error");
+  assert.equal(url,"https://harima-gacha-navi.pages.dev/site-check/missing-page");
+  return new Response(body,{status,headers:{"content-type":mime}});
+ };
+ await verifyMissingPage(get(404));
+ for(const reply of [get(200),get(308),get(500),get(404,"different"),get(404,missingHTML,"text/plain")])
+  await assert.rejects(verifyMissingPage(reply));
 });
 
 // All current (and future) cities are generated from the same source catalogue.

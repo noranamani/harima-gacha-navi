@@ -93,6 +93,8 @@ const get=async url=>{
   // A PR verifies the existing production deployment, not its unpublished tag.
   // Read HTML only: never execute Google tags or send synthetic analytics events.
   if(!process.argv.includes("--skip-ga4")){
+   await require("./cloudflare-not-found.cjs").verifyMissingPage();
+   console.log("MISSING_ROUTE_VERIFIED");
    const id=readAnalytics(path.resolve(__dirname,".."));
    const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
    assert.ok(urls.length>=1&&urls.every(u=>u.startsWith(base)));
