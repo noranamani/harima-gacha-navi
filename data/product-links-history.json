@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "2e9a5f27c56aef342099ccf0eff8d7ed2f568d272a231e66a25ac276401073f4",
-  "privateSlot": 2,
-  "lastComparedAt": "2026-12-23T03:23:42.072Z",
+  "privateRef": "74d79e77d6a885e0c4b64cd14e4d8ef25cbbd96bd0635edd6a05a77274687431",
+  "privateSlot": 0,
+  "lastComparedAt": "2026-12-23T03:38:37.786Z",
   "coverage": {
-    "checkedAt": "2026-12-23T03:23:07.691Z",
+    "checkedAt": "2026-12-23T03:38:07.601Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -19,6 +19,42 @@
   },
   "retentionHours": 8,
   "publicChecks": [
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "ba1d2c57331949f9b26825ffd856f739ab1038d7b3586e76a30dd9e5c2b920a6"
+    },
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "e5dd63916a9f07d1c8a830dfd6de33a57473be629b4c36c886478007e99bcd46"
+    },
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "a52b6874d83abfc76fdf31755f74382c2ccd52874fb9234308867078fe1b375f"
+    },
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "514e58099b3f0132d5d5b0974a0d613e227699f2edbf257acf041affe6dd3656"
+    },
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "9beba928eef6066d6302fdcd9b1d3cc460c391a08a1c518ea7e7370b8984b548"
+    },
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "e9f44c5d21937f2642629994649b6abd14d55ea49a00811bd322652b829ce4a5"
+    },
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "7b64e8ba62110affc7e17176def3b7087e7c86d654e548159bf8ca8e1d799956"
+    },
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "cf3a53d9c29be789360e7f4722690d4819d5c49c98c0f77b06a6eb452c203a0f"
+    },
+    {
+      "detectedAt": "2026-12-23T03:38:07.601Z",
+      "hash": "8d8815793a1ce905e4d4fad95f13b34c2d8e51e43bcf182256b8f4f82c43e0c5"
+    },
     {
       "detectedAt": "2026-12-23T00:38:05.270Z",
       "hash": "69ee4326e07a770bafaf16b51acfdcb2e0921d66aede590fb6aac6d8be4714c1"
