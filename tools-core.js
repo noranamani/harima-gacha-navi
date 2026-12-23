@@ -42,6 +42,35 @@
     }
     return total;
   }
+  // Preserve the visitor's order. Each return is a separate option, not an
+  // extra leg on the way to the next shop. Never assume equal return times.
+  function timePlan(stops,ids,legs,minutes,reserve,cap){
+    itinerary(stops,ids);
+    integer(minutes,1,1440);integer(reserve,0,1440);integer(cap,0,999999);
+    ensure(Array.isArray(legs)&&legs.length===stops.length,"各店の移動と滞在を入力してください。");
+    let spent=0,elapsed=0,lastFit=0;
+    const rows=stops.map((stop,i)=>{
+      const leg=legs[i];
+      fields(leg,"id","from","move","stay","back");
+      ensure(leg.id===stop.id&&leg.from===(i?stops[i-1].id:null),"順番に合わせて移動時間を確認してください。");
+      const arrival=elapsed+integer(leg.move,0,1440);
+      elapsed=arrival+integer(leg.stay,1,1440);
+      const need=elapsed+integer(leg.back,0,1440)+reserve;
+      spent+=stop.amount;
+      const spare=minutes-need,left=cap-spent;
+      if(spare>=0&&left>=0)lastFit=i+1;
+      return {arrival,leave:elapsed,need,spare,spent,left};
+    });
+    return {lastFit,rows};
+  }
+  // Transient input only. Dropped shops never return with old values.
+  function alignLegs(stops,before){
+    return stops.map((stop,i)=>{
+      const from=i?stops[i-1].id:null;
+      const row=before.find(x=>x.id===stop.id);
+      return {id:stop.id,from,move:row?.from===from?row.move:"",stay:row?.stay??"",back:row?.back??""};
+    });
+  }
   function collection(items){
     ensure(Array.isArray(items)&&items.length<=MAX_ITEMS,"記録できるのは300件までです。");
     const seen=new Set();
@@ -80,7 +109,7 @@
     budget(v);itinerary(v.stops,ids);collection(v.items);
     return v;
   }
-  const api={MAX_ITEMS,MAX_FILE,initial,number,budget,itinerary,collection,displayRow,parse};
+  const api={MAX_ITEMS,MAX_FILE,initial,number,budget,itinerary,timePlan,alignLegs,collection,displayRow,parse};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   else root.HARIMA_TOOLS=api;
 })(typeof window==="undefined"?null:window);

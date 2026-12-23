@@ -40,6 +40,85 @@
     el.classList.toggle("problem",left<0);
     el.textContent=total+(left<0?"　上限を"+yen(-left)+"超えています。配分を減らしてください。":"　残り "+yen(left));
   }
+  // Private day-of estimates. Never attach these values to the saved note.
+  const timeUI=Boolean($("time-ui")&&core.timePlan&&core.alignLegs);
+  let legs=[],outputs=[];
+  function timeResult(){
+    if(!timeUI||!legs.length)return;
+    const answer=$("time-answer");
+    for(const field of outputs)field.textContent="";
+    let invalid=false,missing=false;
+    function minutes(input,min){
+      const empty=!input.value.trim();
+      let n;
+      try{n=value(input,min,1440);}catch{
+        if(empty)missing=true;
+        else invalid=true;
+      }
+      input.setAttribute("aria-invalid",String(!empty&&n===undefined));
+      return n;
+    }
+    const limit=minutes($("time-limit"),1),reserve=minutes($("time-reserve"),0);
+    const values=legs.map((leg,i)=>({id:leg.id,from:leg.from,
+      move:minutes($("time-move-"+i),0),stay:minutes($("time-stay-"+i),1),back:minutes($("time-back-"+i),0)}));
+    answer.classList.toggle("problem",invalid);
+    if(invalid||missing){
+      answer.textContent=invalid?"時間は0〜1440分の整数で、使える時間と滞在は1分以上で入力してください。":
+        "使える時間、予備、各店の3つの時間を入力してください。空欄は0分に換算しません。";
+      return;
+    }
+    let result;
+    try{result=core.timePlan(state.stops,ids,values,limit,reserve,value($("cap")));}
+    catch{
+      answer.textContent="予算の上限と各店の配分、訪問順を確認してください。";
+      answer.classList.add("problem");return;
+    }
+    result.rows.forEach((row,i)=>{
+      const spare=row.spare===0?"ちょうど":row.spare<0?-row.spare+"分超過":row.spare+"分余り";
+      outputs[i].textContent="出発から"+row.arrival+"分で到着、"+row.leave+"分で退店。\n"+
+        "ここで帰ると "+row.need+"分（"+spare+"・予備込み）\n配分計 "+yen(row.spent)+
+        (row.left<0?"（"+yen(-row.left)+"超過）":"（残り "+yen(row.left)+"）");
+      outputs[i].classList.toggle("problem",row.spare<0||row.left<0);
+    });
+    const n=result.lastFit;
+    answer.classList.toggle("problem",!n);
+    answer.textContent=n?"この順で時間と予算に収まるのは最大"+n+"店。「"+shops.get(legs[n-1].id).text+
+      "」から帰ると、予備を除いて残り"+result.rows[n-1].spare+"分、予算は残り"+yen(result.rows[n-1].left)+"です。":
+      "この順では時間と配分の両方に収まる案がありません。行き先を減らすか、順番や配分を調整してください。";
+  }
+  function drawTimes(reset=false){
+    if(!timeUI)return;
+    if(reset){
+      $("time-limit").value="";$("time-reserve").value="";
+      legs=[];
+    }
+    const list=$("time-legs");
+    list.replaceChildren();
+    legs=core.alignLegs(state.stops,legs);outputs=[];
+    $("time-none").hidden=!!legs.length;
+    $("time-inputs").hidden=!legs.length;
+    $("time-answer").textContent="";
+    legs.forEach((leg,i)=>{
+      const li=node("li","","time-card"),title=(i+1)+"店目　"+shops.get(leg.id).text;
+      const row=node("div","","time-row");
+      li.append(node("h4",title),node("p",i?"直前の店　"+shops.get(leg.from).text:"出発地から1店目へ","hint"));
+      for(const [field,label] of [["move","移動"],["stay","滞在"],["back","帰路"]]){
+        const wrap=node("label",label+"（分）"),input=document.createElement("input");
+        input.id="time-"+field+"-"+i;input.value=leg[field];
+        input.inputMode="numeric";input.autocomplete="off";
+        input.setAttribute("aria-label",title+"の"+label+"（分）");
+        input.addEventListener("input",()=>{leg[field]=input.value;timeResult();});
+        wrap.append(input);row.append(wrap);
+      }
+      const out=node("p","","time-quote");
+      outputs.push(out);li.append(row,out);list.append(li);
+    });
+    $("time-ui").hidden=false;
+  }
+  if(timeUI){
+    for(const id of ["time-limit","time-reserve"])$(id).addEventListener("input",timeResult);
+    $("time-clear").addEventListener("click",()=>{drawTimes(true);timeResult();$("time-limit").focus();});
+  }
   function planTotal(){
     const target=$("plan-result");
     try{
@@ -49,6 +128,7 @@
       target.classList.add("problem");
       target.textContent="上限と店ごとの配分は0〜999999円の整数で入力してください。";
     }
+    timeResult();
   }
   function calculate(){
     const result=$("budget-result");
@@ -75,7 +155,7 @@
   const external=(url,label)=>{
     const a=node("a",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
   };
-  function renderStops(focus){
+  function renderStops(focus,resetTimes=false){
     const list=$("trip");
     list.replaceChildren();
     if(!state.stops.length)list.append(node("li","まだお店がありません。まず候補を1店選びましょう。","hint"));
@@ -120,6 +200,7 @@
       li.append(actions);list.append(li);
       if(s.id===focus)title.focus();
     });
+    drawTimes(resetTimes);
     planTotal();
   }
   function addShops(selected){
@@ -220,7 +301,7 @@
     $("cap").value=state.cap;$("people").value=state.people;
     state.rates.forEach((n,i)=>{$("unit"+i).value=n;$("turn"+i).value=state.turns[i];});
     $("plan-state").textContent="";$("shop-preview").textContent="";$("shop").value="";$("show-items").value="all";
-    edit(-1);renderItems();renderStops();calculate();
+    edit(-1);renderItems();renderStops(null,true);calculate();
   }
   for(const f of $("budget").querySelectorAll("input"))f.addEventListener("input",()=>{
     if(calculate()&&!measured){event("budget");measured=true;}

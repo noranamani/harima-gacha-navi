@@ -38,6 +38,24 @@ header{padding:24px 0 32px}
 .receipt strong{font-size:1.16rem}
 .kit-detail{margin-top:16px;border-top:1px solid var(--line)}
 .kit-detail summary{cursor:pointer;font-weight:700;padding:14px 0 4px;color:var(--blue)}
+.time-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--blue)}
+.time-plan{padding:clamp(12px,2.4vw,22px);border:1px solid #bcd5e9;border-radius:16px;background:#f5faff;margin-top:18px;scroll-margin-top:16px}
+.time-plan h3{margin:0;font-size:1.15rem;color:#124578}
+.time-plan summary{min-height:44px}
+.time-plan .links a{min-height:44px;display:inline-flex;align-items:center}
+.time-plan :focus-visible{outline:3px solid #185ca7;outline-offset:2px}
+#time-legs{list-style:none;margin:12px 0;padding:0;display:grid;gap:12px}
+.time-card{background:#fff;border:1px solid var(--line);border-radius:14px;min-width:0;padding:14px}
+.time-card h4,.time-card p.hint{margin:0}
+.time-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.time-plan input[aria-invalid=true]{border-color:#9d291a;background:#fff3ed}
+.time-card .time-quote{font-variant-numeric:tabular-nums;font-weight:650;margin:8px 0 0;white-space:pre-line;line-height:1.6}
+.time-card .time-quote:empty{display:none}
+@media(max-width:520px){
+  .time-row{grid-template-columns:minmax(0,1fr);gap:0}
+  .time-row label{display:grid;grid-template-columns:1fr minmax(0,1fr);align-items:center;gap:4px;margin:2px 0}
+  .time-plan .money-row{grid-template-columns:minmax(0,1fr)}
+}
 .kit-grid{padding:0;margin:14px 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px}
 .kit-card{background:#f8faff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .kit-card h3{margin-top:0;line-height:1.5;font-size:1.05rem}
