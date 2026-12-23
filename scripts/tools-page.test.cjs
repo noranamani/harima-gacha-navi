@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),test=require("node:test"),assert=require("node:assert/strict");
-const {initial,budget,number,collection,parse,itinerary}=require("../tools-core.js");
+const {initial,budget,number,collection,parse,itinerary,timePlan,alignLegs}=require("../tools-core.js");
 const {toolsPage}=require("./tools-page.cjs");
 const {visitors}=require("./visitor-catalog.cjs");
 const view=visitors(path.resolve(__dirname,".."));
@@ -8,6 +8,71 @@ const ids=new Set(view.rows.map(s=>s.id));
 const item={name:"喫茶店・青",wish:true,owned:3,extra:2,yen:1200};
 const stop={id:view.rows[0].id,checks:[true,false,false],amount:500};
 const roundTrip=value=>parse(JSON.stringify(value),ids);
+const [one,two,three,four]=view.rows.slice(0,4).map((row,i)=>({...stop,id:row.id,amount:[600,800,0,0][i]}));
+const times=[{id:one.id,from:null,move:10,stay:15,back:10},{id:two.id,from:one.id,move:8,stay:12,back:15}];
+test("try each possible last stop with one return and one reserve, and keep all v1 records",()=>{
+  const note={...initial(),stops:[one,two],items:[item]};
+  const before=JSON.stringify(note);
+  assert.deepEqual(timePlan(note.stops,ids,times,60,5,1500),{lastFit:1,rows:[
+    {arrival:10,leave:25,need:40,spare:20,spent:600,left:900},
+    {arrival:33,leave:45,need:65,spare:-5,spent:1400,left:100}]});
+  for(const [minutes,cap,count] of [[40,600,1],[39,1500,0],[65,1400,2],[65,1399,1],[90,599,0]]){
+    assert.equal(timePlan(note.stops,ids,times,minutes,5,cap).lastFit,count);
+  }
+  assert.deepEqual(timePlan([],ids,[],45,0,0),{lastFit:0,rows:[]});
+  assert.equal(JSON.stringify(roundTrip(note)),before);
+  assert.throws(()=>roundTrip({...note,times}));
+  assert.throws(()=>roundTrip({...note,stops:[{...one,back:5}]}));
+});
+test("a later shop can be closer to the station so an early time overrun is not final",()=>{
+  const result=timePlan([one,two],ids,[{...times[0],back:70},{...times[1],back:0}],45,0,1400);
+  assert.equal(result.rows[0].spare,-50);
+  assert.equal(result.lastFit,2);
+  assert.equal(result.rows[1].spare,0);
+});
+test("time input follows the shop, but a changed predecessor clears only its travel leg",()=>{
+  const before=[...times,{id:three.id,from:two.id,move:4,stay:15,back:30},
+    {id:four.id,from:three.id,move:0,stay:8,back:0}];
+  const moved=alignLegs([two,one,three,four],before);
+  assert.deepEqual(moved.map(x=>x.move),["","","",0]);
+  assert.deepEqual(moved.map(x=>x.stay),[12,15,15,8]);
+  assert.deepEqual(moved.map(x=>x.back),[15,10,30,0]);
+  assert.deepEqual(alignLegs([one,two],before),times);
+  assert.deepEqual(alignLegs([two],[]),[{id:two.id,from:null,move:"",stay:"",back:""}]);
+  assert.equal(before[0].move,10);
+});
+test("time plans reject gaps, negative or partial numbers, unknown ids and misaligned order",()=>{
+  for(const bad of [{move:""},{move:-1},{move:1441},{move:NaN},{stay:0},{back:0.5},{back:null},
+    {id:two.id},{from:"stale"},{unrelated:1}]){
+    assert.throws(()=>timePlan([one],ids,[{...times[0],...bad}],90,0,1500));
+  }
+  assert.throws(()=>timePlan([one,two],ids,[times[0]],90,0,1500));
+  assert.throws(()=>timePlan([two,one],ids,times,90,0,1500));
+  for(const args of [[0,0,1500],[41,-1,1],[1441,5,0],[20,0,1000000]]){
+    assert.throws(()=>timePlan([one,two],ids,times,...args));
+  }
+  const html=toolsPage(view,"https://example.invalid/");
+  assert.match(html,/id="return-plan"/);
+  assert.match(html,/時間は端末保存・JSONの対象外/);
+  assert.match(html,/予備5＝65分/);
+  assert.doesNotMatch(html,/geolocation|href="geo:|<form/);
+});
+test("return-trip and cap results match independent prefix sums for varied routes",()=>{
+  for(let k=1;k<=500;k++){
+    const stops=view.rows.slice(0,1+k%view.rows.length).map((r,i)=>({...one,id:r.id,amount:(i+17*k)%350}));
+    const legs=alignLegs(stops,[]).map((row,i)=>({...row,move:(13*k+5*i)%32,stay:1+(i*k)%16,back:(15*i+k)%100}));
+    const limit=1+7*k%480,reserve=k%23,cap=53*k%2100;
+    const result=timePlan(stops,ids,legs,limit,reserve,cap);
+    let lastFit=0;
+    result.rows.forEach((r,i)=>{
+      const need=legs.slice(0,i+1).reduce((n,t)=>n+t.move+t.stay,0)+legs[i].back+reserve;
+      const spent=stops.slice(0,i+1).reduce((n,s)=>n+s.amount,0);
+      assert.equal(r.spare,limit-need);assert.equal(r.left,cap-spent);
+      if(need<=limit&&spent<=cap)lastFit=i+1;
+    });
+    assert.equal(result.lastFit,lastFit);
+  }
+});
 test("case width includes gaps between pieces only, even at the boundaries",()=>{
   const {displayRow}=require("../tools-core.js");
   assert.deepEqual(displayRow(300,50,10,6),{capacity:5,used:290,needed:350});
