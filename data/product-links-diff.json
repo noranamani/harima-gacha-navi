@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T08:08:40.259Z",
+  "updatedAt": "2026-12-23T08:23:40.463Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -9,7 +9,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 7,
-      "addedCount": 3
+      "addedCount": 0
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -17,7 +17,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 8,
-      "addedCount": 2
+      "addedCount": 0
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店明石店",
@@ -56,7 +56,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 3,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -65,7 +65,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 7,
-      "addedCount": 2
+      "addedCount": 0
     }
   ]
 }
