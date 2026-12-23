@@ -15,7 +15,7 @@ function toolsPage(view,base){
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ガチャ予算計算・お店巡りの計画とコレクション管理 | 播磨ガチャ入荷ナビ</title>
-<meta name="description" content="予算からガチャを回せる回数と残金を計算。家族で分けたり、複数の価格を組み合わせたりできます。兵庫の掲載店を比べる訪問リストと、欲しいもの・重複・支払額のメモも端末内で使えます。">
+<meta name="description" content="ガチャの予算と回数を計算。兵庫のお気に入り店舗を並べ、移動・滞在・帰りの時間と予算から何店まで回れるか試せます。欲しいもの、重複や支払額も端末内で整理できます。">
 <link rel="canonical" href="${base}tools"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css">
 </head><body>
 <header><div class="wrap toolkit-hero"><a href="./">‹ 播磨ガチャ入荷ナビ</a>
@@ -25,7 +25,7 @@ function toolsPage(view,base){
 <nav class="kit-nav" aria-label="無料ツール">
 <a href="#budget">予算を計算</a><a href="#plan">お店を比較</a><a href="#collection">持ち物を整理</a><a href="#backup">保存と引き継ぎ</a>
 </nav>
-<p class="kit-note">登録不要・無料。入力した内容はこのブラウザ内だけで扱います。残したいときは「端末に保存」を選んでください。共有端末では保存や個人情報の入力を避けましょう。</p>
+<p class="kit-note">登録不要・無料。予算・訪問先・持ち物は「端末に保存」を選んだときにこのブラウザに残ります。時間とケース寸法の試算は保存されません。共有端末では保存や個人情報の入力を避けましょう。</p>
 <p id="kit-fallback" class="notice">入力欄が出ないときはJavaScriptを有効にして再読み込みしてください。下の計算例・訪問前の手順と<a href="/gacha-area-guide#places">地域別の店舗表</a>はそのまま読めます。</p>
 <section class="kit" id="budget" aria-labelledby="budget-heading">
 <h2 id="budget-heading"><span>01</span> 予算を決める</h2>
@@ -52,7 +52,27 @@ ${amounts}
 <p role="status" id="plan-state"></p>
 <p class="hint">店舗ごとの上限も決められます。価格別の試算と同じ予算を店別に分けるため、両方の金額は合算しません。</p>
 <p id="plan-result" role="status" class="receipt"></p>
+<a href="#return-plan" class="time-jump">何店目で切り上げるか試す ↓</a>
 <ol id="trip" class="kit-grid"></ol>
+</div>
+<div class="time-plan" id="return-plan">
+<h3>帰りの時間を残して、何店目まで回れる？</h3>
+<p>訪問リストの順番で、各店からそのまま帰る場合を比べます。移動時間はご自身の見積もりです。地図や位置情報は使いません。</p>
+<details class="kit-detail"><summary>例　駅に戻るまで60分なら</summary>
+<p>架空の時間で計算します。駅から1店目へ10分、店内15分、駅へ10分、予備5分で計40分。20分残ります。</p>
+<p>1店目から駅に戻らず、2店目へ8分、店内12分、駅へ15分なら、10＋15＋8＋12＋15＋予備5＝65分。予算が足りても5分超えるので、1店目で切り上げる案が残ります。</p></details>
+<div id="time-ui" hidden>
+<p id="time-none">上の訪問リストにお店を追加すると、試算できます。</p>
+<div id="time-inputs" hidden>
+<div class="money-row">${field("出発から帰着まで（分）","time-limit","",5)}${field("最後に残す予備（分）","time-reserve","",5)}</div>
+<p class="hint">移動は前の店から、帰路はその店から駅や約束の場所までの時間です。予備は最後に一度だけ足します。不要なら0を入力してください。</p>
+<ol id="time-legs"></ol>
+<div id="time-answer" class="receipt" role="status" aria-atomic="true"></div>
+<button type="button" class="light" id="time-clear">時間だけ消す</button>
+<p class="hint">試算の時間は端末保存・JSONの対象外です。順番を変えると、出発元が変わった移動欄だけ空になります。営業時間や在庫は各店で確認してください。</p>
+</div>
+<div class="links"><a href="#plan">訪問先と配分を調整する</a><a href="#collection">欲しいものと重複を確認</a></div>
+</div>
 </div>
 <details class="kit-detail"><summary>店選びと比較のコツ</summary><p>「面」は設置面数で、「種類」とは単位が違います。規模は${verified}の公式案内を確認した一部のお店の目安です。掲載がなくても品数が少ないとは限りません。</p><p>立ち寄る順に候補を並べ、移動が必要になったら、残り時間と交通費を再確認。営業時間や駐車料金は当日の施設案内へ。<a href="/gacha-shopping-route">家族で回る例を見る</a></p></details>
 </section>
@@ -83,7 +103,7 @@ ${amounts}
 <h2 id="backup-heading"><span>04</span> 保存と引き継ぎ</h2>
 <p>この端末・ブラウザで予算、訪問先、チェックと記録をまとめて保存できます。別の端末と自動同期しません。サイトデータの消去やプライベートモードの終了で失われることがあります。</p>
 <div data-kit hidden>
-<p class="hint">保存前に品名の追加・編集を確定してください。書き出したJSONには入力内容が含まれます。自分で書き出したファイルだけを読み込み、他人に渡さず保管してください。</p>
+<p class="hint">保存前に品名の追加・編集を確定してください。書き出したJSONには予算・訪問先・持ち物が含まれ、時間とケース寸法は含まれません。自分で書き出したファイルだけを読み込み、他人に渡さず保管してください。</p>
 <div class="kit-actions"><button id="save-copy">端末に保存</button><button id="download" class="light">JSONを書き出す</button></div>
 <label>引き継ぐファイル（512 KBまで）<input id="upload" type="file" accept=".json,application/json"></label>
 <div class="kit-actions"><button id="restore" class="light">内容を確認して読み込む</button><button id="erase" class="light danger">ノートを消去</button></div>
