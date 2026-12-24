@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T01:38:38.853Z",
+  "updatedAt": "2026-12-24T01:53:37.933Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -8,7 +8,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 1,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -48,8 +48,8 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 8,
-      "addedCount": 7
+      "removedCount": 0,
+      "addedCount": 0
     },
     {
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
