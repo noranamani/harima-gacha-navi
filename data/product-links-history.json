@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "9c616de6b6f9c3b88447fdf14f21e34a19b0a387c2d8e010e642d195dbb9b02c",
-  "privateSlot": 2,
-  "lastComparedAt": "2026-12-25T04:23:48.729Z",
+  "privateRef": "9d5bf27e6c032984c6cb09f75de88af5a3d3c26a3b601b533d15510b17916419",
+  "privateSlot": 0,
+  "lastComparedAt": "2026-12-25T04:38:39.016Z",
   "coverage": {
-    "checkedAt": "2026-12-25T04:23:17.119Z",
+    "checkedAt": "2026-12-25T04:38:08.089Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -19,6 +19,42 @@
   },
   "retentionHours": 8,
   "publicChecks": [
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "88208ad5bffd01f68fdde8898b36c19ed71ca57dd410194117bdfd7bb406d3c4"
+    },
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "2136a18a61ac36708f8787cc5a9e77665077698dceb4e88671de98df34978c00"
+    },
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "d43cdeaec87d43a63180710b5cba7f44b2001e5177e6a8a9a7c1a072eabb3264"
+    },
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "2cd1d331be6f7abddf1c7415822458360087d924943fe0423dd65336cf718190"
+    },
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "1c5239d1c3afe2acbe7a316ccd3142aa552b3d374c457513c57dc37423204356"
+    },
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "a3542b4e30f1d1faa454ba513c4e49e3e843fa060b9917dbfc5e9590919edebb"
+    },
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "0496fd9894a32c3cc2a4ce1cc30ac00e1b09dfb151f7937d9b0625c2cca29580"
+    },
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "3667f38edf3a2952d90a25463197b26dee1c75068205847d89ef6298c174f1e8"
+    },
+    {
+      "detectedAt": "2026-12-25T04:38:08.089Z",
+      "hash": "6574c6cd54993f0c4a86b4dc7da5e12aac78073801b15bc9246def27f6069b91"
+    },
     {
       "detectedAt": "2026-12-25T02:38:16.675Z",
       "hash": "36ddefe5fb9f11056363a077886c6cfae610ac0aa0eb6f1b58b7445ab04ec9b6"
