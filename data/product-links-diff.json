@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T22:08:39.087Z",
+  "updatedAt": "2026-12-25T22:23:37.018Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -8,7 +8,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 2,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -16,7 +16,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 8,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -24,7 +24,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/akashi/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 5,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -32,7 +32,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 4,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -40,7 +40,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_taishi/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 2,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -48,7 +48,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 9,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -64,7 +64,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 6,
+      "removedCount": 0,
       "addedCount": 0
     }
   ]
