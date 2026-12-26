@@ -34,7 +34,7 @@ function visitors(root){
     const area=areas.get(s.area);
     return {id:s.id,name:s.name,key:key(s),area,chain:chains[s.chain],facility:s.facility||s.address,
       official:held?"":official,scale:held?"":reviewed.get(official)||"",
-      catalog:held?"":s.inventory||s.itemGuide||"",watched:!!s.inventory};
+      catalog:held?"":s.inventory||s.itemGuide||"",watched:!!s.inventory,countCheck:!!s.countCheck};
   });
   const groups=new Map();
   for(const row of rows){

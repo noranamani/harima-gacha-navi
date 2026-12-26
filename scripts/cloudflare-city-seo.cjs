@@ -14,11 +14,11 @@ function readCityCatalog(root){
  if(!groups.size)throw Error("Empty regional catalog");
  return groups;
 }
-function regionalPage(html,groups){
+function regionalPage(html,groups,countNames=new Set()){
  const matches=[...groups.keys()].filter(city=>html.includes("<h1>"+esc(city)+"のガチャガチャ店舗</h1>"));
  if(matches.length!==1)throw Error("Regional page/catalog mismatch");
  const city=matches[0],items=groups.get(city);
- const count=items.length,inventory=items.filter(s=>s.inventory).length,x=items.filter(s=>s.x).length;
+ const count=items.length,inventory=items.filter(s=>s.inventory||countNames.has(s.name)).length,x=items.filter(s=>s.x).length;
  const facilities=[...new Set(items.map(s=>s.facility).filter(s=>typeof s==="string"&&s.trim()))];
  const title=city+"のガチャガチャ店舗一覧・新着情報の探し方 | 播磨ガチャ入荷ナビ";
  const description=city+"のガチャガチャ・カプセルトイ掲載店舗"+count+"件を比較。"+(facilities.length?facilities.slice(0,2).join("、")+"などの施設情報、":"")+"公式店舗・商品一覧・Xへの確認先を案内。入荷・在庫は公式情報で確認してください。";

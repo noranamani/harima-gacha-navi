@@ -4,7 +4,7 @@ const {esc,verified,visitors}=require("./visitor-catalog.cjs");
 const field=(label,id,value,maxLength=6)=>'<label>'+esc(label)+'<input type="text" autocomplete="off" inputmode="numeric" maxlength="'+maxLength+'" id="'+id+'" value="'+value+'"></label>';
 function option(s){
   const data={key:s.key,area:s.area.name,chain:s.chain,place:s.facility,scale:s.scale,official:s.official,
-    catalog:s.catalog,watched:s.watched?"yes":"no"};
+    catalog:s.catalog,watched:s.watched?"yes":s.countCheck?"count":"no"};
   return '<option value="'+esc(s.id)+'" '+Object.entries(data).map(([k,v])=>'data-'+k+'="'+esc(v)+'"').join(" ")+'>'+esc(s.name)+'</option>';
 }
 function toolsPage(view,base){

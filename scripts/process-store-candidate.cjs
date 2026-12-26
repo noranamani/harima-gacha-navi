@@ -8,13 +8,16 @@ if(c.schemaVersion!==1||!c.store||typeof c.store!=="object")fail("Invalid schema
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 if(c.dateJst!==today)fail("Candidate must be submitted on current JST day");
 const store=c.store;
-const allowed=["name","city","address","official","category","description","facility"];
+const allowed=["name","city","address","official","category","description","facility","detectionHold"];
 if(Object.keys(store).some(k=>!allowed.includes(k)))fail("Unverified field");
 for(const k of ["name","city","address","official","category"]){if(typeof store[k]!=="string"||store[k].length<2||store[k].length>250)fail("Invalid "+k)}
 if(!store.address.startsWith("兵庫県")||!store.address.includes(store.city))fail("City and address mismatch");
 for(const u of [store.official,c.evidenceUrl]){let x;try{x=new URL(u)}catch{fail("Invalid URL")}if(x.protocol!=="https:"||x.username||x.password||x.port||!x.hostname.includes("."))fail("Unsafe URL")}
 if(c.evidenceUrl!==store.official)fail("Evidence URL mismatch");
 if(typeof c.evidenceNote!=="string"||c.evidenceNote.length<30||!c.evidenceNote.includes(store.name))fail("Evidence note required");
+// Automatic count-only eligibility for the reviewed official host. For other
+// sources the owner records why store-level verification is not yet possible.
+require("./source-counts.cjs").reviewCandidate(store);
 const file="stores.js",old=fs.readFileSync(file,"utf8"),ctx={window:{}};
 vm.runInNewContext(old,ctx,{timeout:1000});const all=Array.from(ctx.window.HARIMA_STORES||[]);
 const norm=s=>String(s).normalize("NFKC").replace(/\s+/g,"").toLowerCase();

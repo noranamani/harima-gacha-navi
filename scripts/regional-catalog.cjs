@@ -87,7 +87,7 @@ function catalog(legacy,additional=links,now=Date.now(),profileRows=profiles){
       ...(profile?.sharedX?{sharedX:profile.sharedX}:{}),
       ...(profile?.brandX?{brandX:profile.brandX}:{}),
       ...(profile?.instagram?{instagram:profile.instagram}:{}),
-      ...(profile?.itemGuide?{itemGuide:profile.itemGuide}:{}),
+      ...(profile?.itemGuide?{itemGuide:profile.itemGuide,countCheck:profile.countCheck===true}:{}),
       sourceId:row.mode+"-"+row.id});
   }
   requireThat(!profileById.size,"UNBOUND_PROFILE");
@@ -116,7 +116,7 @@ function catalog(legacy,additional=links,now=Date.now(),profileRows=profiles){
     officials.add(s.official);
     add({id:s.id,area:s.area,chain:s.chain,name:s.name,address:s.address,facility:s.facility,
       category:s.category,checked:s.checked,official:s.official,sourceId:"link-"+s.id,
-      ...(s.itemGuide?{itemGuide:s.itemGuide}:{}),...(s.x?{x:s.x}:{})});
+      ...(s.itemGuide?{itemGuide:s.itemGuide,countCheck:s.countCheck===true}:{}),...(s.x?{x:s.x}:{})});
   }
   return shops;
 }

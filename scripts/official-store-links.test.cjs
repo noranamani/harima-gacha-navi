@@ -46,3 +46,80 @@ test("Retired Akashi 4F store is not listed; separate 3F store remains",()=>{
  assert.equal(active.length,1);
  assert.equal(active[0].official,"https://www.fantasy.co.jp/shoplist/shop-5991031/");
 });
+
+// This suite runs for both owner-submitted candidates and regional PRs.
+const counts=require("./source-counts.cjs");
+const hour=3600000;
+const rows=counts.sources(stores());
+const west=rows.find(s=>s.url.includes("/sc_nishikobe/"));
+const html=(row,n=0,total=20)=>'<h1>'+row.name+'</h1>'+Array.from({length:total},(_,i)=>
+ '<a href="'+row.url.split("/store/")[0]+'/item/item_details.html?product_code='+(1000+i+n)+'">説明文</a>').join("")+"</html>";
+test("addition review: each new shop needs verified detection or a recorded hold",()=>{
+ const register=require("../config/source-register.json");
+ const oldNames=new Set(register.filter(r=>Number(r.id.slice(3))<=32).map(r=>r.legacyName));
+ for(const row of stores()){
+   if(!oldNames.has(row.name)&&!row.inventory){
+     const type=counts.reviewCandidate(row);
+     if(type==="count")assert.ok(rows.some(r=>r.name===row.name&&r.url===row.official+"item/"));
+   }
+ }
+ for(const store of require("../config/regional-links.json").filter(s=>s.status==="open")){
+   const type=counts.reviewCandidate(store);
+   if(type==="count")assert.ok(rows.some(r=>r.name===store.name&&r.url===store.official+"item/"),store.name);
+   else assert.ok(!store.countCheck);
+ }
+ assert.ok(west);
+ assert.ok(rows.length>=12);
+ const extra={name:"新店舗",official:west.url.replace("sc_nishikobe/item/","example/")};
+ assert.ok(counts.sources([extra]).some(r=>r.name===extra.name));
+ assert.throws(()=>counts.reviewCandidate({...extra,official:"https://example.org/"}),/detectionHold/);
+ assert.throws(()=>counts.sources([{...extra,official:west.url.slice(0,-5)}]),/BINDING/);
+});
+test("bind each list to its heading and chain without retaining product content",()=>{
+ for(const r of rows){
+   const ids=counts.sample(r,html(r));
+   assert.equal(ids.length,20);
+   assert.doesNotMatch(JSON.stringify(ids),/http|説明文|product_code/);
+   assert.equal(counts.sample(r,html({...r,name:"別支店"})).length,0);
+   assert.equal(counts.sample(r,html(r,0,4)).length,0);
+   assert.equal(counts.sample(r,html(r).replaceAll("bandainamco-am.co.jp","example.org")).length,0);
+ }
+});
+test("first day, restocks, short reads and outages cannot create a burst of false listings",()=>{
+ const at=Date.UTC(2026,11,26);
+ const read=(old,n,h)=>counts.compare(old,counts.sample(west,html(west,n)),at+h*hour);
+ const a=read({},0,0),b=read(a,1,23),c=read(b,2,24);
+ assert.deepEqual(b.events,[]);
+ assert.deepEqual(c.events,[{at:at+24*hour,count:1}]);
+ assert.equal(counts.compare(c,[],at+25*hour),null);
+ assert.deepEqual(read(c,0,25).events,c.events);
+ assert.deepEqual(read(c,2,32).events,[]);
+ assert.deepEqual(read(c,20,60).events,[]);
+ const finder=require("../finder-core.js");
+ const catalog=require("./regional-catalog.cjs");
+ const entries=finder.index(catalog.split(catalog.directory()).get("28"),new Map(),
+   name=>name===west.name?{count:1}:null);
+ assert.equal(finder.select(entries,{q:"西神戸",mode:"product"}).length,1);
+ assert.equal(finder.select(entries,{q:"未知の商品",mode:"product"}).length,0);
+});
+test("respect robots changes, rotation, access holds, and per-shop intervals",async()=>{
+ const at=Date.UTC(2026,11,26),calls=[];
+ const batch=rows.slice(0,12);
+ const get=async url=>{
+   calls.push(url);
+   if(url.endsWith("robots.txt"))return {body:"User-agent: *\nSitemap: https://example.org/map"};
+   return {body:html(rows.find(r=>r.url===url)),response:{headers:new Headers()}};
+ };
+ let state;
+ for(let i=0;i<4;i++)state=await counts.check(batch,state,{},get,at+hour*i/4);
+ assert.equal(new Set(calls).size,13);
+ assert.equal(calls.length,13);
+ assert.equal(state.stores[west.url].size,20);
+ assert.doesNotMatch(JSON.stringify(state),/item_details|product_code|説明文/);
+ await counts.check(batch,state,{[west.url]:{accessHold:true}},get,at+2*hour);
+ assert.equal(calls.length,13);
+ const deny=await counts.check(batch,undefined,{},async()=>({body:"User-agent: *\nDisallow: /others/"}),at);
+ assert.equal(deny.policy.allow,false);
+ const hold=await counts.check(batch,state,{},async()=>({errorCode:"HTTP_403",accessHold:true}),at+2*hour);
+ assert.equal(Object.values(hold.stores).filter(r=>r.accessHold).length,1);
+});

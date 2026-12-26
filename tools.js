@@ -177,7 +177,7 @@
       });
       label.append(input);
       li.append(title,node("p",d.area+" · "+d.chain+"　"+d.place),
-        node("p",(d.scale||"規模未掲載")+" / "+(d.watched==="yes"?"新着チェック対象":"新着チェック対象外"),"hint"),links,label);
+        node("p",(d.scale||"規模未掲載")+" / "+(d.watched==="yes"?"新着チェック対象":d.watched==="count"?"新規掲載の件数を確認":"新着チェック対象外"),"hint"),links,label);
       ["営業日・時間を確認","売場・交通手段を確認","商品・支払い方法を確認"].forEach((text,i)=>{
         const check=node("label","","check"),box=document.createElement("input");
         box.type="checkbox";box.checked=s.checks[i];
