@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "5fd9c34434d7fe3938cfc1ddf1f33bdd8be0d89b1b306c8663fa5936ed785d22",
-  "privateSlot": 1,
-  "lastComparedAt": "2026-12-26T04:23:44.745Z",
+  "privateRef": "1ea335f21b2bfef2a8e57469fa90cdf534f4732784006016df4e4d064987f482",
+  "privateSlot": 2,
+  "lastComparedAt": "2026-12-26T04:38:37.686Z",
   "coverage": {
-    "checkedAt": "2026-12-26T04:23:14.809Z",
+    "checkedAt": "2026-12-26T04:38:05.137Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -19,6 +19,42 @@
   },
   "retentionHours": 8,
   "publicChecks": [
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "0c52a5dfdf17eef9988123bea9f5d48474f5e29213b4da8776d8190e2ab8264f"
+    },
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "f8b6046bb7965df1c3f9adac6b3ef3eca5430e71220262d4e870efad6b7becfd"
+    },
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "824304e7180ecc3d08cca04eeadcdafdb15b379b6491228ea50a41ff3d0f6c89"
+    },
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "819a4e05facc797d9f21f45971c6e723977f038ea6320625db00d22081c48a9c"
+    },
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "ffc63671854fd44e9bd647e8d3083e010856bae03ced4984ca84badad3d00a1b"
+    },
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "6be402edb151b2e772b70ae8f24c8694cbf96480669fdb5707ec58e3fbab612f"
+    },
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "3418f68ad9c8d266ac94b88b7dac05e207213fa9c65c357bf5490499bbe29520"
+    },
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "d584c6874a824472e97a7c1809804bdea984719de81783d693cb5d6e050090fa"
+    },
+    {
+      "detectedAt": "2026-12-26T04:38:05.137Z",
+      "hash": "4a68a1f9a32e31e31888a8ada6b7a301ecb9a72d7fb3ab7bacc098827ba1156e"
+    },
     {
       "detectedAt": "2026-12-26T03:38:04.740Z",
       "hash": "5c573a124f00798bd636bbf3a1b0ca288bd75717e103556cfcb1d25db87ddb30"
