@@ -27,6 +27,13 @@ const cityCatalog=production?readCityCatalog(root):null;
 if(production)fs.copyFileSync(path.join(root,"google9f147e00b9e052c3.html"),path.join(out,"google9f147e00b9e052c3.html"));
 const oldBase="https://noranamani.github.io/harima-gacha-navi/",base=production?"https://harima-gacha-navi.pages.dev/":oldBase;
 const cityDirs=fs.readdirSync(path.join(out,"city"),{withFileTypes:true}).filter(d=>d.isDirectory()&&fs.existsSync(path.join(out,"city",d.name,"index.html"))).map(d=>d.name);
+const countRows=production&&JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8")).publicationApproved===true?
+  require("./source-counts.cjs").sources([...cityCatalog.values()].flat()):[];
+const countNames=new Set(countRows.map(s=>s.name));
+if(countRows.length){
+ const code=fs.readFileSync(path.join(root,"listing-counts.js"),"utf8");
+ fs.writeFileSync(path.join(out,"listing-counts.js"),"window.HARIMA_COUNT_ROWS="+JSON.stringify(countRows)+";\n"+code);
+}
 const paths=["index.html","product-updates.html","guide.html","about.html","privacy.html",...cityDirs.map(d=>"city/"+d+"/index.html")];
 const urls=[];
 const view=production?require("./visitor-catalog.cjs").visitors(root):null;
@@ -43,7 +50,13 @@ for(const file of paths){
  html=html.replace(/<!-- legacy-migration-start -->[\s\S]*?<!-- legacy-migration-end -->/g,"");
  if(!/<link rel="canonical" href="[^"]+">/.test(html))throw Error("Missing canonical: "+file);
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
- if(production&&file.startsWith("city/"))html=regionalPage(html,cityCatalog);
+ if(production&&file.startsWith("city/"))html=regionalPage(html,cityCatalog,countNames);
+ if(countRows.length&&(["index.html","finder.html","product-updates.html"].includes(file)||file.startsWith("city/"))){
+  html=html.replace("</head>",'<script src="/listing-counts.js"></script></head>');
+  if(file==="index.html")html=html.replace("対応は現在、確認済みのバンダイ公式8店舗です。","商品名を表示する8店舗に加え、別の"+countRows.length+"店舗で新規掲載の候補を件数で表示します。");
+  if(file==="product-updates.html")html=html.replace("直近8時間の新着</h2>","直近8時間の新着（商品名）</h2>")
+    .replace('<section class="notice" id="recent-list">','<section class="notice" id="listing-summary"><h2>新規掲載の候補（件数のみ）</h2><p>別の'+countRows.length+'店舗で、公式一覧の先頭ページに初めて現れた商品リンクを8時間表示します。商品名は各店の公式一覧でご確認ください。</p><div id="listing-counts" aria-live="polite"></div></section><section class="notice" id="recent-list">');
+ }
  if(file==="product-updates.html"){
   const approved=JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8"));
   const directory=inventoryDirectory(cityCatalog||readCityCatalog(root),approved);

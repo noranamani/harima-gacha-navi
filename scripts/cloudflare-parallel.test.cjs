@@ -206,6 +206,7 @@ test("Production regional pages expose catalogue-based counts and editorial navi
  const {readCityCatalog,regionalPage}=require("./cloudflare-city-seo.cjs");
  const groups=readCityCatalog(root),out=path.join(root,"dist-cloudflare","city");
  const files=htmlFiles(out);
+ const counts=new Set(require("./source-counts.cjs").sources([...groups.values()].flat()).map(s=>s.name));
  assert.equal(files.length,groups.size);
  for(const f of files){
   const html=fs.readFileSync(f,"utf8");
@@ -216,7 +217,7 @@ test("Production regional pages expose catalogue-based counts and editorial navi
   assert.ok(html.includes('id="regional-check-title"'));
   assert.ok(html.includes('id="area-stores"'));
   assert.ok(html.includes("掲載店舗は"+rows.length+"件"));
-  assert.ok(html.includes("公式商品一覧へのリンクがある店舗は"+rows.filter(s=>s.inventory).length+"件"));
+  assert.ok(html.includes("公式商品一覧へのリンクがある店舗は"+rows.filter(s=>s.inventory||counts.has(s.name)).length+"件"));
   assert.ok(html.includes("公式Xへのリンクがある店舗は"+rows.filter(s=>s.x).length+"件"));
   assert.equal((html.match(/data-store-name=/g)||[]).length,rows.length);
   for(const u of ["../../product-updates.html","../../gacha-new-item-guide.html","../../gacha-area-guide.html"]){

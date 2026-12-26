@@ -100,8 +100,8 @@ test("full width, kana, product, area, X, favorite and chain filters can combine
   assert.equal(search({mode:"product",q:"ｶﾌﾟｾﾙ"}).length,1);
   assert.equal(search({mode:"product",q:"ABC 星"}).length,0);
   assert.equal(search({mode:"social"}).length,16);
-  assert.equal(search({mode:"directory"}).length,24);
-  assert.equal(search({mode:"monitored"}).length,8);
+  assert.equal(search({mode:"directory"}).length,23);
+  assert.equal(search({mode:"monitored"}).length,9);
   assert.equal(search({area:"28100"}).length,4);
   assert.equal(search({district:"西播磨"}).length,2);
   assert.equal(search({q:"<img src=x>"}).length,0);
@@ -109,7 +109,7 @@ test("full width, kana, product, area, X, favorite and chain filters can combine
 const sample={storeId:legacy[1].id,chain:"bandai",kind:"arrival",product:"試験商品",publishedAt:at(-500),
   detectedAt:at(-100),url:legacy[1].x+"/status/123",revision:1};
 const parse=r=>manual(r,storeMap,now);
-test("Hyogo pilot adds 11 directory records, not fresh products or patrols",()=>{
+test("Hyogo count-only shops remain outside named inventory collection",()=>{
   const part=split(shops).get("28"),all=finder.index(part);
   const areas=Object.values(part.areas);
   assert.equal(shops.length,43);
@@ -119,7 +119,7 @@ test("Hyogo pilot adds 11 directory records, not fresh products or patrols",()=>
   assert.equal(part.parents["28100"].name,"神戸市");
   assert.equal(finder.select(all,{area:"28100"}).length,7);
   assert.equal(finder.select(all,{area:"28110"}).length,1);
-  assert.equal(finder.select(all,{mode:"monitored"}).length,8);
+  assert.equal(finder.select(all,{mode:"monitored"}).length,20);
   assert.equal(finder.select(all,{mode:"social"}).length,26);
   assert.equal(finder.select(all,{mode:"catalog"}).length,20);
   assert.equal(shops.filter(s=>s.instagram).length,4);
@@ -137,7 +137,7 @@ test("Hyogo pilot adds 11 directory records, not fresh products or patrols",()=>
   }
   const west=storeMap.get("hg-0029");
   assert.ok(!west.inventory&&west.itemGuide.endsWith("/sc_nishikobe/item/")&&west.x);
-  assert.equal(finder.select(all,{mode:"monitored",q:"西神戸"}).length,0);
+  assert.equal(finder.select(all,{mode:"monitored",q:"西神戸"}).length,1);
   const ctx={window:{}};
   require("node:vm").runInNewContext(require("node:fs").readFileSync("stores.js","utf8"),ctx,{timeout:1000});
   const current=ctx.window.HARIMA_STORES;

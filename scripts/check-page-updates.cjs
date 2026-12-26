@@ -124,6 +124,14 @@ async function inspect(url, monitorContent, captureProducts, old, sample) {
     fs.writeFileSync(approvedPath,JSON.stringify(withCapture(next,now),null,2)+"\n");
     console.log("PRODUCT_CAPTURE: sampled "+productObservations.size+" approved stores, updated "+next.updated+", partial skipped "+next.skipped);
   }
-  fs.writeFileSync(file, JSON.stringify({schemaVersion: 1, lastCheckedAt: now, pages}, null, 2) + "\n");
+  // Isolate the optional count-only pass from product capture and the note feed.
+  let linkCounts=previous.linkCounts;
+  if(approved.publicationApproved===true){
+    try{
+      const counts=require("./source-counts.cjs");
+      linkCounts=await counts.check(counts.sources(stores),linkCounts,existing,(...args)=>{counters.requests++;return get(...args);},Date.now());
+    }catch(error){console.warn("LISTING_CHECK_SKIPPED",error.message);}
+  }else linkCounts=undefined;
+  fs.writeFileSync(file, JSON.stringify({schemaVersion: 1, lastCheckedAt: now, pages,linkCounts}, null, 2) + "\n");
   console.log("HTTP_SUMMARY",counters);
 })().catch(error => {console.error(error); process.exitCode = 1;});

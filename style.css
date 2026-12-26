@@ -57,3 +57,7 @@
 .store-action:hover{background:#173f73}
 .store-action:focus-visible,.store-toolbar input:focus-visible,#store-heading:focus-visible{outline:3px solid #944006;outline-offset:3px}
 .favorite-button{min-height:44px}
+
+.listing-status{padding:.7rem .9rem;border-radius:10px;background:#eef5fa;line-height:1.65;font-size:.92rem;color:#314967}
+.listing-status.listing-new{background:#fff3cf;color:#70400a;font-weight:bold}
+.listing-status a{display:inline-block;padding:.4rem 0;text-decoration:underline;color:#114f8d}

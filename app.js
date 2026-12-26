@@ -2,7 +2,7 @@
 const stores=window.HARIMA_STORES||[];
 let pageStatus={};
 let newGachasByStore=new Map();
-fetch("data/page-status.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{if(data?.pages&&typeof data.pages==="object"&&!Array.isArray(data.pages)){pageStatus=data.pages;render()}}).catch(()=>{});
+(window.HARIMA_COUNTS?.status||fetch("data/page-status.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null)).then(data=>{if(data?.pages&&typeof data.pages==="object"&&!Array.isArray(data.pages)){pageStatus=data.pages;render()}}).catch(()=>{});
 // The list of detected product links is intentionally separate from store
 // metadata, so a failed feed never hides existing store cards.
 fetch("data/product-links-history.json",{cache:"no-store"})
@@ -131,6 +131,7 @@ function cell(parent,tag,text,cls){
 function createCard(s){
   const article=document.createElement("article");
   article.className="card";
+  if(window.HARIMA_COUNTS)article.dataset.storeName=s.name;
   cell(article,"span",s.city,"city");
   cell(article,"h3",s.name);
   cell(article,"p",s.description);
@@ -165,6 +166,7 @@ function createCard(s){
       products=newGachasByStore;
       window.HARIMA_GACHA_CARDS?.attach(article,products.get(s.name)||[],document);
     }
+    window.HARIMA_COUNTS?.paint(article,s.name);
     sync?.();
   }};
 }

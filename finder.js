@@ -80,7 +80,7 @@
       }else reflect(fav,s);
     });
     head.append(el("span","city",a.name),fav);
-    const badge=s.inventory?"新着チェック対象":s.itemGuide?"公式一覧あり・自動検出なし":"店舗案内のみ";
+    const badge=s.inventory?"新着チェック対象":s.countCheck?"新着チェック対象（件数）":s.itemGuide?"公式一覧あり・自動検出なし":"店舗案内のみ";
     box.append(head,el("h3","",s.name),el("p","finder-address",s.address+(s.facility?"　"+s.facility:"")),
       el("p","finder-type",badge+(s.checked?" ・ "+s.checked+" 確認":"")));
     const links=el("div","links");
@@ -95,6 +95,7 @@
       links.append(link("公式Instagram",s.instagram,true));
     if(a.slug&&/^[a-z0-9-]+$/.test(a.slug))links.append(link("地域の店舗・地図","/city/"+a.slug+"/"));
     box.append(links);
+    if(s.countCheck)window.HARIMA_COUNTS?.paint(box,s.name,false);
     if(items.length)cards.attach(box,items,document);
     return box;
   }
@@ -102,7 +103,8 @@
     if(!part)return;
     const results=core.select(entries,{q:query.value,district:district.value,area:area.value,
       chain:chain.value,favorite:favorite.checked,mode},stars.has);
-    results.sort((a,b)=>(Date.parse(b.items[0]?.detectedAt)||0)-(Date.parse(a.items[0]?.detectedAt)||0)||
+    const latest=r=>Date.parse(r.items[0]?.detectedAt)||window.HARIMA_COUNTS?.get(r.store.name)?.latest||0;
+    results.sort((a,b)=>latest(b)-latest(a)||
       a.store.area.localeCompare(b.store.area)||a.store.id.localeCompare(b.store.id));
     const size=Math.min(limit,results.length);
     for(const c of found.querySelectorAll(".card"))cards.detach(c);
@@ -128,7 +130,7 @@
       items=cards.byStore(feed,now,watched);
       const proof=window.HARIMA_PRODUCT_EVIDENCE(feed,watched,now);
       if(proof.limited)info.textContent=proof.message.replace("下の公式一覧","店舗の公式一覧");
-      else info.replaceChildren("新着チェック "+watched.size+"店舗　",el("span","checked-time",proof.checkedLabel+"（日本時間）"));
+      else info.replaceChildren("商品名の新着チェック "+watched.size+"店舗　",el("span","checked-time",proof.checkedLabel+"（日本時間）"));
       info.dataset.state=proof.limited?"limited":"ok";
       if(proof.until>now)next=proof.until;
       for(const list of items.values())for(const i of list)next=Math.min(next,Date.parse(i.detectedAt)+8*3600000);
@@ -138,7 +140,7 @@
       info.dataset.state="limited";
     }
     if(Number.isFinite(next))expiry=setTimeout(update,Math.max(1,next-now+1));
-    entries=core.index(part,items);
+    entries=core.index(part,items,window.HARIMA_COUNTS?.get);
     render();
   }
   function change(){
@@ -162,7 +164,7 @@
       const catalog=await json("/catalog/"+code+".json");
       if(token!==generation)return;
       if(catalog.pref.id!==code)throw Error();
-      entries=core.index(catalog);
+      entries=core.index(catalog,new Map(),window.HARIMA_COUNTS?.get);
       part=catalog;
       stars.register(part.stores.map(core.key));
       const districts=[...new Set(Object.values(part.areas).map(a=>a.district))];
@@ -200,6 +202,7 @@
     const heading=found.children[start]?.querySelector("h3");
     if(heading){heading.tabIndex=-1;heading.focus();}
   });
+  document.addEventListener("harima:counts",update);
   document.addEventListener("harima:favorites-sync",render);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&part)update();});
   if(view==="favorites")favorite.checked=true;
