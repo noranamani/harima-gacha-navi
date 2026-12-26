@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T03:38:38.103Z",
+  "updatedAt": "2026-12-26T03:53:40.019Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -64,8 +64,8 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 7,
-      "addedCount": 6
+      "removedCount": 1,
+      "addedCount": 0
     }
   ]
 }
