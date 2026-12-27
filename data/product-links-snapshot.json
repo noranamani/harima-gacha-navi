@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T15:53:06.467Z",
+  "updatedAt": "2026-12-27T16:00:08.450Z",
   "stores": [
     {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
@@ -36,7 +36,7 @@
     }
   ],
   "coverage": {
-    "checkedAt": "2026-12-27T15:53:06.467Z",
+    "checkedAt": "2026-12-27T16:00:08.450Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -49,6 +49,6 @@
     ],
     "monitoredCount": 8
   },
-  "privateRef": "68ad586ab43670519fe3cb1362a909e11f780adda91477ed1c558c54138795ce",
-  "privateSlot": 0
+  "privateRef": "10b7e221335eb0b0d46363de9e4d6f5c46307745ebf1c486fb25c47447c859b7",
+  "privateSlot": 1
 }
