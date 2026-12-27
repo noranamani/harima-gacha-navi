@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T02:23:43.932Z",
+  "updatedAt": "2026-12-27T02:38:54.460Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -8,8 +8,8 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 2,
-      "addedCount": 0
+      "removedCount": 3,
+      "addedCount": 1
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -40,8 +40,8 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_taishi/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 3,
-      "addedCount": 0
+      "removedCount": 2,
+      "addedCount": 2
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
@@ -49,7 +49,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 10,
-      "addedCount": 0
+      "addedCount": 10
     },
     {
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
@@ -64,8 +64,8 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 3,
-      "addedCount": 0
+      "removedCount": 4,
+      "addedCount": 4
     }
   ]
 }
