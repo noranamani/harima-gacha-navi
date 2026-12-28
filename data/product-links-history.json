@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "f6ab51140937ae62b8f9bae1d1bef7911032cc0d0cba537b3534c077e576fac1",
-  "privateSlot": 1,
-  "lastComparedAt": "2026-12-28T06:23:41.382Z",
+  "privateRef": "d66530404e8ea3c7ad4e75fa8a19753bac761d62dffa8119b79a0341714f077a",
+  "privateSlot": 2,
+  "lastComparedAt": "2026-12-28T06:38:43.102Z",
   "coverage": {
-    "checkedAt": "2026-12-28T06:23:09.282Z",
+    "checkedAt": "2026-12-28T06:38:06.475Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -19,6 +19,42 @@
   },
   "retentionHours": 8,
   "publicChecks": [
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "a45c31bc736584c423eca6db766f2f3280551f569add8d42d45cfa4b32e52c0b"
+    },
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "879ad1cae786b5e6976174b8627775e200331d4d3d5c1b82ac87869f84628c0d"
+    },
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "d1eafb7458a052b0b15bff780c78799d7f3ddb2350eb0d27d3a8756dfd17bc87"
+    },
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "818576e096e427517252985bf081f204811e32ecc6ee6482f2e9fd2ea62f07a0"
+    },
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "0716b1d36342be9fede912effeaca240ee7227b5082a158caeeedd9b031f22f1"
+    },
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "a6c4448c2af3fdff54f9c95218cf17cadb11cfea41fbfc2b433e4de2f06ef7a4"
+    },
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "aea23ad7ff301a920e615eebe1a72319ea4725d15371f0e9c76a11d84ea394a3"
+    },
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "9c954705c9a84b2f4ab6cbe0b887110fcf0447da732cee1ba61262bc5a82f113"
+    },
+    {
+      "detectedAt": "2026-12-28T06:38:06.475Z",
+      "hash": "95084e784b2ce3041bde16d320aafd7991a78a9639d9ceb1400925b572f02419"
+    },
     {
       "detectedAt": "2026-12-28T05:38:09.246Z",
       "hash": "513696e55385219513d85050ccdcf055f55fb166a25374811d4590e2d338b04c"
