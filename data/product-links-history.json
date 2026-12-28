@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "6cf7a09f36bd0e969bd0ee5e9122d918802d688c01c0c7ea86f6cdfc8243f2e7",
-  "privateSlot": 0,
-  "lastComparedAt": "2026-12-28T05:24:02.333Z",
+  "privateRef": "487f5472b93fa73d3d89ba547805d26146b0b6947b642d5577c0303aef745a7a",
+  "privateSlot": 1,
+  "lastComparedAt": "2026-12-28T05:38:42.428Z",
   "coverage": {
-    "checkedAt": "2026-12-28T05:23:26.901Z",
+    "checkedAt": "2026-12-28T05:38:09.246Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -19,6 +19,50 @@
   },
   "retentionHours": 8,
   "publicChecks": [
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "513696e55385219513d85050ccdcf055f55fb166a25374811d4590e2d338b04c"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "f1b6cfcbe1e34f23fc631cd9b5b9fb56a310ba74aff20670a8dc1959caab84a7"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "b7775bba9cecd8d76fb500bbdc2ef61b821062083d73e329607601faefb35e7e"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "be81fd0d7120439b8b019552fefdab547bfee1bc26d00030faf597ee762aab51"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "5be4a812feda9ced381d05bda9754f95ef5e870ebd87d64d1f848091d3243c91"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "db86f2d22a6eba8c8a821442e901ea5cff3bd490927c7c6d934eae166cb8e4b8"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "4cf1d1a9fd0d87f120c660d6585568c77b5e1f628d699a093e9b39e0467e533a"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "273c7c097b85178516c45967836e90bf1ae455d167bddecfed3713317c68a172"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "c8ad7dcc1488a30d3d70d7a7e802af85b0b400a3b14e2bc7e0d11928585049a6"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "d9781cb001e0db8f2e0f7f8d779d1948e5f12bd19ad2d0f6f6577d3e51764bc7"
+    },
+    {
+      "detectedAt": "2026-12-28T05:38:09.246Z",
+      "hash": "82999b6a8c23654993c56960c0cf34a6f2917bc2f88ceed71f44b0afb6f4c372"
+    },
     {
       "detectedAt": "2026-12-28T04:38:07.776Z",
       "hash": "3d447fca279db5695cfb2d733fe8755acc03c0bab732e078818f43701a5a5853"
