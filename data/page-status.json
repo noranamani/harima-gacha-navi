@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastCheckedAt": "2026-12-29T16:23:06.166Z",
+  "lastCheckedAt": "2026-12-29T16:38:06.950Z",
   "pages": {
     "https://www.fantasy.co.jp/shoplist/page/42/": {
       "name": "TOYS SPOT PALO 高砂店",
@@ -103,8 +103,8 @@
       "publishedUpdate": null,
       "contentHash": "15a9728fcdb793442169e9943a10015691335e01c3e57c58689176c94bc3b5e4",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -120,12 +120,12 @@
         "publishedUpdate": "2026-12-30 01:03"
       },
       "publishedUpdate": "2026-12-30 01:03",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "723d15a8dd2b5114482a1f871dcc315000f329492b257af516781443b3a6d1ba"
+      "sampleHash": "75407ce6a3afa80ae86f161f25706d0a9a727097e5bb4d3ec18c450b4c1c815b"
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/": {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -137,12 +137,12 @@
         "publishedUpdate": "2026-12-30 01:03"
       },
       "publishedUpdate": "2026-12-30 01:03",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "ab98f323ddbc33dae60f98ab0bcc8cd3f6b807315d28e968e61f257d79314f3c"
+      "sampleHash": "5eb95101ffddc4f45dd002ca99b497e8c914c6081842b87822dce8922c099de5"
     },
     "https://toshin.jpn.com/shop/姫路駅前みゆき通り店/": {
       "name": "#C-pla 姫路みゆき通り店",
@@ -155,8 +155,8 @@
       "publishedUpdate": null,
       "contentHash": "0d065aee48aec93b3394e89da8fb70c3220c5932391834cbeb5ef7012f354468",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -172,12 +172,12 @@
         "publishedUpdate": "2026-12-30 01:03"
       },
       "publishedUpdate": "2026-12-30 01:03",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "2ffd6aebc812924a075b22b6fcca528d300466adb799edc081f24827f0fdcb77"
+      "sampleHash": "de1cabfb9fec4cc08e4881a839ed5ee9114a8b81b4a349123becdae8590f831b"
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/": {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
@@ -189,12 +189,12 @@
         "publishedUpdate": "2026-12-30 01:03"
       },
       "publishedUpdate": "2026-12-30 01:03",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "82101f049a3942ec093bcb2a2303b551d5a9a2e3a826f07c4a620e24202ac98c"
+      "sampleHash": "4614bb88df6117682813d8da295c8dd43905da67a99a91d0d64ec95ef98c0860"
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_taishi/item/": {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA太子店",
@@ -206,12 +206,12 @@
         "publishedUpdate": "2026-12-30 01:03"
       },
       "publishedUpdate": "2026-12-30 01:03",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "4c535c8ca15ea53a2d83a61ae48f746193c9ad14ef421359b1be791a9f8f631d"
+      "sampleHash": "6e97bc24b185119f61c07a2772008932076d97cf365cb5c6fa1471dff3f8ed25"
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/": {
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
@@ -223,12 +223,12 @@
         "publishedUpdate": "2026-12-30 01:03"
       },
       "publishedUpdate": "2026-12-30 01:03",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "ff71b3a3e87d17142b1dc71f5a3562e4e40723ebd88567fa6b9bba00a6c07314"
+      "sampleHash": "45d7d2f98c371cc32285993f628c35b62f484df7c796e39783d07429eadaca9b"
     },
     "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/": {
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
@@ -240,12 +240,12 @@
       },
       "publishedUpdate": "2026-12-30 01:03",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "6682ff464ba6e79d2aa4f683fd2fb7c1a8df0f2f8d86c037c022897cf91b6e90"
+      "sampleHash": "f0ea2a7a4b498520e498e0ae7d6f96eef57ee68ee79c91d5b51d112112d4841f"
     },
     "https://toshin.jpn.com/shop/姫路駅前みゆき通り2号店/": {
       "name": "#C-pla 姫路駅前みゆき通り2号店",
@@ -258,8 +258,8 @@
       "publishedUpdate": null,
       "contentHash": "27dbc66a90bf5ee6c07d9115d4a21548e2fbdbb5133ae8f6f896d4daa2a58d84",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -276,8 +276,8 @@
       "publishedUpdate": null,
       "contentHash": "c58360d9f9e531a9ccd26361e106e5e569fe98e6fe47094a96c10d49cc8edc33",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -294,8 +294,8 @@
       "publishedUpdate": null,
       "contentHash": "9a9ec0518eadb5ba22cc69f139fd3a5863a02e2a0a78a3bf01ea2f9ad0c81a7e",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -311,12 +311,12 @@
       },
       "publishedUpdate": "2026-12-30 01:03",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "708beac22e3a6baccb7848745f5767b3a7981bdb30d61a16ed937dae9a2a4826"
+      "sampleHash": "623ea2a27b406a4c958504af68a6168d4564a68bd06e95a2602d705f132e99c1"
     },
     "https://kakogawa.ario.jp/shop/3200000078/": {
       "name": "ガチャマンボウ アリオ加古川店",
@@ -330,8 +330,8 @@
       "contentHash": "3a73a20be98023c758a55eaf61d6b939a68c32ea01437be86e68b22b5f816f51",
       "status": "OBSERVED",
       "contentChangedAt": "2026-12-29T15:08:09.981Z",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
@@ -347,44 +347,44 @@
       "publishedUpdate": null,
       "contentHash": "fe637a4c5173e5f759571dcf5519f1f46ee2c5f213a8da4ee21c09c73aa483b4",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
     },
     "https://www.himeji-festa.com/shop/detail/34": {
       "name": "CAPSULEPOP mini 1号店",
-      "checkedAt": "2026-12-29T16:23:06.166Z",
+      "checkedAt": "2026-12-29T16:38:06.950Z",
       "metadata": {
         "etag": null,
         "lastModified": null,
         "publishedUpdate": null
       },
       "publishedUpdate": null,
-      "contentHash": "faa6c908948c3152d112f2fc7dff276cf0ba4615b0a9ac98e4ea917c074fd446",
+      "contentHash": "9b435fbf5a31a2e13002b02e44257bbd23c6b7a5607302b30d7bcf2fb0c572e1",
       "status": "OBSERVED",
-      "contentChangedAt": "2026-12-29T16:23:06.166Z",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "contentChangedAt": "2026-12-29T16:38:06.950Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
     },
     "https://himeji-festa.com/shop/detail/29": {
       "name": "CAPSULEPOP mini 2号店",
-      "checkedAt": "2026-12-29T16:23:06.166Z",
+      "checkedAt": "2026-12-29T16:38:06.950Z",
       "metadata": {
         "etag": null,
         "lastModified": null,
         "publishedUpdate": null
       },
       "publishedUpdate": null,
-      "contentHash": "6ba10bba011a98f695e715e3a205ee2487f8eebf9cc40fc92950c2f32cb2eecb",
+      "contentHash": "4d515d2f3db8d120e237ee55cace61f0bcab4a8caa993b4663d01a85512ef067",
       "status": "OBSERVED",
-      "contentChangedAt": "2026-12-29T16:23:06.166Z",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "contentChangedAt": "2026-12-29T16:38:06.950Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
@@ -419,8 +419,8 @@
       "publishedUpdate": null,
       "contentHash": "c3d52cb7e68f8660975c27e7f1e60acba19c10c2341678a374a6a8c82d6d2369",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -428,8 +428,8 @@
     },
     "https://www.gigo.co.jp/shops/a-himeji": {
       "name": "GiGOイオンモール姫路リバーシティー",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -455,34 +455,34 @@
       "publishedUpdate": null,
       "contentHash": "3b2ef63c882cec946d87612b8e734115ff8ddc2af4ccfee9bc1b1e53297300f4",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/sc_nishikobe/": {
       "name": "ガシャポンバンダイオフィシャルショップ イズミヤSC西神戸店",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "checkedAt": "2026-12-29T16:08:07.972Z",
+      "checkedAt": "2026-12-29T16:38:06.950Z",
       "metadata": {
         "etag": null,
         "lastModified": null,
         "publishedUpdate": "2026-12-30 01:03"
       },
       "publishedUpdate": "2026-12-30 01:03",
-      "contentHash": "742eb9b77e58a6fa4c3872915a3233bcbe60f490ad47a06f9b8c0fa6471b6dce",
+      "contentHash": "904f5f55be3ae2e76938c4cd2097c8094a859a8ab3a36404d7b9004bea0f20f2",
       "status": "OBSERVED",
-      "contentChangedAt": "2026-12-29T16:08:07.972Z"
+      "contentChangedAt": "2026-12-29T16:38:06.950Z"
     },
     "https://ekisoare.jp/shop/": {
       "name": "ドリームカプセル エキソアレ西神中央",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -498,14 +498,14 @@
     },
     "https://gashacoco.jp/shop-list/3218": {
       "name": "gashacoco ビッグエコー西神中央プレンティ",
-      "lastAttemptAt": "2026-12-29T16:23:06.166Z",
-      "lastSuccessAt": "2026-12-29T16:23:06.166Z",
+      "lastAttemptAt": "2026-12-29T16:38:06.950Z",
+      "lastSuccessAt": "2026-12-29T16:38:06.950Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "checkedAt": "2026-12-29T16:23:06.166Z",
+      "checkedAt": "2026-12-29T16:38:06.950Z",
       "metadata": {
-        "etag": "W/\"faafa3fd6276870963d6b88f3d74d2b9\"",
+        "etag": "W/\"dee0e1f548033cc156c549587b8bd5b2\"",
         "lastModified": null,
         "publishedUpdate": null
       },
@@ -1057,18 +1057,8 @@
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/itami/item/": {
         "start": 1798287829358,
         "size": 20,
-        "success": 1798557831797,
+        "success": 1798562317326,
         "events": [
-          {
-            "at": 1798532621091,
-            "count": 4,
-            "ids": [
-              "ed49cbb46d0d42ca74e402ad",
-              "71c6eb8cc929507a7eda40ea",
-              "bdd4b47dd919065aae7119e3",
-              "bcf8bbd902fdb3bec9ccd3cf"
-            ]
-          },
           {
             "at": 1798537122039,
             "count": 1,
@@ -1128,18 +1118,18 @@
           "77daac3a3a86203104c684a4"
         ],
         "name": "ガシャポンバンダイオフィシャルショップTSUTAYA阪急伊丹駅前店",
-        "attempt": 1798557831797,
+        "attempt": 1798562317326,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T15:23:51.797Z",
+        "lastSuccessAt": "2026-12-29T16:38:37.326Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/capsule-toy-store/store/b_sakase/item/": {
         "start": 1798287829358,
         "size": 20,
-        "success": 1798557831797,
+        "success": 1798562317326,
         "events": [
           {
             "at": 1798537122039,
@@ -1180,26 +1170,19 @@
           "a006ed38509bf80bde765f4c"
         ],
         "name": "本屋さんのガシャポンのデパート文教堂逆瀬川店",
-        "attempt": 1798557831797,
+        "attempt": 1798562317326,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T15:23:51.797Z",
+        "lastSuccessAt": "2026-12-29T16:38:37.326Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_sanda/item/": {
         "start": 1798287829358,
         "size": 20,
-        "success": 1798557831797,
+        "success": 1798562317326,
         "events": [
-          {
-            "at": 1798532621091,
-            "count": 1,
-            "ids": [
-              "829ca448975fa79c0a01a3f8"
-            ]
-          },
           {
             "at": 1798537122039,
             "count": 2,
@@ -1307,12 +1290,12 @@
           "fdb6c446cc8af1755a978c2f"
         ],
         "name": "ガシャポンバンダイオフィシャルショップ未来屋書店三田ウッディタウン店",
-        "attempt": 1798557831797,
+        "attempt": 1798562317326,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T15:23:51.797Z",
+        "lastSuccessAt": "2026-12-29T16:38:37.326Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kasai/item/": {
@@ -1642,7 +1625,7 @@
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/umeda/item/": {
         "start": 1798520018231,
         "size": 20,
-        "success": 1798557831797,
+        "success": 1798562317326,
         "events": [],
         "seen": [
           "d999980d0c2cc3a3d9ca454c",
@@ -1677,18 +1660,18 @@
           "4a949565c87170c2a65352e9"
         ],
         "name": "ガシャポンバンダイオフィシャルショップ梅田店",
-        "attempt": 1798557831797,
+        "attempt": 1798562317326,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T15:23:51.797Z",
+        "lastSuccessAt": "2026-12-29T16:38:37.326Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/nipponbashi/item/": {
         "start": 1798520018231,
         "size": 20,
-        "success": 1798557831797,
+        "success": 1798562317326,
         "events": [],
         "seen": [
           "575e3645c16a76599b807b5c",
@@ -1731,12 +1714,12 @@
           "f8e5313f3616d36e475bebcb"
         ],
         "name": "ガシャポンバンダイオフィシャルショップ大阪日本橋店",
-        "attempt": 1798557831797,
+        "attempt": 1798562317326,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T15:23:51.797Z",
+        "lastSuccessAt": "2026-12-29T16:38:37.326Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/capsule-toy-store/store/sakai/item/": {
@@ -2058,7 +2041,7 @@
   },
   "trends": {
     "version": 1,
-    "through": 1798561417402,
+    "through": 1798562317326,
     "rows": {
       "hg-0002": {
         "124866": [
@@ -2206,7 +2189,7 @@
           0
         ],
         "124902": [
-          6,
+          7,
           0
         ]
       },
@@ -2356,7 +2339,7 @@
           0
         ],
         "124902": [
-          6,
+          7,
           0
         ]
       },
@@ -2506,7 +2489,7 @@
           2
         ],
         "124902": [
-          6,
+          7,
           0
         ]
       },
@@ -2656,7 +2639,7 @@
           0
         ],
         "124902": [
-          6,
+          7,
           0
         ]
       },
@@ -2806,7 +2789,7 @@
           0
         ],
         "124902": [
-          6,
+          7,
           0
         ]
       },
@@ -2956,7 +2939,7 @@
           0
         ],
         "124902": [
-          6,
+          7,
           0
         ]
       },
@@ -3106,7 +3089,7 @@
           0
         ],
         "124902": [
-          6,
+          7,
           0
         ]
       },
@@ -3256,7 +3239,7 @@
           0
         ],
         "124902": [
-          6,
+          7,
           0
         ]
       },
@@ -3662,7 +3645,7 @@
           0
         ],
         "124902": [
-          1,
+          2,
           0
         ]
       },
@@ -3720,7 +3703,7 @@
           0
         ],
         "124902": [
-          1,
+          2,
           0
         ]
       },
@@ -3778,7 +3761,7 @@
           5
         ],
         "124902": [
-          1,
+          2,
           0
         ]
       },
