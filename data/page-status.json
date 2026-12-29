@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastCheckedAt": "2026-12-29T11:08:08.605Z",
+  "lastCheckedAt": "2026-12-29T11:23:07.869Z",
   "pages": {
     "https://www.fantasy.co.jp/shoplist/page/42/": {
       "name": "TOYS SPOT PALO 高砂店",
@@ -103,8 +103,8 @@
       "publishedUpdate": null,
       "contentHash": "15a9728fcdb793442169e9943a10015691335e01c3e57c58689176c94bc3b5e4",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -120,12 +120,12 @@
         "publishedUpdate": "2026-12-29 20:03"
       },
       "publishedUpdate": "2026-12-29 20:03",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "27696cfa08bbcc342bb27082251c871faf05ea097dc63972990e84647667f23a"
+      "sampleHash": "69ec555994c68020aadae4fabb66b9c292b5fc3fad7d174a5695fe97c6a5bd19"
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/": {
       "name": "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -137,12 +137,12 @@
         "publishedUpdate": "2026-12-29 20:03"
       },
       "publishedUpdate": "2026-12-29 20:03",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "4bb6b685686f1041f9a6c8e6a04abbec3b6ae302f6aac60a5b15b5aa30851bbc"
+      "sampleHash": "069cc758025a70705cc56bd860c08def4db44df1222da8f6ca1995df7a611dfb"
     },
     "https://toshin.jpn.com/shop/姫路駅前みゆき通り店/": {
       "name": "#C-pla 姫路みゆき通り店",
@@ -155,8 +155,8 @@
       "publishedUpdate": null,
       "contentHash": "0d065aee48aec93b3394e89da8fb70c3220c5932391834cbeb5ef7012f354468",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -172,12 +172,12 @@
         "publishedUpdate": "2026-12-29 20:03"
       },
       "publishedUpdate": "2026-12-29 20:03",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "70649e3ee489d5334dfa652daef9d35775a8ddecc1a213e527969c295afe0787"
+      "sampleHash": "7b447412eb2e61e31b752beb14235faf6e0162d9ef8b2b54ca4ce2b4fc60d3f9"
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/": {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路飾磨店",
@@ -189,12 +189,12 @@
         "publishedUpdate": "2026-12-29 20:03"
       },
       "publishedUpdate": "2026-12-29 20:03",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "fee4547ed7289aca64772b615728950698401feae98ff1e262635ad038e28367"
+      "sampleHash": "c1b513a33ac69ae805a1121c7066fec5f4cd40067eea14975384d89154598164"
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_taishi/item/": {
       "name": "ガシャポンバンダイオフィシャルショップ TSUTAYA太子店",
@@ -206,12 +206,12 @@
         "publishedUpdate": "2026-12-29 20:03"
       },
       "publishedUpdate": "2026-12-29 20:03",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "a5607c99bf00f935229c177994762f3b8a4d755934ff4153738d5af668417eb5"
+      "sampleHash": "54f101f95b0ec37c5b0d496bec17d20607a8d2d6644362a24a375ba5bc136ef7"
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/": {
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
@@ -223,12 +223,12 @@
         "publishedUpdate": "2026-12-29 20:03"
       },
       "publishedUpdate": "2026-12-29 20:03",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "6254818e830c09c8e5d771bbd9ce3740a7fe1d43bd4dacbb4a9542cd6fcb8e8c"
+      "sampleHash": "ee01b8d5eb13b1aeda198f7362de2605caea2dc3f282c3a738bb36fae1d8c998"
     },
     "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/": {
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
@@ -240,8 +240,8 @@
       },
       "publishedUpdate": "2026-12-29 20:03",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -258,8 +258,8 @@
       "publishedUpdate": null,
       "contentHash": "27dbc66a90bf5ee6c07d9115d4a21548e2fbdbb5133ae8f6f896d4daa2a58d84",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -276,8 +276,8 @@
       "publishedUpdate": null,
       "contentHash": "c58360d9f9e531a9ccd26361e106e5e569fe98e6fe47094a96c10d49cc8edc33",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -294,8 +294,8 @@
       "publishedUpdate": null,
       "contentHash": "9a9ec0518eadb5ba22cc69f139fd3a5863a02e2a0a78a3bf01ea2f9ad0c81a7e",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -311,12 +311,12 @@
       },
       "publishedUpdate": "2026-12-29 20:03",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "sampleHash": "14ab41d4f5a01b9e8859a55129f9edd6b30e140adb24568b1837e0b40484ab11"
+      "sampleHash": "ab8e1ab8257946cf8e5615f475dfea96ac0d6691a0f6f49b655b5d045ab6ab38"
     },
     "https://kakogawa.ario.jp/shop/3200000078/": {
       "name": "ガチャマンボウ アリオ加古川店",
@@ -330,8 +330,8 @@
       "contentHash": "4f829453fc5829443d3642673275b6fd8245e2826218374b4ac1e994f457f4ab",
       "status": "OBSERVED",
       "contentChangedAt": "2026-12-28T15:08:11.245Z",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
@@ -347,44 +347,44 @@
       "publishedUpdate": null,
       "contentHash": "fe637a4c5173e5f759571dcf5519f1f46ee2c5f213a8da4ee21c09c73aa483b4",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
     },
     "https://www.himeji-festa.com/shop/detail/34": {
       "name": "CAPSULEPOP mini 1号店",
-      "checkedAt": "2026-12-29T11:08:08.605Z",
+      "checkedAt": "2026-12-29T11:23:07.869Z",
       "metadata": {
         "etag": null,
         "lastModified": null,
         "publishedUpdate": null
       },
       "publishedUpdate": null,
-      "contentHash": "fa355436bd035ebd6a25de099992a855a7c379c270d08d7c436e94a2bca815fe",
+      "contentHash": "1c0531676078e82c1ca96ee80403d482632bb6ff55f95f7526646ba57e4479a2",
       "status": "OBSERVED",
-      "contentChangedAt": "2026-12-29T11:08:08.605Z",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "contentChangedAt": "2026-12-29T11:23:07.869Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
     },
     "https://himeji-festa.com/shop/detail/29": {
       "name": "CAPSULEPOP mini 2号店",
-      "checkedAt": "2026-12-29T11:08:08.605Z",
+      "checkedAt": "2026-12-29T11:23:07.869Z",
       "metadata": {
         "etag": null,
         "lastModified": null,
         "publishedUpdate": null
       },
       "publishedUpdate": null,
-      "contentHash": "767eb4dc2c54f6e92e8c7f05f8bba0bf6912241cd1000e1adca8954dac6195fc",
+      "contentHash": "9c529fb9b119f82bf9ea626e0e9a463b515cb79efb087d9c35dc09685579a6c1",
       "status": "OBSERVED",
-      "contentChangedAt": "2026-12-29T11:08:08.605Z",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "contentChangedAt": "2026-12-29T11:23:07.869Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
@@ -401,8 +401,8 @@
       "contentHash": "8093751aa6604c3be8e1be19467f59410d28a66d6f6b2447435d6754a5d1fc72",
       "status": "OBSERVED",
       "contentChangedAt": "2026-10-22T05:29:34.124Z",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
@@ -418,8 +418,8 @@
       "publishedUpdate": null,
       "contentHash": "c3d52cb7e68f8660975c27e7f1e60acba19c10c2341678a374a6a8c82d6d2369",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -427,8 +427,8 @@
     },
     "https://www.gigo.co.jp/shops/a-himeji": {
       "name": "GiGOイオンモール姫路リバーシティー",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -454,34 +454,34 @@
       "publishedUpdate": null,
       "contentHash": "3b2ef63c882cec946d87612b8e734115ff8ddc2af4ccfee9bc1b1e53297300f4",
       "status": "OBSERVED",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null
     },
     "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/sc_nishikobe/": {
       "name": "ガシャポンバンダイオフィシャルショップ イズミヤSC西神戸店",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "checkedAt": "2026-12-29T11:08:08.605Z",
+      "checkedAt": "2026-12-29T11:23:07.869Z",
       "metadata": {
         "etag": null,
         "lastModified": null,
         "publishedUpdate": "2026-12-29 20:03"
       },
       "publishedUpdate": "2026-12-29 20:03",
-      "contentHash": "2539f231a643b07db1c85cfb441058506c53b6b384d21063e7ccdeab706d6f0f",
+      "contentHash": "33430a7f413fc63ef76d63411f78e59f171b8f53134c07ba9616eb92b203336a",
       "status": "OBSERVED",
-      "contentChangedAt": "2026-12-29T11:08:08.605Z"
+      "contentChangedAt": "2026-12-29T11:23:07.869Z"
     },
     "https://ekisoare.jp/shop/": {
       "name": "ドリームカプセル エキソアレ西神中央",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
@@ -497,14 +497,14 @@
     },
     "https://gashacoco.jp/shop-list/3218": {
       "name": "gashacoco ビッグエコー西神中央プレンティ",
-      "lastAttemptAt": "2026-12-29T11:08:08.605Z",
-      "lastSuccessAt": "2026-12-29T11:08:08.605Z",
+      "lastAttemptAt": "2026-12-29T11:23:07.869Z",
+      "lastSuccessAt": "2026-12-29T11:23:07.869Z",
       "firstUnavailableAt": null,
       "consecutiveUnavailable": 0,
       "lastErrorCode": null,
-      "checkedAt": "2026-12-29T11:08:08.605Z",
+      "checkedAt": "2026-12-29T11:23:07.869Z",
       "metadata": {
-        "etag": "W/\"db97a96757c85cd829b72d225b935206\"",
+        "etag": "W/\"bb54cf0bf73364ac1b3b432138d814da\"",
         "lastModified": null,
         "publishedUpdate": null
       },
@@ -522,7 +522,7 @@
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/sc_nishikobe/item/": {
         "start": 1798286014601,
         "size": 20,
-        "success": 1798538433633,
+        "success": 1798543422285,
         "events": [
           {
             "at": 1798516424203,
@@ -624,18 +624,18 @@
           "b1dce95a1b2965c664b226a2"
         ],
         "name": "ガシャポンバンダイオフィシャルショップ イズミヤSC西神戸店",
-        "attempt": 1798538433633,
+        "attempt": 1798543422285,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T10:00:33.633Z",
+        "lastSuccessAt": "2026-12-29T11:23:42.285Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/oscinemas/item/": {
         "start": 1798286014601,
         "size": 20,
-        "success": 1798538433633,
+        "success": 1798543422285,
         "events": [
           {
             "at": 1798529917494,
@@ -697,18 +697,18 @@
           "30583d95fa23135ba020925f"
         ],
         "name": "ガシャポンバンダイオフィシャルショップOSシネマズ神戸ハーバーランド店",
-        "attempt": 1798538433633,
+        "attempt": 1798543422285,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T10:00:33.633Z",
+        "lastSuccessAt": "2026-12-29T11:23:42.285Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_jamesyama/item/": {
         "start": 1798286014601,
         "size": 20,
-        "success": 1798538433633,
+        "success": 1798543422285,
         "events": [
           {
             "at": 1798529917494,
@@ -726,6 +726,17 @@
             "ids": [
               "474e6284bab348495d321e41",
               "b461ab16806b8eabb6590df7"
+            ]
+          },
+          {
+            "at": 1798543422285,
+            "count": 5,
+            "ids": [
+              "63714949695561ccc600a3bd",
+              "9019aed07f9c57dba79876f3",
+              "8663b2f927277798ffcd739d",
+              "606bdb7d3487c291e115bb04",
+              "4707f8918ab69326ce00349a"
             ]
           }
         ],
@@ -791,15 +802,20 @@
           "1db192d4831971605325e67d",
           "c438927c1350cf42b17bd7fc",
           "474e6284bab348495d321e41",
-          "b461ab16806b8eabb6590df7"
+          "b461ab16806b8eabb6590df7",
+          "63714949695561ccc600a3bd",
+          "9019aed07f9c57dba79876f3",
+          "8663b2f927277798ffcd739d",
+          "606bdb7d3487c291e115bb04",
+          "4707f8918ab69326ce00349a"
         ],
         "name": "ガシャポンバンダイオフィシャルショップ未来屋書店ジェームス山店",
-        "attempt": 1798538433633,
+        "attempt": 1798543422285,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T10:00:33.633Z",
+        "lastSuccessAt": "2026-12-29T11:23:42.285Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/ougo_pa/item/": {
@@ -1802,7 +1818,7 @@
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/tb_neyagawa/item/": {
         "start": 1798521820780,
         "size": 20,
-        "success": 1798538920651,
+        "success": 1798543422285,
         "events": [],
         "seen": [
           "3b781b448a194ecaf486a388",
@@ -1837,21 +1853,23 @@
           "96d9c8b3ee5f6812f286bc8a",
           "ba454831978e2c3d86198407",
           "93d7e3ce700c4930d9108d33",
-          "52b1c96d7c561bc7ea84e47f"
+          "52b1c96d7c561bc7ea84e47f",
+          "23ecf9fdf94ad27357906539",
+          "5817bc4525947b89942c5df5"
         ],
         "name": "ガシャポンバンダイオフィシャルショップTSUTAYABOOKSTOREビバモール寝屋川店",
-        "attempt": 1798538920651,
+        "attempt": 1798543422285,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T10:08:40.651Z",
+        "lastSuccessAt": "2026-12-29T11:23:42.285Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/kyoto/item/": {
         "start": 1798521820780,
         "size": 20,
-        "success": 1798538920651,
+        "success": 1798543422285,
         "events": [],
         "seen": [
           "d31ef55a6b7699a6f7e5039c",
@@ -1878,12 +1896,12 @@
           "1d4c04510e1d57821d30c4aa"
         ],
         "name": "ガシャポンバンダイオフィシャルショップイオンモールKYOTO店",
-        "attempt": 1798538920651,
+        "attempt": 1798543422285,
         "metadata": {
           "etag": null,
           "lastModified": null
         },
-        "lastSuccessAt": "2026-12-29T10:08:40.651Z",
+        "lastSuccessAt": "2026-12-29T11:23:42.285Z",
         "status": "OBSERVED"
       },
       "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/katsuragawa/item/": {
@@ -1978,6 +1996,2004 @@
         "lastSuccessAt": "2026-12-29T10:23:40.574Z",
         "status": "OBSERVED"
       }
+    }
+  },
+  "trends": {
+    "version": 1,
+    "through": 1798543422285,
+    "rows": {
+      "hg-0002": {
+        "124860": [
+          17,
+          0
+        ],
+        "124861": [
+          16,
+          0
+        ],
+        "124862": [
+          16,
+          0
+        ],
+        "124863": [
+          16,
+          4
+        ],
+        "124864": [
+          17,
+          14
+        ],
+        "124865": [
+          16,
+          0
+        ],
+        "124866": [
+          17,
+          0
+        ],
+        "124867": [
+          17,
+          0
+        ],
+        "124868": [
+          16,
+          0
+        ],
+        "124869": [
+          17,
+          10
+        ],
+        "124870": [
+          16,
+          0
+        ],
+        "124871": [
+          16,
+          0
+        ],
+        "124872": [
+          17,
+          0
+        ],
+        "124873": [
+          17,
+          0
+        ],
+        "124874": [
+          18,
+          0
+        ],
+        "124875": [
+          17,
+          0
+        ],
+        "124876": [
+          17,
+          10
+        ],
+        "124877": [
+          16,
+          0
+        ],
+        "124878": [
+          17,
+          0
+        ],
+        "124879": [
+          17,
+          0
+        ],
+        "124880": [
+          16,
+          0
+        ],
+        "124881": [
+          17,
+          0
+        ],
+        "124882": [
+          16,
+          14
+        ],
+        "124883": [
+          15,
+          0
+        ],
+        "124884": [
+          18,
+          0
+        ],
+        "124885": [
+          19,
+          0
+        ],
+        "124886": [
+          17,
+          1
+        ],
+        "124887": [
+          16,
+          0
+        ],
+        "124888": [
+          17,
+          0
+        ],
+        "124889": [
+          16,
+          0
+        ],
+        "124890": [
+          16,
+          0
+        ],
+        "124891": [
+          17,
+          0
+        ],
+        "124892": [
+          18,
+          0
+        ],
+        "124893": [
+          16,
+          0
+        ],
+        "124894": [
+          17,
+          0
+        ],
+        "124895": [
+          16,
+          0
+        ],
+        "124896": [
+          17,
+          0
+        ],
+        "124897": [
+          16,
+          0
+        ],
+        "124898": [
+          16,
+          0
+        ],
+        "124899": [
+          16,
+          0
+        ],
+        "124900": [
+          18,
+          9
+        ],
+        "124901": [
+          2,
+          0
+        ]
+      },
+      "hg-0004": {
+        "124860": [
+          17,
+          0
+        ],
+        "124861": [
+          16,
+          0
+        ],
+        "124862": [
+          16,
+          0
+        ],
+        "124863": [
+          16,
+          13
+        ],
+        "124864": [
+          17,
+          7
+        ],
+        "124865": [
+          16,
+          0
+        ],
+        "124866": [
+          17,
+          0
+        ],
+        "124867": [
+          17,
+          0
+        ],
+        "124868": [
+          16,
+          0
+        ],
+        "124869": [
+          17,
+          4
+        ],
+        "124870": [
+          16,
+          1
+        ],
+        "124871": [
+          16,
+          0
+        ],
+        "124872": [
+          17,
+          0
+        ],
+        "124873": [
+          17,
+          0
+        ],
+        "124874": [
+          18,
+          0
+        ],
+        "124875": [
+          17,
+          0
+        ],
+        "124876": [
+          17,
+          0
+        ],
+        "124877": [
+          16,
+          0
+        ],
+        "124878": [
+          17,
+          0
+        ],
+        "124879": [
+          18,
+          0
+        ],
+        "124880": [
+          16,
+          0
+        ],
+        "124881": [
+          17,
+          3
+        ],
+        "124882": [
+          16,
+          8
+        ],
+        "124883": [
+          15,
+          0
+        ],
+        "124884": [
+          18,
+          0
+        ],
+        "124885": [
+          19,
+          0
+        ],
+        "124886": [
+          17,
+          0
+        ],
+        "124887": [
+          16,
+          1
+        ],
+        "124888": [
+          17,
+          0
+        ],
+        "124889": [
+          16,
+          0
+        ],
+        "124890": [
+          16,
+          0
+        ],
+        "124891": [
+          17,
+          0
+        ],
+        "124892": [
+          18,
+          0
+        ],
+        "124893": [
+          16,
+          8
+        ],
+        "124894": [
+          17,
+          0
+        ],
+        "124895": [
+          16,
+          0
+        ],
+        "124896": [
+          17,
+          0
+        ],
+        "124897": [
+          16,
+          0
+        ],
+        "124898": [
+          16,
+          0
+        ],
+        "124899": [
+          16,
+          4
+        ],
+        "124900": [
+          18,
+          0
+        ],
+        "124901": [
+          2,
+          0
+        ]
+      },
+      "hg-0007": {
+        "124860": [
+          17,
+          0
+        ],
+        "124861": [
+          16,
+          0
+        ],
+        "124862": [
+          16,
+          0
+        ],
+        "124863": [
+          16,
+          7
+        ],
+        "124864": [
+          17,
+          2
+        ],
+        "124865": [
+          16,
+          5
+        ],
+        "124866": [
+          17,
+          1
+        ],
+        "124867": [
+          17,
+          0
+        ],
+        "124868": [
+          16,
+          0
+        ],
+        "124869": [
+          17,
+          11
+        ],
+        "124870": [
+          16,
+          3
+        ],
+        "124871": [
+          16,
+          1
+        ],
+        "124872": [
+          17,
+          0
+        ],
+        "124873": [
+          17,
+          0
+        ],
+        "124874": [
+          18,
+          0
+        ],
+        "124875": [
+          17,
+          9
+        ],
+        "124876": [
+          17,
+          2
+        ],
+        "124877": [
+          16,
+          0
+        ],
+        "124878": [
+          17,
+          0
+        ],
+        "124879": [
+          18,
+          0
+        ],
+        "124880": [
+          16,
+          0
+        ],
+        "124881": [
+          17,
+          1
+        ],
+        "124882": [
+          16,
+          3
+        ],
+        "124883": [
+          15,
+          1
+        ],
+        "124884": [
+          18,
+          0
+        ],
+        "124885": [
+          19,
+          0
+        ],
+        "124886": [
+          17,
+          0
+        ],
+        "124887": [
+          16,
+          3
+        ],
+        "124888": [
+          17,
+          5
+        ],
+        "124889": [
+          16,
+          0
+        ],
+        "124890": [
+          16,
+          0
+        ],
+        "124891": [
+          17,
+          0
+        ],
+        "124892": [
+          18,
+          0
+        ],
+        "124893": [
+          16,
+          0
+        ],
+        "124894": [
+          17,
+          0
+        ],
+        "124895": [
+          16,
+          0
+        ],
+        "124896": [
+          17,
+          0
+        ],
+        "124897": [
+          16,
+          0
+        ],
+        "124898": [
+          16,
+          0
+        ],
+        "124899": [
+          16,
+          17
+        ],
+        "124900": [
+          18,
+          11
+        ],
+        "124901": [
+          2,
+          0
+        ]
+      },
+      "hg-0008": {
+        "124860": [
+          17,
+          0
+        ],
+        "124861": [
+          16,
+          0
+        ],
+        "124862": [
+          16,
+          0
+        ],
+        "124863": [
+          16,
+          12
+        ],
+        "124864": [
+          17,
+          6
+        ],
+        "124865": [
+          16,
+          0
+        ],
+        "124866": [
+          17,
+          0
+        ],
+        "124867": [
+          17,
+          0
+        ],
+        "124868": [
+          16,
+          0
+        ],
+        "124869": [
+          17,
+          7
+        ],
+        "124870": [
+          16,
+          4
+        ],
+        "124871": [
+          16,
+          0
+        ],
+        "124872": [
+          17,
+          0
+        ],
+        "124873": [
+          17,
+          0
+        ],
+        "124874": [
+          18,
+          0
+        ],
+        "124875": [
+          17,
+          9
+        ],
+        "124876": [
+          17,
+          0
+        ],
+        "124877": [
+          16,
+          1
+        ],
+        "124878": [
+          17,
+          0
+        ],
+        "124879": [
+          18,
+          0
+        ],
+        "124880": [
+          16,
+          0
+        ],
+        "124881": [
+          17,
+          10
+        ],
+        "124882": [
+          16,
+          0
+        ],
+        "124883": [
+          15,
+          0
+        ],
+        "124884": [
+          18,
+          0
+        ],
+        "124885": [
+          19,
+          0
+        ],
+        "124886": [
+          17,
+          0
+        ],
+        "124887": [
+          16,
+          0
+        ],
+        "124888": [
+          17,
+          0
+        ],
+        "124889": [
+          16,
+          0
+        ],
+        "124890": [
+          16,
+          0
+        ],
+        "124891": [
+          17,
+          0
+        ],
+        "124892": [
+          18,
+          0
+        ],
+        "124893": [
+          16,
+          0
+        ],
+        "124894": [
+          17,
+          0
+        ],
+        "124895": [
+          16,
+          0
+        ],
+        "124896": [
+          17,
+          0
+        ],
+        "124897": [
+          16,
+          0
+        ],
+        "124898": [
+          16,
+          0
+        ],
+        "124899": [
+          16,
+          13
+        ],
+        "124900": [
+          18,
+          15
+        ],
+        "124901": [
+          2,
+          0
+        ]
+      },
+      "hg-0009": {
+        "124860": [
+          17,
+          0
+        ],
+        "124861": [
+          16,
+          0
+        ],
+        "124862": [
+          16,
+          2
+        ],
+        "124863": [
+          16,
+          0
+        ],
+        "124864": [
+          17,
+          0
+        ],
+        "124865": [
+          16,
+          0
+        ],
+        "124866": [
+          17,
+          0
+        ],
+        "124867": [
+          17,
+          0
+        ],
+        "124868": [
+          16,
+          8
+        ],
+        "124869": [
+          17,
+          7
+        ],
+        "124870": [
+          16,
+          3
+        ],
+        "124871": [
+          16,
+          0
+        ],
+        "124872": [
+          17,
+          0
+        ],
+        "124873": [
+          17,
+          0
+        ],
+        "124874": [
+          18,
+          11
+        ],
+        "124875": [
+          17,
+          10
+        ],
+        "124876": [
+          17,
+          0
+        ],
+        "124877": [
+          16,
+          0
+        ],
+        "124878": [
+          17,
+          0
+        ],
+        "124879": [
+          18,
+          0
+        ],
+        "124880": [
+          16,
+          0
+        ],
+        "124881": [
+          17,
+          0
+        ],
+        "124882": [
+          16,
+          0
+        ],
+        "124883": [
+          15,
+          0
+        ],
+        "124884": [
+          18,
+          0
+        ],
+        "124885": [
+          19,
+          0
+        ],
+        "124886": [
+          17,
+          15
+        ],
+        "124887": [
+          16,
+          0
+        ],
+        "124888": [
+          17,
+          0
+        ],
+        "124889": [
+          16,
+          0
+        ],
+        "124890": [
+          16,
+          0
+        ],
+        "124891": [
+          17,
+          0
+        ],
+        "124892": [
+          18,
+          0
+        ],
+        "124893": [
+          16,
+          0
+        ],
+        "124894": [
+          17,
+          0
+        ],
+        "124895": [
+          16,
+          0
+        ],
+        "124896": [
+          17,
+          0
+        ],
+        "124897": [
+          16,
+          0
+        ],
+        "124898": [
+          16,
+          0
+        ],
+        "124899": [
+          16,
+          0
+        ],
+        "124900": [
+          18,
+          0
+        ],
+        "124901": [
+          2,
+          0
+        ]
+      },
+      "hg-0010": {
+        "124860": [
+          17,
+          0
+        ],
+        "124861": [
+          16,
+          0
+        ],
+        "124862": [
+          16,
+          0
+        ],
+        "124863": [
+          16,
+          0
+        ],
+        "124864": [
+          17,
+          0
+        ],
+        "124865": [
+          16,
+          0
+        ],
+        "124866": [
+          17,
+          0
+        ],
+        "124867": [
+          17,
+          0
+        ],
+        "124868": [
+          16,
+          8
+        ],
+        "124869": [
+          17,
+          4
+        ],
+        "124870": [
+          16,
+          6
+        ],
+        "124871": [
+          16,
+          0
+        ],
+        "124872": [
+          17,
+          0
+        ],
+        "124873": [
+          17,
+          0
+        ],
+        "124874": [
+          18,
+          1
+        ],
+        "124875": [
+          17,
+          7
+        ],
+        "124876": [
+          17,
+          0
+        ],
+        "124877": [
+          16,
+          0
+        ],
+        "124878": [
+          17,
+          0
+        ],
+        "124879": [
+          18,
+          0
+        ],
+        "124880": [
+          16,
+          0
+        ],
+        "124881": [
+          17,
+          0
+        ],
+        "124882": [
+          16,
+          0
+        ],
+        "124883": [
+          15,
+          0
+        ],
+        "124884": [
+          18,
+          0
+        ],
+        "124885": [
+          19,
+          0
+        ],
+        "124886": [
+          17,
+          12
+        ],
+        "124887": [
+          16,
+          8
+        ],
+        "124888": [
+          17,
+          0
+        ],
+        "124889": [
+          16,
+          0
+        ],
+        "124890": [
+          16,
+          0
+        ],
+        "124891": [
+          17,
+          0
+        ],
+        "124892": [
+          18,
+          0
+        ],
+        "124893": [
+          16,
+          0
+        ],
+        "124894": [
+          17,
+          9
+        ],
+        "124895": [
+          16,
+          0
+        ],
+        "124896": [
+          17,
+          0
+        ],
+        "124897": [
+          16,
+          0
+        ],
+        "124898": [
+          16,
+          0
+        ],
+        "124899": [
+          16,
+          9
+        ],
+        "124900": [
+          18,
+          0
+        ],
+        "124901": [
+          2,
+          0
+        ]
+      },
+      "hg-0012": {
+        "124860": [
+          17,
+          0
+        ],
+        "124861": [
+          16,
+          0
+        ],
+        "124862": [
+          16,
+          0
+        ],
+        "124863": [
+          16,
+          0
+        ],
+        "124864": [
+          17,
+          0
+        ],
+        "124865": [
+          16,
+          0
+        ],
+        "124866": [
+          17,
+          0
+        ],
+        "124867": [
+          17,
+          0
+        ],
+        "124868": [
+          16,
+          0
+        ],
+        "124869": [
+          17,
+          3
+        ],
+        "124870": [
+          16,
+          0
+        ],
+        "124871": [
+          16,
+          0
+        ],
+        "124872": [
+          17,
+          0
+        ],
+        "124873": [
+          17,
+          0
+        ],
+        "124874": [
+          18,
+          0
+        ],
+        "124875": [
+          17,
+          0
+        ],
+        "124876": [
+          17,
+          0
+        ],
+        "124877": [
+          16,
+          0
+        ],
+        "124878": [
+          17,
+          0
+        ],
+        "124879": [
+          18,
+          0
+        ],
+        "124880": [
+          16,
+          0
+        ],
+        "124881": [
+          17,
+          0
+        ],
+        "124882": [
+          16,
+          0
+        ],
+        "124883": [
+          15,
+          0
+        ],
+        "124884": [
+          18,
+          0
+        ],
+        "124885": [
+          19,
+          0
+        ],
+        "124886": [
+          17,
+          0
+        ],
+        "124887": [
+          16,
+          0
+        ],
+        "124888": [
+          17,
+          0
+        ],
+        "124889": [
+          16,
+          0
+        ],
+        "124890": [
+          16,
+          0
+        ],
+        "124891": [
+          17,
+          0
+        ],
+        "124892": [
+          18,
+          0
+        ],
+        "124893": [
+          16,
+          21
+        ],
+        "124894": [
+          17,
+          0
+        ],
+        "124895": [
+          16,
+          0
+        ],
+        "124896": [
+          17,
+          0
+        ],
+        "124897": [
+          16,
+          0
+        ],
+        "124898": [
+          16,
+          0
+        ],
+        "124899": [
+          16,
+          0
+        ],
+        "124900": [
+          18,
+          0
+        ],
+        "124901": [
+          2,
+          0
+        ]
+      },
+      "hg-0016": {
+        "124860": [
+          17,
+          0
+        ],
+        "124861": [
+          16,
+          0
+        ],
+        "124862": [
+          16,
+          0
+        ],
+        "124863": [
+          16,
+          4
+        ],
+        "124864": [
+          17,
+          14
+        ],
+        "124865": [
+          16,
+          0
+        ],
+        "124866": [
+          17,
+          0
+        ],
+        "124867": [
+          17,
+          0
+        ],
+        "124868": [
+          16,
+          0
+        ],
+        "124869": [
+          17,
+          0
+        ],
+        "124870": [
+          16,
+          6
+        ],
+        "124871": [
+          16,
+          0
+        ],
+        "124872": [
+          17,
+          0
+        ],
+        "124873": [
+          17,
+          0
+        ],
+        "124874": [
+          18,
+          0
+        ],
+        "124875": [
+          17,
+          0
+        ],
+        "124876": [
+          17,
+          9
+        ],
+        "124877": [
+          16,
+          0
+        ],
+        "124878": [
+          17,
+          0
+        ],
+        "124879": [
+          18,
+          0
+        ],
+        "124880": [
+          16,
+          0
+        ],
+        "124881": [
+          17,
+          9
+        ],
+        "124882": [
+          16,
+          5
+        ],
+        "124883": [
+          15,
+          0
+        ],
+        "124884": [
+          18,
+          0
+        ],
+        "124885": [
+          19,
+          0
+        ],
+        "124886": [
+          17,
+          4
+        ],
+        "124887": [
+          16,
+          3
+        ],
+        "124888": [
+          17,
+          0
+        ],
+        "124889": [
+          16,
+          0
+        ],
+        "124890": [
+          16,
+          0
+        ],
+        "124891": [
+          17,
+          0
+        ],
+        "124892": [
+          18,
+          0
+        ],
+        "124893": [
+          16,
+          0
+        ],
+        "124894": [
+          17,
+          0
+        ],
+        "124895": [
+          16,
+          0
+        ],
+        "124896": [
+          17,
+          0
+        ],
+        "124897": [
+          16,
+          0
+        ],
+        "124898": [
+          16,
+          0
+        ],
+        "124899": [
+          16,
+          1
+        ],
+        "124900": [
+          18,
+          3
+        ],
+        "124901": [
+          2,
+          0
+        ]
+      },
+      "hg-0029": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          4,
+          0
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          3,
+          0
+        ],
+        "124893": [
+          4,
+          0
+        ],
+        "124894": [
+          3,
+          1
+        ],
+        "124895": [
+          3,
+          1
+        ],
+        "124896": [
+          4,
+          0
+        ],
+        "124897": [
+          3,
+          0
+        ],
+        "124898": [
+          4,
+          1
+        ],
+        "124899": [
+          3,
+          6
+        ],
+        "124900": [
+          3,
+          11
+        ],
+        "124901": [
+          1,
+          0
+        ]
+      },
+      "hg-0033": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          4,
+          0
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          3,
+          0
+        ],
+        "124893": [
+          4,
+          0
+        ],
+        "124894": [
+          3,
+          0
+        ],
+        "124895": [
+          3,
+          0
+        ],
+        "124896": [
+          4,
+          0
+        ],
+        "124897": [
+          3,
+          0
+        ],
+        "124898": [
+          4,
+          0
+        ],
+        "124899": [
+          3,
+          0
+        ],
+        "124900": [
+          3,
+          8
+        ],
+        "124901": [
+          1,
+          0
+        ]
+      },
+      "hg-0034": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          4,
+          0
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          3,
+          0
+        ],
+        "124893": [
+          4,
+          0
+        ],
+        "124894": [
+          3,
+          0
+        ],
+        "124895": [
+          3,
+          0
+        ],
+        "124896": [
+          4,
+          0
+        ],
+        "124897": [
+          3,
+          0
+        ],
+        "124898": [
+          4,
+          0
+        ],
+        "124899": [
+          3,
+          0
+        ],
+        "124900": [
+          3,
+          6
+        ],
+        "124901": [
+          1,
+          5
+        ]
+      },
+      "hg-0035": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          3,
+          2
+        ],
+        "124891": [
+          4,
+          0
+        ],
+        "124892": [
+          3,
+          0
+        ],
+        "124893": [
+          3,
+          0
+        ],
+        "124894": [
+          4,
+          0
+        ],
+        "124895": [
+          3,
+          0
+        ],
+        "124896": [
+          4,
+          0
+        ],
+        "124897": [
+          3,
+          0
+        ],
+        "124898": [
+          3,
+          0
+        ],
+        "124899": [
+          4,
+          0
+        ],
+        "124900": [
+          3,
+          11
+        ]
+      },
+      "hg-0036": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          3,
+          0
+        ],
+        "124891": [
+          4,
+          1
+        ],
+        "124892": [
+          3,
+          0
+        ],
+        "124893": [
+          3,
+          0
+        ],
+        "124894": [
+          4,
+          0
+        ],
+        "124895": [
+          3,
+          0
+        ],
+        "124896": [
+          4,
+          0
+        ],
+        "124897": [
+          3,
+          0
+        ],
+        "124898": [
+          3,
+          0
+        ],
+        "124899": [
+          4,
+          3
+        ],
+        "124900": [
+          3,
+          0
+        ]
+      },
+      "hg-0037": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          3,
+          3
+        ],
+        "124891": [
+          4,
+          0
+        ],
+        "124892": [
+          3,
+          1
+        ],
+        "124893": [
+          3,
+          0
+        ],
+        "124894": [
+          4,
+          7
+        ],
+        "124895": [
+          3,
+          1
+        ],
+        "124896": [
+          4,
+          4
+        ],
+        "124897": [
+          3,
+          0
+        ],
+        "124898": [
+          3,
+          0
+        ],
+        "124899": [
+          4,
+          2
+        ],
+        "124900": [
+          3,
+          0
+        ]
+      },
+      "hg-0038": {
+        "124889": [
+          2,
+          2
+        ],
+        "124890": [
+          3,
+          0
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          4,
+          2
+        ],
+        "124893": [
+          3,
+          1
+        ],
+        "124894": [
+          4,
+          1
+        ],
+        "124895": [
+          3,
+          0
+        ],
+        "124896": [
+          3,
+          3
+        ],
+        "124897": [
+          4,
+          0
+        ],
+        "124898": [
+          3,
+          1
+        ],
+        "124899": [
+          3,
+          2
+        ],
+        "124900": [
+          4,
+          9
+        ]
+      },
+      "hg-0039": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          3,
+          0
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          4,
+          0
+        ],
+        "124893": [
+          3,
+          0
+        ],
+        "124894": [
+          4,
+          2
+        ],
+        "124895": [
+          3,
+          0
+        ],
+        "124896": [
+          3,
+          0
+        ],
+        "124897": [
+          4,
+          0
+        ],
+        "124898": [
+          3,
+          0
+        ],
+        "124899": [
+          3,
+          0
+        ],
+        "124900": [
+          4,
+          2
+        ]
+      },
+      "hg-0040": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          3,
+          0
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          4,
+          0
+        ],
+        "124893": [
+          3,
+          0
+        ],
+        "124894": [
+          4,
+          2
+        ],
+        "124895": [
+          3,
+          0
+        ],
+        "124896": [
+          3,
+          0
+        ],
+        "124897": [
+          4,
+          0
+        ],
+        "124898": [
+          3,
+          0
+        ],
+        "124899": [
+          3,
+          0
+        ],
+        "124900": [
+          4,
+          6
+        ]
+      },
+      "hg-0041": {
+        "124889": [
+          2,
+          4
+        ],
+        "124890": [
+          3,
+          0
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          4,
+          0
+        ],
+        "124893": [
+          3,
+          0
+        ],
+        "124894": [
+          3,
+          6
+        ],
+        "124895": [
+          4,
+          5
+        ],
+        "124896": [
+          3,
+          0
+        ],
+        "124897": [
+          4,
+          0
+        ],
+        "124898": [
+          3,
+          0
+        ],
+        "124899": [
+          3,
+          0
+        ],
+        "124900": [
+          3,
+          6
+        ],
+        "124901": [
+          1,
+          1
+        ]
+      },
+      "hg-0042": {
+        "124889": [
+          2,
+          0
+        ],
+        "124890": [
+          3,
+          0
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          4,
+          0
+        ],
+        "124893": [
+          3,
+          0
+        ],
+        "124894": [
+          3,
+          0
+        ],
+        "124895": [
+          4,
+          0
+        ],
+        "124896": [
+          3,
+          0
+        ],
+        "124897": [
+          4,
+          0
+        ],
+        "124898": [
+          3,
+          0
+        ],
+        "124899": [
+          3,
+          0
+        ],
+        "124900": [
+          3,
+          4
+        ],
+        "124901": [
+          1,
+          1
+        ]
+      },
+      "hg-0043": {
+        "124889": [
+          2,
+          3
+        ],
+        "124890": [
+          3,
+          1
+        ],
+        "124891": [
+          3,
+          0
+        ],
+        "124892": [
+          4,
+          0
+        ],
+        "124893": [
+          3,
+          0
+        ],
+        "124894": [
+          3,
+          0
+        ],
+        "124895": [
+          4,
+          0
+        ],
+        "124896": [
+          3,
+          0
+        ],
+        "124897": [
+          4,
+          0
+        ],
+        "124898": [
+          3,
+          0
+        ],
+        "124899": [
+          3,
+          4
+        ],
+        "124900": [
+          3,
+          18
+        ],
+        "124901": [
+          1,
+          5
+        ]
+      },
+      "hg-0046": {},
+      "hg-0047": {},
+      "hg-0048": {},
+      "hg-0049": {},
+      "hg-0050": {},
+      "hg-0051": {},
+      "hg-0052": {},
+      "hg-0053": {}
     }
   }
 }

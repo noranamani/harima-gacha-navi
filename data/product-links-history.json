@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "117f8cdcc40fb3aef6c897e396bfd6df4f6fea7e688aab6fc293e5a7f6672607",
-  "privateSlot": 0,
-  "lastComparedAt": "2026-12-29T11:08:45.456Z",
+  "privateRef": "6e9bd1cdd464fcd5bdfe1d4a9daa055f2a25f9f2e3d6932c89fdd3dc38420402",
+  "privateSlot": 1,
+  "lastComparedAt": "2026-12-29T11:23:49.983Z",
   "coverage": {
-    "checkedAt": "2026-12-29T11:08:08.605Z",
+    "checkedAt": "2026-12-29T11:23:07.869Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -346,6 +346,26 @@
     {
       "detectedAt": "2026-12-29T03:38:05.271Z",
       "hash": "5322130d1facb5f4cdf8e6d85efa204de0fcf1f967bd23c51960bc37e7ad56b6"
+    },
+    {
+      "detectedAt": "2026-12-29T11:23:42.285Z",
+      "hash": "cc13797d3ac1a89af7897aa9755952629478b5c8369641739bd984c7c55c9566"
+    },
+    {
+      "detectedAt": "2026-12-29T11:23:42.285Z",
+      "hash": "40e3885f13d6dbab0b6fafa019ad9bf1d4512e54011634960e57c12cb8f0230a"
+    },
+    {
+      "detectedAt": "2026-12-29T11:23:42.285Z",
+      "hash": "f085df3046eba3fe55f476ee170174978c6e974ac0de0724a4e61ba7c6d66d9b"
+    },
+    {
+      "detectedAt": "2026-12-29T11:23:42.285Z",
+      "hash": "34c854e293aea4e7c946ad0eb756ce4f8a882c3d3a9b270761246b2af60dd5f4"
+    },
+    {
+      "detectedAt": "2026-12-29T11:23:42.285Z",
+      "hash": "81a8817cf1e7b3b5436e218fff2a56dccff9688e557b363178003b0071df38c1"
     },
     {
       "detectedAt": "2026-12-29T11:08:38.146Z",
@@ -746,18 +766,6 @@
     {
       "detectedAt": "2026-12-29T03:53:44.203Z",
       "hash": "3c53e4ddbbe4e3ad096ace7363e562bf1efa7e242ab0f15890436f3f345353a7"
-    },
-    {
-      "detectedAt": "2026-12-29T03:09:03.026Z",
-      "hash": "edb634a320597ccbb7e5e6aafa59893e291192e125bcda7b2154f9e852573586"
-    },
-    {
-      "detectedAt": "2026-12-29T03:09:03.026Z",
-      "hash": "f66f7b7e0e9749a743b9b68adfc16e1004ddbb726fc147ce80c71c3803bd100c"
-    },
-    {
-      "detectedAt": "2026-12-29T03:09:03.026Z",
-      "hash": "b60249223afafc179eb0cd00efd5f1e01dd9f8f3353456c19c0e0d9d05dad31c"
     }
   ],
   "events": []
