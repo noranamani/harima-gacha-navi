@@ -77,6 +77,7 @@
     const deadlines=fresh.map(e=>Date.parse(e.detectedAt)+LIMIT);
     if(state.until)deadlines.push(state.until);
     if(deadlines.length)timer=setTimeout(render,Math.max(1,Math.min(...deadlines)-Date.now()+1));
+    try{window.HARIMA_MATCH?.(fresh,targets);}catch{console.warn("MATCH_UNAVAILABLE");}
     const visible=fresh.filter(e=>!filter.value||e.store===filter.value);
     filter.disabled=!fresh.length;
     const activeStores=new Set(fresh.map(e=>e.store));

@@ -24,7 +24,7 @@ const stable=(value,omit)=>Object.fromEntries(
 function statusCore(input){
   if(!input || input.schemaVersion!==1 || !input.pages)throw Error("PAGE_STATUS_INVALID");
   return {
-    ...stable(input,["lastCheckedAt"]),
+    ...stable(input,["lastCheckedAt","trends"]),
     pages:Object.fromEntries(Object.entries(input.pages).map(([url,row])=>[
       url,stable(row,["lastAttemptAt","lastSuccessAt","sampleHash"])
     ]))
