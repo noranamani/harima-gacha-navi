@@ -1,5 +1,7 @@
 "use strict";
-const stores=window.HARIMA_STORES||[];
+const home=window.HARIMA_HOME;
+const stores=home?.stores||window.HARIMA_STORES||[];
+const favoriteKey=s=>home?home.key(s):s.name;
 let pageStatus={};
 let newGachasByStore=new Map();
 (fetch("data/page-status.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null)).then(data=>{if(data?.pages&&typeof data.pages==="object"&&!Array.isArray(data.pages)){pageStatus=data.pages;render()}}).catch(()=>{});
@@ -7,10 +9,12 @@ let newGachasByStore=new Map();
 // metadata, so a failed feed never hides existing store cards.
 fetch("data/product-links-history.json",{cache:"no-store"})
   .then(r=>r.ok?r.json():null)
+  .catch(()=>null)
   .then(history=>{
-    if(!history||!window.HARIMA_GACHA_CARDS)return;
     const shops=new Map(stores.filter(s=>s.inventory).map(s=>[s.name,s.inventory]));
     window.HARIMA_REGIONAL?.include(shops);
+    if(home){home.receive(history,shops,render);return;}
+    if(!history||!window.HARIMA_GACHA_CARDS)return;
     newGachasByStore=window.HARIMA_GACHA_CARDS.byStore(history,Date.now(),shops);
     render();
   }).catch(()=>{});
@@ -38,15 +42,17 @@ const canFilter=!!(favorites&&toolbar&&favoriteOnly&&favoriteStart&&showAll&&sto
 function refreshFavoriteStatus(){
   if(!canFilter)return;
   const n=favorites.count();
-  favoriteStart.textContent=n?"★ 下の店舗一覧で絞る（"+n+"店舗）":"店舗一覧へ ・ ☆でお気に入りを選ぶ";
+  favoriteStart.textContent=home?"全"+n+"店を見る →":n?"★ 下の店舗一覧で絞る（"+n+"店舗）":"店舗一覧へ ・ ☆でお気に入りを選ぶ";
   const hint=favorites.persistent?.()===false
     ?"端末に保存できません。変更はこのページを開いている間だけ有効です。"
     :"お気に入りはこのサイトの同じブラウザに保存されます。";
   storeNote.textContent=(n?"登録は"+n+"店舗。":"店舗カードの☆で登録できます。")+hint;
 }
-function showStores(only){
+function showStores(only,store){
+  home?.reset();
   favoriteOnly.checked=only;
   city.value="";category.value="";search.value="";exchangeOnly.checked=false;
+  if(store){home.setPref(store.pref);city.value=store.city;search.value=store.name;}
   render();
   storeHeading.focus();
   storeHeading.scrollIntoView({block:"start"});
@@ -55,7 +61,7 @@ if(canFilter){
   favoriteStart.hidden=false;
   toolbar.hidden=false;
   favoriteStart.addEventListener("click",()=>showStores(favorites.count()>0));
-  favoriteOnly.addEventListener("change",render);
+  if(!home)favoriteOnly.addEventListener("change",render);
   showAll.addEventListener("click",()=>showStores(false));
   document.addEventListener("harima:favorites",refreshFavoriteStatus);
   document.addEventListener("harima:favorites-sync",render);
@@ -67,14 +73,14 @@ function addFavorite(article,store){
   fav.type="button";
   fav.className="favorite-button";
   function reflect(){
-    const saved=favorites.has(store.name);
+    const saved=favorites.has(favoriteKey(store));
     fav.setAttribute("aria-pressed",String(saved));
     fav.textContent=saved?"★ お気に入り登録済み":"☆ お気に入りに追加";
     if(favorites.persistent?.()===false)fav.textContent+="（このページ限り）";
     fav.setAttribute("aria-label",fav.textContent+"："+store.name);
   }
   fav.addEventListener("click",()=>{
-    favorites.toggle(store.name);
+    favorites.toggle(favoriteKey(store));
     if(canFilter&&favoriteOnly.checked){
       render();
       favoriteOnly.focus();
@@ -133,9 +139,9 @@ function createCard(s){
   const article=document.createElement("article");
   article.className="card";
   if(window.HARIMA_REGIONAL)article.dataset.storeName=s.name;
-  cell(article,"span",s.city,"city");
+  cell(article,"span",s.prefName?s.prefName+"　"+s.city:s.city,"city");
   cell(article,"h3",s.name);
-  cell(article,"p",s.description);
+  if(s.description)cell(article,"p",s.description);
   if(s.category||s.address||s.facility||s.hours){
     const details=cell(article,"div","","store-details");
     const fields=[s.category,s.capacity?"設置規模: "+s.capacity.toLocaleString("ja-JP")+s.capacityUnit:null,
@@ -150,22 +156,25 @@ function createCard(s){
     a.href=url;a.target="_blank";a.rel="noopener noreferrer";
   }
   link("公式Xを見る",s.x);
-  link("公式サイト",s.official);
-  link("公式の商品・在庫情報",s.inventory||window.HARIMA_REGIONAL?.url(s.name));
+  link("公式X（共通）",s.sharedX||s.brandX);
+  link("公式Instagram",s.instagram);
+  link(s.chain==="local"?"公式施設案内":"公式サイト",s.official);
+  link("公式の商品・在庫情報",s.inventory||s.itemGuide||window.HARIMA_REGIONAL?.url(s.name));
   if(s.address)link("地図で場所を見る","https://www.google.com/maps/search/?api=1&query="+
                     encodeURIComponent(s.address+" "+s.name),"map-link");
-  const status=(s.inventory||s.official)?cell(article,"p","","update-status"):null;
+  const status=(!home||s.legacy)&&(s.inventory||s.official)?cell(article,"p","","update-status"):null;
   if(s.x)cell(article,"p","公式X: 投稿日時未取得","update-status");
   const sync=addFavorite(article,s);
   let metadata,products;
-  return {article,refresh(){
+  return {article,refresh(items){
     if(status&&metadata!==pageStatus){
       metadata=pageStatus;
       status.textContent=pageLabel(s);
     }
-    if(products!==newGachasByStore){
-      products=newGachasByStore;
-      window.HARIMA_GACHA_CARDS?.attach(article,products.get(s.name)||[],document);
+    if(!products||products.length!==items.length||items.some((e,i)=>e!==products[i])){
+      if(products)window.HARIMA_GACHA_CARDS?.detach(article);
+      products=items;
+      window.HARIMA_GACHA_CARDS?.attach(article,items,document);
     }
     sync?.();
   }};
@@ -175,15 +184,21 @@ function render(){
   document.getElementById("store-fallback")?.remove();
   const q=search.value.trim().toLocaleLowerCase("ja");
   const only=canFilter&&favoriteOnly.checked;
-  const filtered=stores.filter(s=>
-    (!only||favorites.has(s.name))&&
+  const matched=home?.matches();
+  const items=s=>(matched||newGachasByStore).get(s.name)||[];
+  const latest=s=>Date.parse(items(s)[0]?.detectedAt)||0;
+  let filtered=stores.filter(s=>
+    (!only||favorites.has(favoriteKey(s)))&&
     (!city.value||s.city===city.value)&&(!category.value||s.category===category.value)&&
-    (s.name+" "+(s.facility||"")+" "+(s.address||"")).toLocaleLowerCase("ja").includes(q)&&
+    (matched?matched.has(s.name):(s.name+" "+(s.facility||"")+" "+(s.address||"")).toLocaleLowerCase("ja").includes(q))&&
     (!exchangeOnly.checked||!!s.exchange));
-  if(sort.value==="updated")filtered.sort((a,b)=>updateTime(b)-updateTime(a));
+  if(sort.value==="fresh")filtered.sort((a,b)=>latest(b)-latest(a));
+  else if(sort.value==="updated")filtered.sort((a,b)=>updateTime(b)-updateTime(a));
   else if(sort.value==="capacity")filtered.sort((a,b)=>(b.capacity||0)-(a.capacity||0));
   else if(sort.value==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name,"ja"));
-  const label=filtered.length+"店舗";
+  const total=filtered.length;
+  if(home)filtered=home.page(filtered);
+  const label=filtered.length<total?total+"店中 "+filtered.length+"店を表示":total+"店舗";
   if(count.textContent!==label)count.textContent=label;
   const active=list.contains(document.activeElement)?document.activeElement:null;
   const rect=active?.getBoundingClientRect();
@@ -205,7 +220,7 @@ function render(){
   for(const store of filtered){
     if(!cards.has(store))cards.set(store,createCard(store));
     const card=cards.get(store);
-    card.refresh();
+    card.refresh(items(store));
     const before=list.children[index++]||null;
     if(before!==card.article)list.insertBefore(card.article,before);
   }
@@ -218,6 +233,9 @@ function render(){
     favoriteOnly.focus();
   }
 }
-for(const select of [city,category,sort,exchangeOnly])select.addEventListener("change",render);
-search.addEventListener("input",render);
+if(home)home.init(render);
+else{
+  for(const select of [city,category,sort,exchangeOnly])select.addEventListener("change",render);
+  search.addEventListener("input",render);
+}
 render();

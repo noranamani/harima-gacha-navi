@@ -292,3 +292,43 @@ test("home, regional and listing views reject mismatched inventory or impossible
   }
   assert.equal(byStore(input,NOW,new Map()).size,0);
 });
+
+test("home shares finder keys, supports combined search and expires results without a reload",()=>{
+  const finder=require("../finder-core.js");
+  const {directory,split}=require("./regional-catalog.cjs");
+  const parts=[...split(directory()).values()];
+  const shops=parts.flatMap(p=>p.stores);
+  const osaka=shops.find(s=>s.id==="hg-0046"),west=shops.find(s=>s.id==="hg-0029");
+  const controls=new Map();
+  function element(){
+    return {value:"",children:[],append(n){this.children.push(n);},replaceChildren(){this.children=[];},
+      addEventListener(){},setAttribute(){},add(n){this.append(n);}};
+  }
+  const document={createElement:element,addEventListener(){},querySelectorAll:()=>[],
+    getElementById:id=>{if(!controls.has(id))controls.set(id,element());return controls.get(id);}};
+  let now=Date.parse("2026-12-29T05:00:00Z"),expire;
+  const window={HARIMA_HOME_PARTS:parts,HARIMA_STORES:[],HARIMA_FINDER:finder,
+    HARIMA_GACHA_CARDS:{byStore},HARIMA_FAVORITES:{
+      register:keys=>assert.deepEqual(Array.from(keys),shops.map(finder.key)),
+      has:k=>k===osaka.id||k===west.name}};
+  const js=fs.readFileSync(path.join(__dirname,"..","home.js"),"utf8");
+  vm.runInNewContext(js,{window,document,Intl,Date:class extends Date{static now(){return now;}},
+    setTimeout:fn=>{expire=fn;},clearTimeout(){},Option:class{}});
+  const home=window.HARIMA_HOME;
+  home.init(()=>{});
+  assert.equal(controls.get("saved-stores").children.length,2);
+  const listing={name:"テスト商品",store:osaka.name,url:productUrl(1),inventory:osaka.itemGuide,
+    detectedAt:new Date(now).toISOString()};
+  home.receive({schemaVersion:1,events:[listing,{...listing,store:west.name}],lastComparedAt:listing.detectedAt},
+    new Map([[osaka.name,osaka.itemGuide],[west.name,west.itemGuide]]),()=>{});
+  assert.equal(controls.get("recent-products-list").children.length,1);
+  controls.get("search").value="大阪 てすと";
+  assert.deepEqual([...home.matches().keys()],[osaka.name]);
+  now+=8*3600000;
+  expire();
+  assert.equal(home.matches().size,0);
+  assert.equal(controls.get("recent-products-list").children.length,0);
+  controls.get("search").value="";
+  home.setPref("26");
+  assert.equal(home.matches().size,parts.find(p=>p.pref.id==="26").stores.length);
+});

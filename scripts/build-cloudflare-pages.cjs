@@ -65,34 +65,10 @@ for(const file of paths){
  }
  // Add editorial navigation without changing the old GitHub Pages source.
  if(file==="index.html"||file==="guide.html")html=html.replace("</main>",nav()+"</main>");
- // Put the primary destination above the filters, not below the store cards.
- if(file==="index.html"&&production){
-  const quick='<nav class="notice quick-nav" aria-label="ガチャ情報のショートカット"><h2>ガチャ情報を探す</h2>'+
-   '<div class="links"><a href="/finder">地域・チェーンで探す（'+view.rows.length+'店）</a>'+
-   '<a href="/finder?pref=28">兵庫県</a><a href="/finder?pref=27">大阪府</a><a href="/finder?pref=26">京都府</a>'+
-   '<a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
-   '<a href="#category">店舗タイプ・両替機で探す</a><a href="/finder?view=favorites">お気に入りから探す</a>'+
-   '<a href="/gacha-shopping-route">ガチャ巡りガイド</a><a class="outing-cta" href="/tools">無料ツール｜予算・訪問・持ち物</a>'+
-   '<a href="#area-directory">市町村別の店舗一覧</a><a href="gacha-new-item-guide.html">新着情報の見方</a></div>'+
-   '<p>公式商品ページで検出した新規掲載を表示します。店舗の入荷・在庫の確定情報ではありません。</p>'+
-   '<div class="store-shortcut"><button type="button" class="store-action" id="favorite-start" aria-controls="stores" hidden>店舗一覧へ</button>'+
-   '<noscript>店舗は市町村別の一覧から探せます。</noscript></div></nav>';
-  const start='<main class="wrap">';
-  if(!html.includes(start)||!html.includes('<section class="notice"><h2>市町村別の店舗一覧</h2>'))throw Error("Home navigation anchor missing");
-  html=html.replace(start,start+quick).replace('<section class="notice"><h2>市町村別の店舗一覧</h2>','<section class="notice" id="area-directory"><h2>市町村別の店舗一覧</h2>');
-  const results='<section aria-live="polite"><div class="section-head"><h2>公式情報へのリンク</h2><span id="count"></span></div>';
-  if(html.split(results).length!==2)throw Error("Store result anchor missing");
-  html=html.replace(results,
-   '<section aria-labelledby="store-heading"><div class="section-head">'+
-   '<h2 id="store-heading" tabindex="-1">公式情報へのリンク</h2><span id="count" role="status"></span></div>'+
-   '<div class="store-toolbar" id="store-toolbar" hidden>'+
-   '<label class="favorite-filter"><input id="store-favorites" type="checkbox" aria-controls="stores">お気に入りのみ</label>'+
-   '<button type="button" class="store-action" id="store-all">絞り込みを解除</button>'+
-   '<p id="store-note" role="status"></p></div>');
- }
+ if(file==="index.html"&&production)html=require("./home-page.cjs").homePage(html,root,out);
  // Contextual navigation for visitors, not a sitewide link network.
  if(production&&(file==="guide.html"||file==="product-updates.html")){
-  html=html.replace("</main>",'<p class="notice"><a href="/finder">兵庫の店舗を地域・チェーン・新着商品で絞り込む</a></p></main>');
+  html=html.replace("</main>",'<p class="notice"><a href="/finder">兵庫・大阪・京都の店舗を地域・チェーン・新着商品で絞り込む</a></p></main>');
  }
  if(file==="index.html"&&production){
   const related='<section class="notice" aria-labelledby="related-sites-title"><h2 id="related-sites-title">ガチャ探しと一緒に、おでかけの準備</h2>'+
@@ -123,7 +99,6 @@ if(production)fs.appendFileSync(path.join(out,"style.css"),`
 .skip-link:focus{transform:none}
 .skip-link:focus-visible,main:focus-visible,.links a:focus-visible{outline:3px solid #1761ba;outline-offset:3px}
 nav.links a,nav .links a{display:inline-flex;align-items:center;min-height:44px}
-.quick-nav .links a.outing-cta{background:#096456;color:#fff}
 .outing{overflow-wrap:anywhere;line-height:1.75}
 .outing summary,.outing .links a{min-height:44px;padding-block:11px;cursor:pointer;font-weight:700}
 .outing summary{color:#174a75;border-bottom:1px solid #d5e3f0}
@@ -134,7 +109,7 @@ nav.links a,nav .links a{display:inline-flex;align-items:center;min-height:44px}
 .outing details li{border:1px solid #d5e3f0;border-radius:12px;padding:14px;margin:0}
 .outing details li small{color:#435976;font-size:.91rem}
 .outing details li strong a{display:inline-block;min-height:44px;padding-block:7px}
-@media(max-width:560px){.quick-nav .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.quick-nav .links a{font-size:.88rem;padding:9px 10px}.notice.outing{padding:17px}}
+@media(max-width:560px){.notice.outing{padding:17px}}
 `);
 if(production&&affiliateEnabled)fs.appendFileSync(path.join(out,"style.css"),affiliateCss);
 fs.appendFileSync(path.join(out,"style.css"),"\n.editorial-table-wrap{overflow-x:auto}.editorial-table{border-collapse:collapse;width:100%;font-size:.95rem}.editorial-table th,.editorial-table td{padding:10px 12px;border-bottom:1px solid #dce5f1;text-align:left;vertical-align:top}.editorial-table thead{background:#eef3fa}.editorial-guides li,.notice li{line-height:1.8;margin-bottom:6px}\n");
