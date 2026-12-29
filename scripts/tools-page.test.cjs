@@ -157,3 +157,62 @@ test("every reviewed shop maps to the same favorite and a non-promotional, local
   assert.equal((code.match(/gtag\?/g)||[]).length,1);
   assert.match(code,/gacha_tool_use",\{tool_type:type\}/);
 });
+
+test("completion within budget agrees with exhaustive small draws and coupon collector",()=>{
+  const {estimate}=require("../complete.js");
+  for(let n=1;n<=5;n++)for(let k=0;k<=n;k++)for(let draws=0;draws<=5;draws++){
+    let wins=0,one=0;
+    for(let seq=0;seq<n**draws;seq++){
+      const seen=new Set();
+      for(let i=0;i<draws;i++)seen.add(Math.floor(seq/n**i)%n);
+      if(seen.has(0))one++;
+      for(let i=0;i<k;i++)seen.add(i);
+      if(seen.size===n)wins++;
+    }
+    const a=estimate(n,k,300,draws*300+299);
+    assert.ok(Math.abs(a.all-wins/n**draws)<1e-12);
+    assert.ok(Math.abs(a.one-one/n**draws)<1e-12);
+    assert.equal(a.draws,draws);
+  }
+  assert.equal(estimate(5,4,300,0).left,5);
+  assert.equal(Math.round(estimate(5,0,300,1500).mean*300),3425);
+  assert.equal(estimate(5,6,300,1500),null);
+  assert.equal(estimate(5,1,0,1500),null);
+  assert.equal(estimate(100,0,1,999999).all>0.99999,true);
+});
+
+test("cross-brand product matching uses unique codes and stores, including partial overlap",()=>{
+  const {index,match}=require("../match.js");
+  const event=(code,store,brand="a")=>({name:"same",store,url:"https://example.org/"+brand+"?product_code="+code});
+  const items=index([event("01","A"),event("01","B","b"),event("01","B","b"),event("02","B"),event("03","C")]);
+  assert.equal(items.size,3);
+  assert.equal(items.get("01").shops.size,2);
+  assert.deepEqual(match([...items.values()]).map(([s,ev])=>[s,ev.length]),[["B",2],["A",1],["C",1]]);
+  assert.equal(match([]).length,0);
+});
+
+test("trend buckets respect Tokyo midnight, baseline, missed runs, rotation and expiry",()=>{
+  const {roll}=require("./listing-trends.cjs");
+  const {summarize,day}=require("../listing-trends.js");
+  const shops=[{id:"a",name:"A",inventory:"url",area:"east"},{id:"b",name:"B",itemGuide:"url2",countCheck:true,area:"west"}];
+  const at=Date.parse("2026-12-24T14:58:00Z"),h=3600000;
+  const sample={name:"B",success:at,attempt:at,start:at-24*h,status:"OBSERVED",events:[{at,count:2},{at:at-h,count:20}]};
+  const status={linkCounts:{policy:{allow:true},stores:{url2:sample}}};
+  const add=(prev,t,verified=true,baseline=false)=>roll(prev,status,
+    {coverage:{checkedAt:new Date(t).toISOString(),verifiedStores:verified?["A"]:[]},lastComparedAt:"now"},
+    {updatedAt:"now",stores:[{name:"A",inventory:"url",addedCount:3,initialBaseline:baseline}]},shops);
+  const seed=add(null,at);
+  assert.deepEqual(add(seed,at),seed);
+  assert.equal(summarize(seed,shops,day(at)).rows.length,2);
+  const next=add(add(add(seed,at+h),at+2*h,false),at+3*h,true,true);
+  const data=summarize(next,shops,day(at+h));
+  assert.deepEqual(data.rows.map(x=>[x.items,x.checks,x.days.size]),[[6,2,2],[2,1,1]]);
+  assert.equal(data.times[5].items,5);
+  assert.equal(data.dates[6].items,3);
+  assert.equal(data.areas.get("west").items,2);
+  sample.start++;
+  assert.deepEqual(add(null,at).rows.b,{});
+  sample.status="UNAVAILABLE";
+  assert.deepEqual(add(null,at).rows.b,{});
+  assert.deepEqual(add(next,at+8*24*h,false).rows,{a:{},b:{}});
+});

@@ -133,7 +133,7 @@ async function inspect(url, monitorContent, captureProducts, old, sample) {
       linkCounts=await counts.check(counts.sources(stores),linkCounts,existing,(...args)=>{counters.requests++;return get(...args);},Date.now(),regionalEvents);
     }catch(error){console.warn("LISTING_CHECK_SKIPPED",error.message);}
   }else linkCounts=undefined;
-  fs.writeFileSync(file, JSON.stringify({schemaVersion: 1, lastCheckedAt: now, pages,linkCounts}, null, 2) + "\n");
+  fs.writeFileSync(file, JSON.stringify({schemaVersion: 1, lastCheckedAt: now, pages,linkCounts,trends:previous.trends}, null, 2) + "\n");
   if(process.argv.includes("--private-regional")&&regionalEvents.length)
     fs.writeFileSync("regional-events.json",JSON.stringify(regionalEvents),{mode:0o600,flag:"wx"});
   console.log("HTTP_SUMMARY",counters);

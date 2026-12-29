@@ -23,7 +23,7 @@ function toolsPage(view,base){
 </div></header>
 <main class="wrap">
 <nav class="kit-nav" aria-label="無料ツール">
-<a href="#budget">予算を計算</a><a href="#plan">お店を比較</a><a href="#collection">持ち物を整理</a><a href="#backup">保存と引き継ぎ</a>
+<a href="#budget">予算を計算</a><a href="#complete">コンプ確率</a><a href="#plan">お店を比較</a><a href="#collection">持ち物を整理</a><a href="#backup">保存と引き継ぎ</a>
 </nav>
 <p class="kit-note">登録不要・無料。予算・訪問先・持ち物は「端末に保存」を選んだときにこのブラウザに残ります。時間とケース寸法の試算は保存されません。共有端末では保存や個人情報の入力を避けましょう。</p>
 <p id="kit-fallback" class="notice">入力欄が出ないときはJavaScriptを有効にして再読み込みしてください。下の計算例・訪問前の手順と<a href="/gacha-area-guide#places">地域別の店舗表</a>はそのまま読めます。</p>
@@ -40,6 +40,18 @@ ${amounts}
 <details class="kit-detail"><summary>例　1,500円を2人で分けるには</summary>
 <p>1人750円ずつです。300円だけなら1人2回で150円ずつ残ります。300円と400円を1回ずつなら1人700円、2人の残金は計100円。回数欄には全員分の「2、2、0」を入れます。</p>
 <p>合計の残金と、1人ずつの残金は分けて考えましょう。目当ての品が出る確率はここでは分かりません。</p></details>
+</section>
+<section class="kit" id="complete">
+<h2>予算内でコンプリートできる確率</h2>
+<p>同じ種類を複数持っている場合は1種類と数えます。ここでの試算は保存されません。</p>
+<div id="complete-fields" hidden>
+<div class="money-row">${field("全種類数（1〜100）","types",5,3)}${field("すでに持っている種類数","owned",0,3)}</div>
+<div class="money-row">${field("1回の金額（円）","price",300,5)}${field("これから使える上限（円）","limit",1500)}</div>
+<button type="button" class="light" id="use-budget">上の予算総額と基準単価を使う</button>
+<div id="odds" class="receipt" role="status" aria-atomic="true"></div></div>
+<h3>5種類を5回で集めるとき</h3>
+<p>1回300円で1,500円なら5回。全種そろうには一度も重複できず、確率は 1 × 4/5 × 3/5 × 2/5 × 1/5 で3.84%です。一方、決めた1種類が出る確率は約67.23%。目的によって同じ予算でも見通しが変わります。</p>
+<p>各種類が毎回同じ確率で独立に出ると仮定します。残りが2種類なら新しいものを引く確率は2/5、最後の1種類では1/5。各段階の平均回数を足して費用を試算します。実際は残数や封入比率で変わり、平均額でそろう保証はありません。先に決めた上限を守りましょう。</p>
 </section>
 <section class="kit" id="plan" aria-labelledby="plan-heading">
 <h2 id="plan-heading"><span>02</span> 行きたいお店を比べる</h2>
@@ -114,7 +126,7 @@ ${amounts}
 <div class="save-strip" data-kit hidden><p id="persistence" role="status"></p><button id="save">端末に保存</button></div>
 </main>
 <footer><div class="wrap">播磨ガチャ入荷ナビ · <a href="./">トップ</a> · <a href="/finder">店舗検索</a></div></footer>
-<script src="favorites.js"></script><script src="tools-core.js"></script><script src="tools.js"></script></body></html>`;
+<script src="favorites.js"></script><script src="tools-core.js"></script><script src="tools.js"></script><script src="complete.js"></script></body></html>`;
 }
 function writeTools(root,out,base,view=visitors(root)){
   for(const file of ["tools-core.js","tools.css","tools.js"])fs.copyFileSync(path.join(root,file),path.join(out,file));

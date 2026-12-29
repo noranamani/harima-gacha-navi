@@ -97,6 +97,15 @@ async function capture(root,transfer=request,inspect){
     const saved=await transfer(files.history.privateSlot,pair);
     if(saved.ref!==files.history.privateRef)throw Error("STORE_MISMATCH");
     for(const [k,v] of Object.entries(files))write(source(file(k)),v);
+    // This optional summary must never block publication or the next capture.
+    try{
+      const file=source("data/page-status.json"),status=read(file);
+      const shops=require("./regional-catalog.cjs").directory();
+      status.trends=require("./listing-trends.cjs").roll(status.trends||require("../config/trend-seed.json"),
+        status,files.history,files.diff,shops);
+      fs.writeFileSync(file+".tmp",JSON.stringify(status,null,2)+"\n");
+      fs.renameSync(file+".tmp",file);
+    }catch{console.warn("TREND_SUMMARY_SKIPPED");}
     console.log("PRIVATE_CAPTURE_OK",result.addedCount,"new;",files.history.publicChecks.length,"recent;");
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 }

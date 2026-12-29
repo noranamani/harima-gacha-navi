@@ -11,7 +11,7 @@ header{padding:24px 0 32px}
   .toolkit-hero:before,.toolkit-hero:after{content:"";position:absolute;right:86px;top:12px;width:106px;aspect-ratio:1;border-radius:50%;box-shadow:0 8px 30px #011c3b33;background:radial-gradient(circle at 30% 28%,#fff 0 8%,transparent 9%),linear-gradient(24deg,#ffbd54 47%,#fff 48% 52%,#d9f4ff 53%);z-index:-1}
   .toolkit-hero:after{background:radial-gradient(circle at 30% 28%,#fff 0 8%,transparent 9%),linear-gradient(-28deg,#58d7c8 47%,#fff 48% 52%,#d9f4ff 53%);width:72px;top:55px;right:35px}
 }
-.kit-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kit-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .kit-nav a,.kit button,.save-strip button{display:flex;align-items:center;justify-content:center;padding:10px 14px;min-height:46px;border-radius:12px;background:var(--blue);color:white;border:1px solid transparent;font:inherit;font-weight:700;line-height:1.4;cursor:pointer;text-decoration:none;text-align:center}
 .kit-nav a{border:1px solid var(--line);color:var(--blue);background:#fff}
 .kit button.light{background:#eaf2ff;color:var(--blue)}

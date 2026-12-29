@@ -34,7 +34,7 @@ function shoppingGuide(view){
   const kobe=view.rows.filter(s=>s.area.parent==="28100"&&!s.area.slug);
   const other=kobe.map(s=>'<li>'+esc(s.area.name)+' · '+officialLink(s)+'<br>'+esc(s.facility)+
     (s.scale?' · '+esc(s.scale):"")+'</li>').join("");
-  return part("1,500円で家族2人が立ち寄る例",`
+  return require("./outing-guides.cjs").routes(view)+part("1,500円で家族2人が立ち寄る例",`
 <p>交通費などを先に除き、遊びに使える分が合計1,500円なら、1人750円。300円の台を2回選ぶと残り150円で、400円の台は追加できません。先に両方の台を見てから1回ずつ選ぶと、残り50円で2種類のシリーズを楽しめます。</p>
 <p>お店をまたいで使うときは、1店目に600円、2店目に800円までと決めて、100円は残す方法もあります。欲しいものがなければ見送ります。休憩場所や帰りの時刻も先に決め、移動を増やす前にいったん区切りましょう。</p>${tools}`)+
   part("姫路駅に戻る時間を残すには",`<p>駅で待ち合わせる日は、ピオレ姫路で切り上げる案と、みゆき通りへ足を延ばす案で、最後の店から駅に戻る時間が変わります。館内の移動や信号待ち、荷物を受け取る時間も予定に入れましょう。</p>
@@ -44,7 +44,15 @@ function shoppingGuide(view){
 }
 function itemGuide(view){
   const listed=view.rows.filter(s=>s.catalog).length;
-  return part("発売日、入荷日、新着の時刻を分けて読む",`
+  const shops=view.rows.filter(s=>s.watched||s.countCheck).map(s=>({id:s.id,area:s.area.name,name:s.name,fast:s.watched}));
+  const stats=view.trends||require("../config/trend-seed.json");
+  return part("7日間の新着傾向と店舗ランキング",`
+<p>当サイトが公式一覧の先頭部分を比較して見つけた新しい商品リンクを、店舗ごとに集計しています。気になるお店を探すときは、まず確認日数が近い店舗同士で比べてください。</p>
+<p>同じ商品が2店に登場すれば計2件です。取得失敗や比較できない初回は除いています。日別の今日の分は途中経過で、曜日ごとに1日分だけの記録です。巡回の間隔でも検出時刻がずれるため、補充時刻や売れ行きの予測には使えません。</p>
+<p><a href="/product-updates#match">複数店で新着になった商品を探す（直近8時間）</a></p>
+<div id="trend-result" data-through="${stats.through}">${require("../listing-trends.js").render(stats,shops,stats.through)}</div>
+<script type="application/json" id="trend-dir">${JSON.stringify(shops).replaceAll("<","\\u003c")}</script><script src="/listing-trends.js" defer></script>`,"trends")+
+    part("発売日、入荷日、新着の時刻を分けて読む",`
 <dl><dt>発売日</dt><dd>メーカーが案内する販売開始の目安です。「第3週」と書かれていても最寄りの店に並ぶ日は決まりません。</dd>
 <dt>入荷日・販売開始日</dt><dd>お店に商品が届いた日と、実際に台で回せる日は違うことがあります。公式SNSでは店舗名・投稿日・販売開始や完売の続報を確認します。</dd>
 <dt>新着の検出時刻</dt><dd>当サイトが対象の公式一覧で新しいリンクを見つけた時刻です。例えば10時に検出すれば18時になると表示から外れます。18時に売り切れたという意味ではありません。</dd></dl>`)+
@@ -80,7 +88,16 @@ function enhance(html,file,view){
       .replace('<div id="stores" class="grid"></div>','<div id="stores" class="grid"><p id="store-fallback">店舗カードが表示されないときは<a href="/gacha-area-guide#places">地域別の店舗表</a>を開いてください。</p></div>');
   }
   if(file==="product-updates.html"){
-    return html.replace("姫路・加古川・明石など播磨の","兵庫・大阪・京都の")
+    return html.replace('<section class="notice" id="recent-list">',part("欲しい商品をまとめて探す",`
+<p>直近8時間の新着から商品を選ぶと、同じ店舗で見つかった組み合わせを確認できます。商品コードで照合します。入荷数や人気順、現在の在庫を示すものではありません。</p>
+<p id="match-status">取得できない場合は<a href="#official-lists">店舗別の公式一覧</a>で確認できます。</p>
+<p id="match-expired" role="status"></p><div id="match-ui" hidden>
+<label>新着を商品名で絞る<input id="match-query" type="search" placeholder="例　ミニチュア" autocomplete="off"></label>
+<div id="match-list"></div><div id="match-picked"></div><button type="button" id="match-clear">選択をリセット</button>
+<p id="match-answer" role="status"></p><ul id="match-results"></ul></div>
+<a href="/gacha-new-item-guide#trends">店舗別の7日間の新着傾向を見る</a>`,"match")+'<section class="notice" id="recent-list">')
+      .replace('<script src="product-updates.js"', '<script src="match.js" defer></script><script src="product-updates.js"')
+      .replace("姫路・加古川・明石など播磨の","兵庫・大阪・京都の")
       .replace("播磨のガチャガチャ新着情報","兵庫・大阪・京都のガチャガチャ新着情報")
       .replace("播磨の新着リンク","兵庫・大阪・京都の新着商品")
       .replace("最終比較日時を確認しています。","最終比較日時は未確認です。")
@@ -96,7 +113,10 @@ function enhance(html,file,view){
   const tip=cityTips[file.split("/")[1]];
   if(file.startsWith("city/")&&tip){
     const region=[...view.groups.keys()].find(a=>a.slug===file.split("/")[1]);
-    return html.replace('<section class="grid" id="area-stores"',part(tip[0],'<p>'+tip[1]+'</p><div class="links"><a href="'+finder(region.id)+'">この地域で絞り込む</a><a href="/tools#plan">訪問先と上限を決める</a></div>')+'<section class="grid" id="area-stores"');
+    const extra=require("./outing-guides.cjs").extra[region.slug];
+    const more=extra?'<p>'+extra+'</p>':'<p><a href="/gacha-shopping-route#route-'+region.slug+'">この地域の回り方と時間配分を見る</a></p>';
+    return html.replace("店舗検索・お気に入り・Xまとめ表示を使う","店舗検索とお気に入りを使う")
+      .replace('<section class="grid" id="area-stores"',part(tip[0],'<p>'+tip[1]+'</p>'+more+'<div class="links"><a href="'+finder(region.id)+'">この地域で絞り込む</a><a href="/tools#plan">訪問先と上限を決める</a></div>')+'<section class="grid" id="area-stores"');
   }
   return html;
 }

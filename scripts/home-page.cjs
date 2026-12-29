@@ -36,6 +36,12 @@ function homePage(html,root,out){
     <div class="home-row"><h2>★ お気に入り店舗</h2><div class="store-shortcut"><button id="favorite-start" type="button" aria-controls="stores">すべて見る</button></div></div>
     <div id="saved-stores"></div>
   </section>
+  <nav class="outing-menu" aria-label="ガチャ探しに役立つ機能">
+    <a href="/product-updates#match">欲しい商品をまとめて探す →<small>新着から共通のお店を検索</small></a>
+    <a href="/gacha-new-item-guide#trends">7日間の新着傾向 →<small>店舗・地域・時間帯を比較</small></a>
+    <a href="/tools#complete">コンプリート確率を計算 →<small>予算内でそろう見込みは？</small></a>
+    <a href="/gacha-shopping-route#routes">地域別の回り方 →<small>姫路から大阪・京都までの6案</small></a>
+  </nav>
   <section class="notice home-search" id="area-directory" aria-labelledby="area-heading">
     <div class="home-row"><h2 id="area-heading">地域から探す</h2><a href="/finder">全${total}店の一覧へ →</a></div>
     <div class="home-regions"><a href="/finder" data-pref="" aria-current="true">すべて</a>${links}</div>

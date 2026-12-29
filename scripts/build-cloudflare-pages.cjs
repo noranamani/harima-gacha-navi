@@ -37,6 +37,12 @@ if(countRows.length){
 const paths=["index.html","product-updates.html","guide.html","about.html","privacy.html",...cityDirs.map(d=>"city/"+d+"/index.html")];
 const urls=[];
 const view=production?require("./visitor-catalog.cjs").visitors(root):null;
+if(view){
+ for(const file of ["listing-trends.js","complete.js","match.js","outing.css"])
+   fs.copyFileSync(path.join(root,file),path.join(out,file));
+ const status=path.join(root,"data/page-status.json");
+ view.trends=fs.existsSync(status)&&JSON.parse(fs.readFileSync(status,"utf8")).trends||require("../config/trend-seed.json");
+}
 if(view)for(const s of view.rows)s.countCheck=countNames.has(s.name);
 paths.push(...writeGuides(root,out,base,view));
 if(production){
@@ -47,6 +53,8 @@ for(const file of paths){
  const suffix=file==="index.html"?"":file.endsWith("/index.html")?file.slice(0,-"index.html".length):file.replace(/\.html$/,"");
  const url=base+(production?suffix:(file.endsWith(".html")&&!file.endsWith("index.html")?file:suffix));urls.push(url);
  const p=path.join(out,file);let html=fs.readFileSync(p,"utf8");
+ if(production&&["index.html","product-updates.html","gacha-new-item-guide.html","gacha-shopping-route.html"].includes(file))
+   html=html.replace("</head>",'<link rel="stylesheet" href="/outing.css"></head>');
  html=publicHTML(html);
  html=html.replace(/<!-- legacy-migration-start -->[\s\S]*?<!-- legacy-migration-end -->/g,"");
  if(!/<link rel="canonical" href="[^"]+">/.test(html))throw Error("Missing canonical: "+file);
