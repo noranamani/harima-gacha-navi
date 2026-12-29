@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T04:53:45.865Z",
+  "updatedAt": "2026-12-29T05:08:50.489Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -8,7 +8,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 0,
+      "removedCount": 2,
       "addedCount": 0
     },
     {
@@ -16,7 +16,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 0,
+      "removedCount": 3,
       "addedCount": 0
     },
     {
@@ -32,7 +32,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 0,
+      "removedCount": 2,
       "addedCount": 0
     },
     {
@@ -49,14 +49,14 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 15,
-      "addedCount": 3
+      "addedCount": 0
     },
     {
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
       "inventory": "https://bandainamco-am.co.jp/others/capsule-toy-store/store/iyakashi/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 0,
+      "removedCount": 3,
       "addedCount": 0
     },
     {
