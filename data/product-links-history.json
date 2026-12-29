@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "afa15592eff616a174560403c233b3a9e7aed193d0ff6ebe2b45056f43592840",
-  "privateSlot": 0,
-  "lastComparedAt": "2026-12-29T13:23:47.506Z",
+  "privateRef": "809c7248fd8ad2d64d5f7fd50a5c3eff3e585026ab67e43ca1eaa4c1be064188",
+  "privateSlot": 1,
+  "lastComparedAt": "2026-12-29T13:38:51.738Z",
   "coverage": {
-    "checkedAt": "2026-12-29T13:23:07.489Z",
+    "checkedAt": "2026-12-29T13:38:13.290Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -220,64 +220,32 @@
       "hash": "0bef226f3056b7ef6c1410e8ec0b32062abf0b54ee3d5efc05319bee3d9e48f7"
     },
     {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "859f8c5187d3df22c0026190e84a073405e676074f1336a0f3ccc7516bc46a95"
+      "detectedAt": "2026-12-29T13:38:44.201Z",
+      "hash": "791519026af70da502047a915e5329876847d11fb06c1cf919e229ebfd133dca"
     },
     {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "638b9b72c81dea892d8f21e5c5d741cd5fb5405ce6a1b25f402d7982be10f221"
+      "detectedAt": "2026-12-29T13:38:44.201Z",
+      "hash": "8c0547c982374aac6ac613a26f17e27ba7cb35ecc02a66f70d63224ecd706745"
     },
     {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "28113224d8426f8c37bcdd86c28e1420c332b2c4ae69d1cdaef09937c3a11872"
+      "detectedAt": "2026-12-29T13:38:44.201Z",
+      "hash": "3823e47c7710163481503614768c7b37571aa5cf72fea57359495a2f12e51c7e"
     },
     {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "3b4116a6a1ff78d7a2750e4e3c48a0bf90c27b845a55d6b03dfde52b3f040a3c"
+      "detectedAt": "2026-12-29T13:38:44.201Z",
+      "hash": "b01b7058b02bc872684f961767065a29e38a7b9f512bdd389c79e60b8c487673"
     },
     {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "e1b84f755a52c034b3d6dc92e0a67fe4aeec8592542c9aeea80acc3b6665e142"
+      "detectedAt": "2026-12-29T13:38:44.201Z",
+      "hash": "56a5e13f1b5cde6a994ef202c89b6a6ffa7544a0739b6ad29a1c7adfefdb5e11"
     },
     {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "d146430ae8706af6fa97615cee868e1ccf56b4cd519400833f3758fec32b0ab1"
+      "detectedAt": "2026-12-29T13:38:44.201Z",
+      "hash": "30a3c41a2fd17a4442067f519be3d43b7e00f32b52abdd5352eeb6e749e9eeac"
     },
     {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "d0b6771c6c5c2ddda5fb2af790646cfaa7039a5983c41944246b841388102548"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "fb1a36bfac37fceaf89e4e9535a188ae9ed112a7beef56d7dc59663cfe38b49e"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "bb85feb628667044f452bef29d8fdefccb45acf7cd49634e5bc52120f433ba16"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "c5028a2b769e76efae379cd9cd59bded70499351d8443dfe02919bc3d4ff0361"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "1f69ae5e9ffc0616d377bbcc415c024856a2683b87b9b36bab75d2bdff4d4ca7"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "c25f79422d06c19d233935e6a0f68ad432ca4b75cca8cb68681b1107eeb56e2f"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "e2e3281fb335209c90199d62ee017ce7a480a238ae3e52e89d37d6519cba084c"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "5b4c6f3eda67ebd5648944db14416f6ba0665a9814f17065917f48b4ca3ad63e"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:11.997Z",
-      "hash": "0ad5e6641981c7068ecb3c7f6e09280bf9f30319a49d121c3e7696a230ad0c68"
+      "detectedAt": "2026-12-29T13:38:44.201Z",
+      "hash": "943f6946df020de321456b2203770e9d7b9229ad4d3fba00597308d73748d898"
     },
     {
       "detectedAt": "2026-12-29T13:23:39.714Z",
@@ -790,10 +758,6 @@
     {
       "detectedAt": "2026-12-29T06:08:40.973Z",
       "hash": "1dc417694e3086229afaa95703f6b39424f015e7f712d1bd6bdb19b50d2e57d1"
-    },
-    {
-      "detectedAt": "2026-12-29T05:38:40.378Z",
-      "hash": "6acb7dce3bee7e4c556afcd3fadf3d712d9eb48100eb2e409af2d0f054489086"
     }
   ],
   "events": []
