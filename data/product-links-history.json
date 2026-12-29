@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "4820ac167a066143aafbba3b016f284ab96f5eb919fb9e786aa0f76e6314ea69",
-  "privateSlot": 2,
-  "lastComparedAt": "2026-12-29T13:53:47.080Z",
+  "privateRef": "1b5c2bd2ab0bef1a0e702ea99716e7fa9a11e5852c5a083801d1c831a2d7e8f8",
+  "privateSlot": 0,
+  "lastComparedAt": "2026-12-29T14:09:12.284Z",
   "coverage": {
-    "checkedAt": "2026-12-29T13:53:07.487Z",
+    "checkedAt": "2026-12-29T14:08:11.783Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -220,8 +220,16 @@
       "hash": "c75b1ad0fe9a39779a3536fdf7549079073a56c16301564ca36800ddcfc3ebd4"
     },
     {
-      "detectedAt": "2026-12-29T06:08:07.431Z",
-      "hash": "0bef226f3056b7ef6c1410e8ec0b32062abf0b54ee3d5efc05319bee3d9e48f7"
+      "detectedAt": "2026-12-29T14:09:04.229Z",
+      "hash": "84e6753cfadfa4f0f6f28972737b9d657ba5a02e192c042747e40b1134b7a34a"
+    },
+    {
+      "detectedAt": "2026-12-29T14:09:04.229Z",
+      "hash": "787432c93aa2df1328fe80e160bdf1da3497aee743f43ccf61c34f10ffec5b7b"
+    },
+    {
+      "detectedAt": "2026-12-29T14:09:04.229Z",
+      "hash": "051e552e9ec62097a3617a3c4c964abadf582a698593fbabb18a739a81372dac"
     },
     {
       "detectedAt": "2026-12-29T13:38:44.201Z",
@@ -746,22 +754,6 @@
     {
       "detectedAt": "2026-12-29T06:23:38.554Z",
       "hash": "bcc30bed7785a7340665dc6bbeb2c347b35535261c9777b81ace08b4b9b45c9d"
-    },
-    {
-      "detectedAt": "2026-12-29T06:08:40.973Z",
-      "hash": "b723afc7c3906d8938aafd9406fd1f5f439ede25c70a0be8fc431c00ea593005"
-    },
-    {
-      "detectedAt": "2026-12-29T06:08:40.973Z",
-      "hash": "1a02d3558773f7024b1bddd1c64359586ea8c6c935cf03b668ce62577f02cfef"
-    },
-    {
-      "detectedAt": "2026-12-29T06:08:40.973Z",
-      "hash": "ed45103bce35f1b4dc6287865885f6380ef310599cae3a273612c03d4b63df5b"
-    },
-    {
-      "detectedAt": "2026-12-29T06:08:40.973Z",
-      "hash": "1dc417694e3086229afaa95703f6b39424f015e7f712d1bd6bdb19b50d2e57d1"
     }
   ],
   "events": []
