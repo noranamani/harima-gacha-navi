@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "631e25a880ae03e6113cbfea51b191bb85f1ace61fc8e544f47b16867057fac7",
-  "privateSlot": 0,
-  "lastComparedAt": "2026-12-29T20:23:35.216Z",
+  "privateRef": "9721149fc22993ac02b1519a3356c2e8b07208d56c30eeda793fc928a9ebc422",
+  "privateSlot": 1,
+  "lastComparedAt": "2026-12-29T20:38:50.868Z",
   "coverage": {
-    "checkedAt": "2026-12-29T20:23:07.317Z",
+    "checkedAt": "2026-12-29T20:38:08.610Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -106,58 +106,6 @@
     {
       "detectedAt": "2026-12-29T13:23:39.714Z",
       "hash": "39cf6653b0e9b53a877d6dd6e5ab676f7cc3cd0a7f22479449998b559dae982b"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "c0c2b837fb28b0636a05c72ec81a17fd18a36205e42950fe60d02b9da4d8b2b1"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "a41cdd0c034cdbecf4321d80d188c27d4f6b789048f0e510590d633d3cf25cd8"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "eeab5e148d154386fc463603752563dc526c3c8a1c77f347c75efcad5779a433"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "cabf686e3af818be6dbbbec86927c7b47bdc7de89c02d0666adf057e58b9031c"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "7ff9682edd272e046f9e125e2e9cdae1937910fc6cc96a4207d274ec5472b155"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "75c9cf9afeaf6e36f3356a83142f0148996e6b08236bcbed4206583c807687a0"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "e462835c7356be3adb496c8dfd71f93e98a7c86264a9a08f9515056890988a00"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "bfd0778fb41b8492f598ced55a29366986cfcf6936a21c96837a1b776d2f6f68"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "78219ed15baf4985b0f78c4c5ee3b9353e9fe9f79960b25b0689aece3ca5323e"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "0fd0f9c31ebdead4809d1bba0f1b11aa55f93216d5e89d78731da7bca3789b84"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "ec5587824342e6c03cce1058763b26ef175bd97cc2f8ea9ccd8cd8d23beca6d1"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "8338d78c03d5bc9b7fe8929979885281c151c07556bc2c5a804be0524032386c"
-    },
-    {
-      "detectedAt": "2026-12-29T12:38:36.881Z",
-      "hash": "033b5691b9f28f825e4d0fb3b70bc10e90893a9c3af22de70122d31d8f1e43cc"
     }
   ],
   "events": []
