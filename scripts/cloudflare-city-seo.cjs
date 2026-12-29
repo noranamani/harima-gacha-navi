@@ -33,7 +33,7 @@ function regionalPage(html,groups,countNames=new Set()){
   .replace(/<meta name="description" content="[^"]+">/,'<meta name="description" content="'+esc(description)+'">')
   .replace(marker,section+'<section class="grid" id="area-stores" aria-label="'+esc(city)+'の店舗一覧">');
 }
-function inventoryDirectory(groups,approved){
+function inventoryDirectory(groups,approved,regional=[]){
  if(approved?.publicationApproved!==true||approved?.schemaVersion!==1||
    !Array.isArray(approved.stores)||!approved.stores.length)return "";
  const names=new Set(approved.stores.map(s=>s.name));
@@ -53,6 +53,13 @@ function inventoryDirectory(groups,approved){
   }
  }
  if(seen.size!==names.size)throw Error("MISSING_PRODUCT_STORE");
+ for(const s of regional){
+   if(seen.has(s.name)||!s.catalog||s.catalog!==s.official+"item/")throw Error("REGIONAL_STORE_MISMATCH");
+   seen.add(s.name);
+   rows.push('<li id="shop-'+seen.size+'" tabindex="-1"><span>'+esc(s.area.name)+'</span><a data-regional-shop="'+esc(s.name)+'" href="'+esc(s.catalog)+
+    '" target="_blank" rel="noopener noreferrer">'+esc(s.name)+' ↗</a>'+
+    '<a class="area-return" href="/finder?area='+esc(s.area.id)+'">'+esc(s.area.name)+'の店舗を見る →</a></li>');
+ }
  return '<section class="notice" id="official-lists" aria-labelledby="lists-title">'+
   '<h2 id="lists-title">地域から公式の商品一覧を開く</h2>'+
   '<p>新着の表示がないときも、対象の'+rows.length+'店舗から探せます。店舗名を選ぶと公式サイトが別タブで開きます。出発前に最新の案内をご確認ください。</p>'+

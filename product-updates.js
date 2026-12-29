@@ -54,7 +54,19 @@
    const result=await fetch("data/product-links-history.json",{cache:"no-store"});
    if(!result.ok)throw Error("LISTING_UNAVAILABLE");
    const data=await result.json();
-   const now=Date.now(),events=select(data,shops,window.HARIMA_GACHA_CARDS,now);
+   const now=Date.now(),sources=new Map(shops);
+   window.HARIMA_COUNTS?.include(sources);
+   const events=select(data,sources,window.HARIMA_GACHA_CARDS,now);
+   if(window.HARIMA_COUNTS){
+    const named=new Map();
+    for(const e of events){
+     if(!named.has(e.store))named.set(e.store,[]);
+     named.get(e.store).push(e);
+    }
+    window.HARIMA_COUNTS.labels(named);
+   }
+   for(const a of document.querySelectorAll("a[data-regional-shop]"))
+    targets.set(a.dataset.regionalShop,a.closest("li")?.id);
    const compared=Date.parse(data.lastComparedAt);
    checked.textContent=Number.isFinite(compared)&&compared<=now?
     "最終比較　"+dateTime(compared)+"（日本時間）":"比較時刻は未確認です。";
@@ -66,7 +78,8 @@
    const render=()=>{
     if(timer!==null)clearTimeout(timer);
     const current=Date.now(),state=evidence(data,shops,current);
-    if(notice.textContent!==state.message)notice.textContent=state.message;
+    const message=(sources.size>shops.size?"定期巡回の"+shops.size+"店舗　":"")+state.message;
+    if(notice.textContent!==message)notice.textContent=message;
     notice.dataset.state=state.limited?"limited":"complete";
     const fresh=events.filter(e=>current>=Date.parse(e.detectedAt)&&current-Date.parse(e.detectedAt)<LIMIT);
     const deadlines=fresh.map(e=>Date.parse(e.detectedAt)+LIMIT);
@@ -86,7 +99,7 @@
     if(!visible.length){
      const p=document.createElement("p");
      p.textContent=state.limited?"現在表示できる新着記録はありません。下の公式一覧でもご確認ください。":
-      "直近8時間に"+(filter.value?"選択した店舗":"対象の店舗")+"で初めて検出した商品リンクはありません。";
+      "直近8時間に"+(filter.value?"選択した店舗":"対象の店舗")+"で表示できる新着商品名はありません。";
      target.append(p);return;
     }
     const list=document.createElement("ul");list.className="product-event-list";

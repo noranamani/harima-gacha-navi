@@ -15,7 +15,9 @@
       const links=[...card.querySelectorAll(".links a[href]")].filter(a=>api.safeInventoryUrl(a.href));
       if(links.length===1)shops.set(card.dataset.storeName,links[0].href);
     }
+    window.HARIMA_COUNTS?.include(shops);
     const entries=api.byStore(history,Date.now(),shops);
+    window.HARIMA_COUNTS?.labels(entries);
     for(const card of cards){
       const name=card.dataset.storeName;
       api.attach(card,entries.get(name)||[],document);

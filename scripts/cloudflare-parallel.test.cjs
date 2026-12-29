@@ -105,6 +105,8 @@ test("Cloudflare output includes city and product pages but not internal files o
  const listing=fs.readFileSync(path.join(out,"product-updates.html"),"utf8");
  const approved=JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8"));
  assert.equal((listing.match(/data-product-shop=/g)||[]).length,approved.stores.length);
+ assert.equal((listing.match(/data-regional-shop=/g)||[]).length,require("./regional-catalog.cjs").directory().filter(s=>s.countCheck).length);
+ assert.doesNotMatch(listing,/件数のみ/);
  assert.ok(listing.indexOf('src="store-card-gachas.js"')<listing.indexOf('src="product-updates.js"'));
  assert.ok(listing.includes('id="product-coverage"')&&listing.includes('id="official-lists"'));
  for(const id of ["product-coverage","product-result-count","product-checked-at","product-diff"]){

@@ -90,7 +90,7 @@ test("first day, restocks, short reads and outages cannot create a burst of fals
  const read=(old,n,h)=>counts.compare(old,counts.sample(west,html(west,n)),at+h*hour);
  const a=read({},0,0),b=read(a,1,23),c=read(b,2,24);
  assert.deepEqual(b.events,[]);
- assert.deepEqual(c.events,[{at:at+24*hour,count:1}]);
+ assert.deepEqual(c.events,[{at:at+24*hour,count:1,ids:c.seen.slice(-1)}]);
  assert.equal(counts.compare(c,[],at+25*hour),null);
  assert.deepEqual(read(c,0,25).events,c.events);
  assert.deepEqual(read(c,2,32).events,[]);
@@ -122,4 +122,37 @@ test("respect robots changes, rotation, access holds, and per-shop intervals",as
  assert.equal(deny.policy.allow,false);
  const hold=await counts.check(batch,state,{},async()=>({errorCode:"HTTP_403",accessHold:true}),at+2*hour);
  assert.equal(Object.values(hold.stores).filter(r=>r.accessHold).length,1);
+});
+test("regional names use the original branch and timestamp, remain private and are searchable",async()=>{
+ const at=Date.UTC(2026,11,29);
+ for(const row of rows){
+  const before=counts.compare({},counts.sample(row,html(row)),at-25*hour);
+  const state={policy:{at,allow:true},stores:{[row.url]:{...before,name:row.name,attempt:at-2*hour,success:at-hour}}};
+  const get=async url=>({body:html(row,1).replaceAll("説明文","<p>在庫：〇</p>試験用チャーム<p>300円(税込)</p>"),
+   response:{ok:true,url,headers:new Headers()}});
+  const items=[];
+  const data=await counts.check([row],state,{},get,at,items);
+  assert.doesNotMatch(JSON.stringify(data),/試験用|product_code/);
+  assert.equal(items.length,1);
+  const [event]=items;
+  assert.equal(event.name,"試験用チャーム");
+  assert.equal(event.store,row.name);
+  assert.equal(event.inventory,row.url);
+  assert.ok(event.url.endsWith("product_code=1020"));
+  const later=[];
+  await counts.check([row],data,{},get,at+hour,later);
+  assert.deepEqual(later,items);
+  const cards=require("../store-card-gachas.js"),feed={schemaVersion:1,lastComparedAt:event.detectedAt,events:items};
+  const shops=new Map([[row.name,row.url]]);
+  const grouped=cards.byStore(feed,at,shops);
+  assert.equal(grouped.get(row.name)[0].name,event.name);
+  assert.equal(cards.byStore(feed,at+8*hour,shops).size,0);
+  assert.equal(cards.byStore(feed,at,new Map([[row.name,row.url+"other"]])).size,0);
+  const f=require("../finder-core.js"),c=require("./regional-catalog.cjs");
+  const part=c.split(c.directory()).get("28");
+  if(part.stores.some(s=>s.name===row.name)){
+    const entries=f.index(part,grouped,()=>({count:1}));
+    assert.equal(f.select(entries,{mode:"product",q:"ちゃーむ"})[0].store.name,row.name);
+  }
+ }
 });

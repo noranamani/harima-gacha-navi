@@ -124,14 +124,17 @@ async function inspect(url, monitorContent, captureProducts, old, sample) {
     fs.writeFileSync(approvedPath,JSON.stringify(withCapture(next,now),null,2)+"\n");
     console.log("PRODUCT_CAPTURE: sampled "+productObservations.size+" approved stores, updated "+next.updated+", partial skipped "+next.skipped);
   }
-  // Isolate the optional count-only pass from product capture and the note feed.
+  // Pass labels only inside the isolated temporary directory of private-capture.
+  const regionalEvents=[];
   let linkCounts=previous.linkCounts;
   if(approved.publicationApproved===true){
     try{
       const counts=require("./source-counts.cjs");
-      linkCounts=await counts.check(counts.sources(stores),linkCounts,existing,(...args)=>{counters.requests++;return get(...args);},Date.now());
+      linkCounts=await counts.check(counts.sources(stores),linkCounts,existing,(...args)=>{counters.requests++;return get(...args);},Date.now(),regionalEvents);
     }catch(error){console.warn("LISTING_CHECK_SKIPPED",error.message);}
   }else linkCounts=undefined;
   fs.writeFileSync(file, JSON.stringify({schemaVersion: 1, lastCheckedAt: now, pages,linkCounts}, null, 2) + "\n");
+  if(process.argv.includes("--private-regional")&&regionalEvents.length)
+    fs.writeFileSync("regional-events.json",JSON.stringify(regionalEvents),{mode:0o600,flag:"wx"});
   console.log("HTTP_SUMMARY",counters);
 })().catch(error => {console.error(error); process.exitCode = 1;});

@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),vm=require("node:vm");
 const {execFileSync}=require("node:child_process");
-const {build}=require("./build-product-link-diff.cjs");
+const {build,uniqueEvents}=require("./build-product-link-diff.cjs");
 const {digest}=require("./source-http.cjs");
 const {readCapture}=require("./official-product-links.cjs");
 const endpoint="https://harima-gacha-feed.noranamani.workers.dev/weekly/";
@@ -58,6 +58,10 @@ async function capture(root,transfer=request,inspect){
   }else if(history.retentionDays!==30||!history.coverage||
     digest(input.stores)!==digest(previous.stores))throw Error("LEGACY_MISMATCH");
   readCapture(input,new Date());
+  // Keep the weekly snapshot, coverage and 9-day comparison scoped to
+  // the original stores. The Worker exposes the combined 8-hour tail.
+  const regional=history.events.filter(e=>e.regional===true);
+  history={...history,events:history.events.filter(e=>e.regional!==true)};
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"gacha-private-"));
   const temp=p=>path.join(dir,p);
   try{
@@ -66,7 +70,7 @@ async function capture(root,transfer=request,inspect){
       fs.copyFileSync(source(p),temp(p));
     write(temp(file("input")),input);
     if(inspect)inspect(dir);
-    else execFileSync(process.execPath,[path.join(__dirname,"check-page-updates.cjs")],
+    else execFileSync(process.execPath,[path.join(__dirname,"check-page-updates.cjs"),"--private-regional"],
       {cwd:dir,stdio:"inherit",env:{PATH:process.env.PATH,SystemRoot:process.env.SystemRoot||""}});
     // Retain 403/429 decisions even if the private write fails.
     fs.copyFileSync(temp("data/page-status.json"),source("data/page-status.json"));
@@ -78,6 +82,17 @@ async function capture(root,transfer=request,inspect){
     const result=build({input,previous,observed,history,storeMap,now,weekly:true});
     if(!result.snapshot?.coverage||result.migrating||result.snapshot.stores.some(x=>x.items.length>20))
       throw Error("INVALID_SAMPLE");
+    try{
+      const status=read(temp("data/page-status.json")).linkCounts;
+      const labels=temp("regional-events.json");
+      const latest=fs.existsSync(labels)?read(labels):[];
+      const allowed=new Map(require("./source-counts.cjs").sources([...storeMap.values()]).map(s=>[s.name,s.url]));
+      const recent=uniqueEvents([...regional,...latest],+now,true).filter(e=>
+        e.regional===true&&+now-Date.parse(e.detectedAt)<28800000&&
+        status?.policy?.allow===true&&allowed.has(e.store)&&allowed.get(e.store)===e.inventory&&
+        status.stores[e.inventory]?.name===e.store&&!input.stores.some(s=>s.name===e.store));
+      if(recent.length+result.history.events.length<=20000)result.history.events.push(...recent);
+    }catch{console.warn("REGIONAL_LABELS_SKIPPED");}
     const {pair,files}=separate(input,result,slot,now);
     const saved=await transfer(files.history.privateSlot,pair);
     if(saved.ref!==files.history.privateRef)throw Error("STORE_MISMATCH");
