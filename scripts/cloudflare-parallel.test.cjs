@@ -42,6 +42,19 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.ok(!fs.readFileSync(path.join(out,"index.html"),"utf8").includes("legacy-migration-start"));
  const storeHome=fs.readFileSync(path.join(out,"index.html"),"utf8");
  assert.ok(storeHome.includes('href="/finder"'));
+ const homeSource=fs.readFileSync(path.join(out,"home.js"),"utf8");
+ const parts=JSON.parse(homeSource.match(/window\.HARIMA_HOME_PARTS=(.+);\n/)[1]);
+ for(const part of parts){
+   assert.deepEqual(part,JSON.parse(fs.readFileSync(path.join(out,"catalog",part.pref.id+".json"),"utf8")));
+   assert.ok(storeHome.includes('href="/finder?pref='+part.pref.id+'"'));
+ }
+ assert.equal(parts.flatMap(p=>p.stores).length,require("./regional-catalog.cjs").directory().length);
+ assert.doesNotMatch(homeSource,/fantasy\.co\.jp|gashapon\.jp|item_details\.html|product_code=/);
+ assert.ok(storeHome.indexOf('id="recent-products-list"')<storeHome.indexOf('id="home-saved"'));
+ assert.ok(storeHome.indexOf('id="home-saved"')<storeHome.indexOf('id="area-directory"'));
+ assert.match(storeHome,/<option value="fresh">新着商品がある店舗を優先/);
+ for(const id of ["recent-products-list","home-saved","home-fresh","show-more","home-form"])
+   assert.equal(storeHome.split('id="'+id+'"').length,2,id);
  const finder=fs.readFileSync(path.join(out,"finder.html"),"utf8");
  assert.ok(finder.includes('rel="canonical" href="https://harima-gacha-navi.pages.dev/finder"'));
  const catalog=JSON.parse(fs.readFileSync(path.join(out,"catalog/28.json"),"utf8"));
@@ -129,7 +142,7 @@ test("Cloudflare output includes city and product pages but not internal files o
  assert.ok(home.includes("同じ運営者"));
  const quick=home.indexOf('aria-label="ガチャ情報のショートカット"');
  assert.ok(quick>0&&quick<home.indexOf('id="city"'));
- assert.ok(home.includes('href="product-updates.html">新着ガチャ一覧（直近8時間）'));
+ assert.ok(home.includes('href="product-updates.html">新着一覧へ'));
  assert.ok(home.includes('href="#area-directory"')&&home.includes('id="area-directory"'));
  assert.ok(home.includes('href="gacha-new-item-guide.html">新着情報の見方'));
  assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes('class="notice quick-nav"'));
