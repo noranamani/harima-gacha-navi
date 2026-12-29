@@ -31,7 +31,12 @@ test("legacy -> private -> retry: no names or URLs in product files, holds survi
  save(file("snapshot"),{schemaVersion:1,coverage,stores,updatedAt:checkedAt});
  save(file("history"),{schemaVersion:1,coverage,lastComparedAt:checkedAt,retentionDays:30,events:[]});
  const slots=new Map(),transfer=async(k,v)=>{if(!v)return slots.get(k);slots.set(k,v);return {ref:digest(v)}};
+ const regional=require("./source-counts.cjs").sources([])[0];
+ const extra={store:regional.name,inventory:regional.url,detectedAt:checkedAt,regional:true,
+   name:"Regional label",url:regional.url.split("/store/")[0]+"/item/item_details.html?product_code=1234567890123"};
  const inspect=d=>{
+  save(path.join(d,"data/page-status.json"),{linkCounts:{policy:{allow:true},stores:{[regional.url]:{name:regional.name}}}});
+  if(!slots.size)save(path.join(d,"regional-events.json"),[extra,extra,{...extra,store:"wrong"}]);
   const config=JSON.parse(fs.readFileSync(file("input",d)));
   config.stores[0].items=[2,3,4].map(item);
   save(file("input",d),withCapture({config,verifiedStores},new Date().toISOString()));
@@ -39,10 +44,15 @@ test("legacy -> private -> retry: no names or URLs in product files, holds survi
  for(let i=0;i<2;i++){
   await capture(root,transfer,inspect);
   assert.equal(read("history").privateSlot,i);
-  assert.equal(slots.get(i).history.events.length,1);
-  assert.equal(read("history").publicChecks.length,1);
+  const pair=slots.get(i);
+  assert.equal(pair.history.events.length,2);
+  assert.deepEqual(pair.history.events.filter(e=>e.regional),[extra]);
+  assert.equal(pair.snapshot.stores.length,8);
+  assert.equal(pair.history.coverage.monitoredCount,8);
+  assert.equal(pair.history.events.filter(e=>pair.snapshot.stores.some(s=>s.name===e.store)).length,1);
+  assert.equal(read("history").publicChecks.length,2);
   for(const k of ["input","snapshot","history","diff","observed"])
-    assert.doesNotMatch(JSON.stringify(read(k)),/product_code|Product[0-9]/);
+    assert.doesNotMatch(JSON.stringify(read(k)),/product_code|Product[0-9]|Regional label/);
  }
  const prior=read("history");
  await assert.rejects(capture(root,(k,v)=>v?{ref:"wrong"}:slots.get(k),d=>save(path.join(d,"data/page-status.json"),{hold:true})),/STORE_MISMATCH/);

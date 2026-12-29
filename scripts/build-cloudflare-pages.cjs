@@ -37,6 +37,7 @@ if(countRows.length){
 const paths=["index.html","product-updates.html","guide.html","about.html","privacy.html",...cityDirs.map(d=>"city/"+d+"/index.html")];
 const urls=[];
 const view=production?require("./visitor-catalog.cjs").visitors(root):null;
+if(view)for(const s of view.rows)s.countCheck=countNames.has(s.name);
 paths.push(...writeGuides(root,out,base,view));
 if(production){
  paths.push(require("./finder-page.cjs").writeFinder(root,out,base));
@@ -53,13 +54,13 @@ for(const file of paths){
  if(production&&file.startsWith("city/"))html=regionalPage(html,cityCatalog,countNames);
  if(countRows.length&&(["index.html","finder.html","product-updates.html"].includes(file)||file.startsWith("city/"))){
   html=html.replace("</head>",'<script src="/listing-counts.js"></script></head>');
-  if(file==="index.html")html=html.replace("対応は現在、確認済みのバンダイ公式8店舗です。","商品名を表示する8店舗に加え、別の"+countRows.length+"店舗で新規掲載の候補を件数で表示します。");
+  if(file==="index.html")html=html.replace("対応は現在、確認済みのバンダイ公式8店舗です。","新着の対象は計"+(8+countRows.length)+"店舗です。新着一覧と店舗検索で商品名を確認できます。");
   if(file==="product-updates.html")html=html.replace("直近8時間の新着</h2>","直近8時間の新着（商品名）</h2>")
-    .replace('<section class="notice" id="recent-list">','<section class="notice" id="listing-summary"><h2>新規掲載の候補（件数のみ）</h2><p>別の'+countRows.length+'店舗で、公式一覧の先頭ページに初めて現れた商品リンクを8時間表示します。商品名は各店の公式一覧でご確認ください。</p><div id="listing-counts" aria-live="polite"></div></section><section class="notice" id="recent-list">');
+    .replace('<section class="notice" id="recent-list">','<section class="notice" id="listing-summary"><h2>店舗別の確認状況</h2><p>約15分ごとに8店舗を確認し、さらに'+countRows.length+'店舗を順番に確認します。商品名は下の新着一覧にまとめて表示します。</p><div id="listing-counts" aria-live="polite"></div></section><section class="notice" id="recent-list">');
  }
  if(file==="product-updates.html"){
   const approved=JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8"));
-  const directory=inventoryDirectory(cityCatalog||readCityCatalog(root),approved);
+  const directory=inventoryDirectory(cityCatalog||readCityCatalog(root),approved,view?.rows.filter(s=>countNames.has(s.name)));
   html=html.replace("</main>",directory+"</main>");
   if(!directory)html=html.replace('<a href="#official-lists">地域別の公式一覧 ↓</a>',"");
  }

@@ -80,7 +80,7 @@
       }else reflect(fav,s);
     });
     head.append(el("span","city",a.name),fav);
-    const badge=s.inventory?"新着チェック対象":s.countCheck?"新着チェック対象（件数）":s.itemGuide?"公式一覧あり・自動検出なし":"店舗案内のみ";
+    const badge=s.inventory||s.countCheck?"新着チェック対象":s.itemGuide?"公式一覧あり・自動検出なし":"店舗案内のみ";
     box.append(head,el("h3","",s.name),el("p","finder-address",s.address+(s.facility?"　"+s.facility:"")),
       el("p","finder-type",badge+(s.checked?" ・ "+s.checked+" 確認":"")));
     const links=el("div","links");
@@ -127,10 +127,13 @@
     const now=Date.now();
     try{
       if(!feed)throw Error();
-      items=cards.byStore(feed,now,watched);
+      const sources=new Map(watched);
+      window.HARIMA_COUNTS?.include(sources);
+      items=cards.byStore(feed,now,sources);
+      window.HARIMA_COUNTS?.labels(items,false);
       const proof=window.HARIMA_PRODUCT_EVIDENCE(feed,watched,now);
       if(proof.limited)info.textContent=proof.message.replace("下の公式一覧","店舗の公式一覧");
-      else info.replaceChildren("商品名の新着チェック "+watched.size+"店舗　",el("span","checked-time",proof.checkedLabel+"（日本時間）"));
+      else info.replaceChildren("新着チェック "+sources.size+"店舗 ・ うち"+watched.size+"店舗の確認時刻　",el("span","checked-time",proof.checkedLabel+"（日本時間）"));
       info.dataset.state=proof.limited?"limited":"ok";
       if(proof.until>now)next=proof.until;
       for(const list of items.values())for(const i of list)next=Math.min(next,Date.parse(i.detectedAt)+8*3600000);

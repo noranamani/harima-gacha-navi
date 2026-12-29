@@ -1,6 +1,7 @@
 "use strict";
-// Compare link identifiers only. No product text, images, stock, prices or
-// individual product links in the output, private weekly feed or note.
+// Public state contains store-scoped identifiers only. The short product
+// labels travel separately through the existing private capture process.
+const {fromResponse}=require("./approved-sources.cjs");
 const {digest,blocked}=require("./source-http.cjs");
 const {onHold}=require("./source-policy.cjs");
 const {directory}=require("./regional-catalog.cjs");
@@ -39,9 +40,13 @@ function sources(stores,shops=directory()){
   }
   return results;
 }
+const identity=(url,code)=>digest([url,code]).slice(0,24);
+function visible(html){
+  return html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,"");
+}
 function sample({url,name},html){
   if(!html||html.length>600000||!/<\/html>/i.test(html))return [];
-  const body=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,"");
+  const body=visible(html);
   const title=body.match(/<h1\b[^>]*>([^<]+)<\/h1>/i)?.[1];
   if(!title||norm(title)!==norm(name))return [];
   const prefix=url.split("/store/")[0]+"/item/item_details.html";
@@ -52,7 +57,7 @@ function sample({url,name},html){
     const code=target.searchParams.get("product_code");
     if(target.username||target.password||target.origin+target.pathname!==prefix||
        target.searchParams.getAll("product_code").length!==1||!/^\d{1,18}$/.test(code))continue;
-    ids.add(digest([url,code]).slice(0,24));
+    ids.add(identity(url,code));
   }
   return ids.size>=8&&ids.size<=60?[...ids]:[];
 }
@@ -66,10 +71,29 @@ function compare(old,ids,now){
   // Bootstrap for a full day, including rotations. Rebaseline after long gaps.
   const start=prior.length&&now-old.success<24*HOUR?old.start:now;
   if(now-start>=24*HOUR&&added.length&&added.length<ids.length)
-    events.push({at:now,count:added.length});
+    events.push({at:now,count:added.length,ids:added});
   return {start,size:ids.length,success:now,events,seen:prior.concat(added).slice(-4000)};
 }
-async function check(rows,prev={},pages,get,now){
+function resolve(row,hit,next,now){
+  // A count alone never identifies a product. Match the exact store and
+  // canonical product code, preserving first detection on a later match.
+  const times=new Map();
+  for(const e of next.events){
+    if(e.at>now||now-e.at>=8*HOUR||!Array.isArray(e.ids)||e.ids.length!==e.count)continue;
+    for(const id of e.ids)times.set(id,e.at);
+  }
+  if(!times.size)return [];
+  const out=[];
+  for(const {name,url} of fromResponse(row.url,hit.response,visible(hit.body))){
+    const code=new URL(url).searchParams.get("product_code");
+    const at=times.get(identity(row.url,code));
+    if(!at||!url.startsWith(row.url.split("/store/")[0]+"/item/")||
+       /[<>\x00-\x1f]|在庫[：:]|円\s*[(（]税込/.test(name))continue;
+    out.push({store:row.name,inventory:row.url,name,url,detectedAt:new Date(at).toISOString(),regional:true});
+  }
+  return out;
+}
+async function check(rows,prev={},pages,get,now,products=[]){
   const state={policy:prev.policy||{},stores:{}};
   for(const {url,name} of rows){
     const r=prev.stores?.[url];
@@ -98,6 +122,10 @@ async function check(rows,prev={},pages,get,now){
       lastSuccessAt:new Date(now).toISOString(),status:"OBSERVED"}:
       {...old,attempt:now,status:"UNAVAILABLE",error:hit.errorCode||"CHECK_LIST",
         accessHold:hit.accessHold,retryAfter:hit.retryAfter};
+    if(next&&!hit.unchanged&&next.events.length){
+      try{products.push(...resolve(row,hit,next,now));}
+      catch{console.warn("REGIONAL_LABEL_UNAVAILABLE",row.name);}
+    }
     console.log("LISTING_COUNT",row.name,next?next.size:state.stores[row.url].error);
   }
   return state;
