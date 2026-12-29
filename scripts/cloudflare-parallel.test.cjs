@@ -47,7 +47,12 @@ test("Cloudflare output includes city and product pages but not internal files o
  const catalog=JSON.parse(fs.readFileSync(path.join(out,"catalog/28.json"),"utf8"));
  assert.equal(catalog.stores.filter(s=>s.legacy).length,32);
  assert.equal(catalog.stores.filter(s=>s.inventory).length,8);
- assert.ok(finder.includes("掲載"+catalog.stores.length+"店舗"));
+ assert.ok(finder.includes("掲載"+require("./regional-catalog.cjs").directory().length+"店舗"));
+ for(const name of ["index.html","product-updates.html","city/kobe-nishi/index.html","finder.html"]){
+   const html=fs.readFileSync(path.join(out,name),"utf8");
+   assert.doesNotMatch(html,/listing-summary|listing-counts|商品名を確認中|新規掲載候補/);
+   assert.match(html,/regional-sources\.js/);
+ }
  assert.ok(!fs.existsSync(path.join(out,"config")));
  for(const id of ["favorite-start","store-favorites","store-all","store-note","store-heading"]){
   assert.equal(storeHome.split('id="'+id+'"').length,2,id);

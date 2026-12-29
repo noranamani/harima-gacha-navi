@@ -2,7 +2,7 @@
 const stores=window.HARIMA_STORES||[];
 let pageStatus={};
 let newGachasByStore=new Map();
-(window.HARIMA_COUNTS?.status||fetch("data/page-status.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null)).then(data=>{if(data?.pages&&typeof data.pages==="object"&&!Array.isArray(data.pages)){pageStatus=data.pages;render()}}).catch(()=>{});
+(fetch("data/page-status.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null)).then(data=>{if(data?.pages&&typeof data.pages==="object"&&!Array.isArray(data.pages)){pageStatus=data.pages;render()}}).catch(()=>{});
 // The list of detected product links is intentionally separate from store
 // metadata, so a failed feed never hides existing store cards.
 fetch("data/product-links-history.json",{cache:"no-store"})
@@ -10,9 +10,8 @@ fetch("data/product-links-history.json",{cache:"no-store"})
   .then(history=>{
     if(!history||!window.HARIMA_GACHA_CARDS)return;
     const shops=new Map(stores.filter(s=>s.inventory).map(s=>[s.name,s.inventory]));
-    window.HARIMA_COUNTS?.include(shops);
+    window.HARIMA_REGIONAL?.include(shops);
     newGachasByStore=window.HARIMA_GACHA_CARDS.byStore(history,Date.now(),shops);
-    window.HARIMA_COUNTS?.labels(newGachasByStore);
     render();
   }).catch(()=>{});
 const localFormat=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric"});
@@ -133,7 +132,7 @@ function cell(parent,tag,text,cls){
 function createCard(s){
   const article=document.createElement("article");
   article.className="card";
-  if(window.HARIMA_COUNTS)article.dataset.storeName=s.name;
+  if(window.HARIMA_REGIONAL)article.dataset.storeName=s.name;
   cell(article,"span",s.city,"city");
   cell(article,"h3",s.name);
   cell(article,"p",s.description);
@@ -152,7 +151,7 @@ function createCard(s){
   }
   link("公式Xを見る",s.x);
   link("公式サイト",s.official);
-  link("公式の商品・在庫情報",s.inventory);
+  link("公式の商品・在庫情報",s.inventory||window.HARIMA_REGIONAL?.url(s.name));
   if(s.address)link("地図で場所を見る","https://www.google.com/maps/search/?api=1&query="+
                     encodeURIComponent(s.address+" "+s.name),"map-link");
   const status=(s.inventory||s.official)?cell(article,"p","","update-status"):null;
@@ -168,7 +167,6 @@ function createCard(s){
       products=newGachasByStore;
       window.HARIMA_GACHA_CARDS?.attach(article,products.get(s.name)||[],document);
     }
-    window.HARIMA_COUNTS?.paint(article,s.name);
     sync?.();
   }};
 }

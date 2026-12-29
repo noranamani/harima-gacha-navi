@@ -6,7 +6,7 @@
     query=byId("query"),favorite=byId("favorite"),found=byId("found"),more=byId("more"),
     info=byId("source-state"),summary=byId("summary");
   const modes=Array.from(document.querySelectorAll("[data-mode]")),step=12;
-  let entries=[],part=null,feed=null,mode="",limit=step,generation=0,expiry,metric;
+  let catalogs=[],entries=[],part=null,feed=null,mode="",limit=step,generation=0,expiry,metric;
   const local=new URLSearchParams(location.search);
   const requested=local.get("area");
   const view=local.get("view");
@@ -88,6 +88,8 @@
     if(s.itemGuide&&!s.inventory&&cards.safeInventoryUrl(s.itemGuide))links.append(link("公式商品一覧を見る",s.itemGuide,true));
     if(!s.legacy&&/^https:\/\/bandainamco-am\.co\.jp\/others\/(?:gashapon-bandai-officialshop|capsule-toy-store)\/store\/[a-z0-9_-]+\/$/.test(s.official))
       links.append(link("公式店舗案内",s.official,true));
+    if(s.chain==="local"&&["https://yume-konda.com/guide/","https://www.awaji-taiken.com/"].includes(s.official))
+      links.append(link("公式施設案内",s.official,true));
     if(s.x&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.x))links.append(link("公式X",s.x,true));
     if(s.sharedX&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.sharedX))links.append(link("公式X（2店共通）",s.sharedX,true));
     if(s.brandX&&/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(s.brandX))links.append(link("公式X（ブランド）",s.brandX,true));
@@ -95,7 +97,6 @@
       links.append(link("公式Instagram",s.instagram,true));
     if(a.slug&&/^[a-z0-9-]+$/.test(a.slug))links.append(link("地域の店舗・地図","/city/"+a.slug+"/"));
     box.append(links);
-    if(s.countCheck)window.HARIMA_COUNTS?.paint(box,s.name,false);
     if(items.length)cards.attach(box,items,document);
     return box;
   }
@@ -103,7 +104,7 @@
     if(!part)return;
     const results=core.select(entries,{q:query.value,district:district.value,area:area.value,
       chain:chain.value,favorite:favorite.checked,mode},stars.has);
-    const latest=r=>Date.parse(r.items[0]?.detectedAt)||window.HARIMA_COUNTS?.get(r.store.name)?.latest||0;
+    const latest=r=>Date.parse(r.items[0]?.detectedAt)||0;
     results.sort((a,b)=>latest(b)-latest(a)||
       a.store.area.localeCompare(b.store.area)||a.store.id.localeCompare(b.store.id));
     const size=Math.min(limit,results.length);
@@ -128,11 +129,11 @@
     try{
       if(!feed)throw Error();
       const sources=new Map(watched);
-      window.HARIMA_COUNTS?.include(sources);
+      for(const s of part.stores)if(s.countCheck&&window.HARIMA_REGIONAL?.url(s.name)===s.itemGuide&&cards.safeInventoryUrl(s.itemGuide))sources.set(s.name,s.itemGuide);
       items=cards.byStore(feed,now,sources);
-      window.HARIMA_COUNTS?.labels(items,false);
-      const proof=window.HARIMA_PRODUCT_EVIDENCE(feed,watched,now);
-      if(proof.limited)info.textContent=proof.message.replace("下の公式一覧","店舗の公式一覧");
+      const proof=watched.size?window.HARIMA_PRODUCT_EVIDENCE(feed,watched,now):
+        {limited:false,message:"店舗別の公式一覧を順番に確認しています。初回の比較には24時間以上かかります。"};
+      if(!watched.size||proof.limited)info.textContent=proof.message.replace("下の公式一覧","店舗の公式一覧");
       else info.replaceChildren("新着チェック "+sources.size+"店舗 ・ うち"+watched.size+"店舗の確認時刻　",el("span","checked-time",proof.checkedLabel+"（日本時間）"));
       info.dataset.state=proof.limited?"limited":"ok";
       if(proof.until>now)next=proof.until;
@@ -143,7 +144,7 @@
       info.dataset.state="limited";
     }
     if(Number.isFinite(next))expiry=setTimeout(update,Math.max(1,next-now+1));
-    entries=core.index(part,items,window.HARIMA_COUNTS?.get);
+    entries=catalogs.flatMap(c=>core.index(c,items));
     render();
   }
   function change(){
@@ -157,18 +158,28 @@
     },700);
   }
   async function load(code,wanted){
-    if(!/^\d{2}$/.test(code))return;
+    if(code&&!/^\d{2}$/.test(code))return;
     const token=++generation;
     clearTimeout(expiry);
     part=null;feed=null;entries=[];limit=step;
     found.replaceChildren();summary.textContent="";more.hidden=true;
     info.textContent="店舗情報を読み込んでいます。";
     try{
-      const catalog=await json("/catalog/"+code+".json");
+      const codes=code?[code]:[...pref.options].map(o=>o.value).filter(v=>/^\d{2}$/.test(v));
+      const parts=await Promise.allSettled(codes.map(async id=>{
+        const c=await json("/catalog/"+id+".json");
+        if(c.pref.id!==id)throw Error();
+        core.index(c);
+        return c;
+      }));
       if(token!==generation)return;
-      if(catalog.pref.id!==code)throw Error();
-      entries=core.index(catalog,new Map(),window.HARIMA_COUNTS?.get);
-      part=catalog;
+      catalogs=parts.filter(r=>r.status==="fulfilled").map(r=>r.value);
+      byId("catalog-warning").textContent=parts.flatMap((r,i)=>r.status==="rejected"?
+        [[...pref.options].find(o=>o.value===codes[i]).text+"の一覧を読み込めませんでした。"]:[]).join(" ");
+      if(!catalogs.length)throw Error();
+      entries=catalogs.flatMap(c=>core.index(c));
+      part={stores:catalogs.flatMap(c=>c.stores)};
+      for(const k of ["areas","chains","parents"])part[k]=Object.assign({},...catalogs.map(c=>c[k]));
       stars.register(part.stores.map(core.key));
       const districts=[...new Set(Object.values(part.areas).map(a=>a.district))];
       options(district,"すべての地域",districts.map(d=>[d,d]));
@@ -198,18 +209,19 @@
   byId("clear").addEventListener("click",()=>{
     choose("");district.value="";areas();chain.value="";query.value="";favorite.checked=false;
     byId("favorite-state").textContent="";
-    change();query.focus();
+    if(pref.value){pref.value="";load("");}else change();
+    query.focus();
   });
   more.addEventListener("click",()=>{
     const start=limit;limit+=step;render();
     const heading=found.children[start]?.querySelector("h3");
     if(heading){heading.tabIndex=-1;heading.focus();}
   });
-  document.addEventListener("harima:counts",update);
   document.addEventListener("harima:favorites-sync",render);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&part)update();});
   if(view==="favorites")favorite.checked=true;
   else if(["product","social","catalog","monitored"].includes(view))choose(view);
+  if([...pref.options].some(o=>o.value===local.get("pref")))pref.value=local.get("pref");
   if(requested&&/^\d{5}$/.test(requested)&&[...pref.options].some(o=>o.value===requested.slice(0,2)))pref.value=requested.slice(0,2);
   load(pref.value,requested);
 })();

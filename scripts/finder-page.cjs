@@ -7,13 +7,13 @@ function page(view,base){
   return `<!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>兵庫県のガチャガチャ店舗検索｜地域・チェーン・新着商品から探す | 播磨ガチャ入荷ナビ</title>
-<meta name="description" content="兵庫県でガチャガチャを探すときに、地域・チェーン・店名で店舗を絞り込み。直近8時間に公式一覧で初めて検出した商品の検索、店舗公式Xや施設案内の確認ができます。">
+<title>兵庫・大阪・京都のガチャガチャ店舗検索｜地域・チェーン・新着商品から探す | 播磨ガチャ入荷ナビ</title>
+<meta name="description" content="兵庫県・大阪府・京都府でガチャガチャを探すときに、地域・チェーン・店名で店舗を絞り込み。直近8時間に公式一覧で初めて検出した商品の検索、店舗公式Xや施設案内の確認ができます。">
 <link rel="canonical" href="${base}finder"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="finder.css">
 </head><body>
 <header><div class="wrap finder-hero">
 <a href="./">‹ 播磨ガチャ入荷ナビ</a>
-<h1>兵庫のガチャを探す</h1>
+<h1>兵庫・大阪・京都のガチャを探す</h1>
 <p>掲載${view.total}店舗からお店や新着商品を検索。</p>
 <svg class="capsules" viewBox="0 0 180 120" fill="none" aria-hidden="true">
 <g transform="translate(64 66) rotate(28)"><circle r="43" fill="#def6ff"/><path d="M-43 0a43 43 0 0 0 86 0" fill="#ffbd54"/>
@@ -28,7 +28,7 @@ function page(view,base){
 <div class="finder-top"><label for="query">キーワード</label><button id="clear" type="button">条件をクリア</button></div>
 <input type="search" id="query" maxlength="100" placeholder="例　明石、ミニチュア" autocomplete="off" aria-controls="found">
 <div class="finder-selects">
-<label${view.files.size===1?' hidden':''}>都道府県<select id="pref">${view.options}</select></label>
+<label${view.files.size===1?' hidden':''}>都道府県<select id="pref"><option value="">すべての府県</option>${view.options}</select></label>
 <label>地域<select id="district"></select></label>
 <label>市区町<select id="area"></select></label>
 <label>チェーン<select id="chain"></select></label>
@@ -41,6 +41,7 @@ function page(view,base){
 <button type="button" data-mode="monitored" aria-pressed="false">新着チェック対象</button>
 <label><input type="checkbox" id="favorite">お気に入り</label>
 </div></div>
+<div id="catalog-warning" role="status"></div>
 <p id="source-state" role="status">検索条件が表示されない場合は、下の地域一覧からも探せます。</p>
 <div class="links"><a href="/gacha-area-guide#places">全店の売場・規模を比べる</a><a href="/tools#plan">☆のお店を時間と予算で比べる</a></div>
 <p class="finder-note">直近8時間の新着を商品名で検索できます。入荷や在庫は未確認です。<a href="/gacha-new-item-guide">新着の見方</a></p>

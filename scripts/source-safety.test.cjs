@@ -243,13 +243,13 @@ test("isolated guide-only rehearsal removes the raw history redirect, preserves 
  assert.doesNotMatch(read("_redirects"),/product-links-history/);
  assert.match(read("_redirects"),/page-status/);
  assert.deepEqual(JSON.parse(read("data/product-links-history.json")).events,[]);
- assert.equal(JSON.parse(read("catalog/28.json")).stores.length,43);
+ assert.equal(JSON.parse(read("catalog/28.json")).stores.length,45);
  assert.doesNotMatch(read("catalog/28.json"),/"inventory":/);
  assert.doesNotMatch(read("stores.js"),/"inventory":/);
  for(const s of result.links)assert.ok(read("stores.js").includes(s.official));
  assert.match(read("gacha-area-guide.html"),/自動で新着を確認するのは0店/);
  assert.match(read("tools.html"),/予算/);
- assert.match(read("finder.html"),/43/);
+ assert.match(read("finder.html"),/掲載53店舗/);
  assert.equal((read("sitemap.xml").match(/<loc>/g)||[]).length,18);
 });
 

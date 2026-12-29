@@ -24,7 +24,7 @@ function reviewCandidate(store){
 }
 function sources(stores,shops=directory()){
   const registered=new Set(register.map(r=>r.legacyName));
-  const results=shops.filter(s=>s.countCheck).map(s=>({name:s.name,url:s.itemGuide}));
+  const results=shops.filter(s=>s.countCheck).map(s=>({name:s.name,url:s.itemGuide,...(/^(26|27)/.test(s.area)?{expansion:true}:{})}));
   // Owner-submitted stores.js entries outside the original regional directory.
   for(const store of stores){
     if(registered.has(store.name))continue;
@@ -99,8 +99,11 @@ async function check(rows,prev={},pages,get,now,products=[]){
     const r=prev.stores?.[url];
     state.stores[url]=r?.name===name?r:{name};
   }
-  const due=rows.filter(({url})=>now-(state.stores[url].attempt||0)>=HOUR)
-    .sort((a,b)=>(state.stores[a.url].attempt||0)-(state.stores[b.url].attempt||0)).slice(0,3);
+  const eligible=rows.filter(({url})=>now-(state.stores[url].attempt||0)>=HOUR)
+    .sort((a,b)=>(state.stores[a.url].attempt||0)-(state.stores[b.url].attempt||0));
+  // Preserve the existing Hyogo rotation and the shared host backoff.
+  const due=[...eligible.filter(r=>!r.expansion).slice(0,3),
+    ...eligible.filter(r=>r.expansion).slice(0,2)];
   const held=()=>blocked(pages,robots,now)||blocked({...state.stores,[robots]:state.policy},robots,now);
   if(!due.length||held())return state;
   if(!state.policy.at||now-state.policy.at>=(state.policy.allow?24:1)*HOUR){

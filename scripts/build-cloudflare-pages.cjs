@@ -32,7 +32,7 @@ const countRows=production&&JSON.parse(fs.readFileSync(path.join(root,"data/prod
 const countNames=new Set(countRows.map(s=>s.name));
 if(countRows.length){
  const code=fs.readFileSync(path.join(root,"listing-counts.js"),"utf8");
- fs.writeFileSync(path.join(out,"listing-counts.js"),"window.HARIMA_COUNT_ROWS="+JSON.stringify(countRows)+";\n"+code);
+ fs.writeFileSync(path.join(out,"regional-sources.js"),"window.HARIMA_REGIONAL_ROWS="+JSON.stringify(countRows)+";\n"+code);
 }
 const paths=["index.html","product-updates.html","guide.html","about.html","privacy.html",...cityDirs.map(d=>"city/"+d+"/index.html")];
 const urls=[];
@@ -53,10 +53,9 @@ for(const file of paths){
  html=html.replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+url+'">');
  if(production&&file.startsWith("city/"))html=regionalPage(html,cityCatalog,countNames);
  if(countRows.length&&(["index.html","finder.html","product-updates.html"].includes(file)||file.startsWith("city/"))){
-  html=html.replace("</head>",'<script src="/listing-counts.js"></script></head>');
+  html=html.replace("</head>",'<script src="/regional-sources.js"></script></head>');
   if(file==="index.html")html=html.replace("対応は現在、確認済みのバンダイ公式8店舗です。","新着の対象は計"+(8+countRows.length)+"店舗です。新着一覧と店舗検索で商品名を確認できます。");
-  if(file==="product-updates.html")html=html.replace("直近8時間の新着</h2>","直近8時間の新着（商品名）</h2>")
-    .replace('<section class="notice" id="recent-list">','<section class="notice" id="listing-summary"><h2>店舗別の確認状況</h2><p>約15分ごとに8店舗を確認し、さらに'+countRows.length+'店舗を順番に確認します。商品名は下の新着一覧にまとめて表示します。</p><div id="listing-counts" aria-live="polite"></div></section><section class="notice" id="recent-list">');
+  if(file==="product-updates.html")html=html.replace("直近8時間の新着</h2>","直近8時間の新着（商品名）</h2>");
  }
  if(file==="product-updates.html"){
   const approved=JSON.parse(fs.readFileSync(path.join(root,"data/product-links-input.json"),"utf8"));
@@ -69,7 +68,9 @@ for(const file of paths){
  // Put the primary destination above the filters, not below the store cards.
  if(file==="index.html"&&production){
   const quick='<nav class="notice quick-nav" aria-label="ガチャ情報のショートカット"><h2>ガチャ情報を探す</h2>'+
-   '<div class="links"><a href="/finder">地域・チェーンで探す（'+view.rows.length+'店）</a><a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
+   '<div class="links"><a href="/finder">地域・チェーンで探す（'+view.rows.length+'店）</a>'+
+   '<a href="/finder?pref=28">兵庫県</a><a href="/finder?pref=27">大阪府</a><a href="/finder?pref=26">京都府</a>'+
+   '<a href="product-updates.html">新着ガチャ一覧（直近8時間）</a>'+
    '<a href="#category">店舗タイプ・両替機で探す</a><a href="/finder?view=favorites">お気に入りから探す</a>'+
    '<a href="/gacha-shopping-route">ガチャ巡りガイド</a><a class="outing-cta" href="/tools">無料ツール｜予算・訪問・持ち物</a>'+
    '<a href="#area-directory">市町村別の店舗一覧</a><a href="gacha-new-item-guide.html">新着情報の見方</a></div>'+

@@ -13,7 +13,7 @@
   if(!c||!Number.isFinite(at)||at>compared||!shops.size||c.monitoredCount!==shops.size||
     !Array.isArray(c.verifiedStores)||new Set(c.verifiedStores).size!==c.verifiedStores.length||
     !c.verifiedStores.every(n=>shops.has(n)))
-   return {limited:true,message:"店舗別の確認状況は不明です。新着がなくても、下の公式一覧から探せます。"};
+   return {limited:true,message:"最新の比較結果を取得できません。新着がなくても、下の公式一覧から探せます。"};
   const count=c.verifiedStores.length;
   const text=dateTime(at)+"（日本時間）の確認　"+shops.size+"店舗中"+count+"店舗の一覧を取得。";
   if(now-at>=HOUR)return {limited:true,message:text+"更新が遅れています。最新の掲載は各店でご確認ください。"};
@@ -55,16 +55,8 @@
    if(!result.ok)throw Error("LISTING_UNAVAILABLE");
    const data=await result.json();
    const now=Date.now(),sources=new Map(shops);
-   window.HARIMA_COUNTS?.include(sources);
+   window.HARIMA_REGIONAL?.include(sources);
    const events=select(data,sources,window.HARIMA_GACHA_CARDS,now);
-   if(window.HARIMA_COUNTS){
-    const named=new Map();
-    for(const e of events){
-     if(!named.has(e.store))named.set(e.store,[]);
-     named.get(e.store).push(e);
-    }
-    window.HARIMA_COUNTS.labels(named);
-   }
    for(const a of document.querySelectorAll("a[data-regional-shop]"))
     targets.set(a.dataset.regionalShop,a.closest("li")?.id);
    const compared=Date.parse(data.lastComparedAt);
@@ -78,7 +70,7 @@
    const render=()=>{
     if(timer!==null)clearTimeout(timer);
     const current=Date.now(),state=evidence(data,shops,current);
-    const message=(sources.size>shops.size?"定期巡回の"+shops.size+"店舗　":"")+state.message;
+    const message=(sources.size>shops.size?"対象のうち"+(sources.size-shops.size)+"店舗は順番に巡回します。残りの"+shops.size+"店舗の比較結果　":"")+state.message;
     if(notice.textContent!==message)notice.textContent=message;
     notice.dataset.state=state.limited?"limited":"complete";
     const fresh=events.filter(e=>current>=Date.parse(e.detectedAt)&&current-Date.parse(e.detectedAt)<LIMIT);
@@ -126,7 +118,7 @@
    render();
   }catch{
    filter.disabled=true;
-   notice.textContent="店舗別の確認状況は不明です。下の公式商品一覧は引き続き使えます。";
+   notice.textContent="最新の比較結果を取得できません。下の公式商品一覧は引き続き使えます。";
    notice.dataset.state="limited";
    checked.textContent="確認日時を取得できません。";
    counter.textContent="—";
