@@ -10,7 +10,7 @@
     if(data.schemaVersion!==1||!Array.isArray(data.events))throw Error("invalid");
     const period=8*60*60*1000;
     const valid=data.events.filter(e=>{
-      if(!e||typeof e.name!=="string"||typeof e.store!=="string")return false;
+      if(!e||typeof e.name!=="string"||!e.name.trim()||typeof e.store!=="string")return false;
       if(!Number.isFinite(Date.parse(e.detectedAt)))return false;
       try{
         const u=new URL(e.url);

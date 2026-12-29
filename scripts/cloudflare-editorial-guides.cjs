@@ -50,7 +50,7 @@ function writeGuides(root,out,base,view){
   bodies[0]=guidance.areaGuide(view);
   bodies[1]=guidance.shoppingGuide(view)+shopping;
   bodies[2]=guidance.itemGuide(view)+newItem;
-  descs[0]="兵庫県の掲載"+view.rows.length+"店舗を市区町別に比較。施設や売場、設置面数と種類の違い、目的別の選び方をまとめます。";
+  descs[0]="兵庫・大阪・京都の掲載"+view.rows.length+"店舗を市区町別に比較。施設や売場、設置面数と種類の違い、目的別の選び方をまとめます。";
   descs[1]="家族の予算を守りながら、姫路・加古川・明石・神戸で買い物のついでに立ち寄るお店を選ぶ方法。";
   descs[2]="欲しいガチャが検索に出ないときの探し方。発売日・入荷日・新着時刻の違いとSNS、公式一覧の使い分けを解説します。";
  }

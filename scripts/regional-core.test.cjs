@@ -12,9 +12,16 @@ const now=Date.parse("2026-12-18T01:00:00Z"),hour=3600000;
 const at=d=>new Date(now+d).toISOString();
 test("one public catalog per populated prefecture, no withheld sources or unverified regions",()=>{
   const built=output(shops);
-  assert.deepEqual([...built.files.keys()],["catalog/28.json"]);
+  assert.deepEqual([...built.files.keys()],["catalog/28.json","catalog/27.json","catalog/26.json"]);
   const part=JSON.parse(built.files.get("catalog/28.json"));
-  assert.equal(part.stores.length,shops.length);
+  assert.equal(part.stores.length,45);
+  const all=[...built.files.values()].flatMap(raw=>finder.index(JSON.parse(raw)));
+  assert.equal(all.length,shops.length);
+  assert.equal(finder.select(all,{pref:"27",mode:"monitored"}).length,5);
+  assert.equal(finder.select(all,{pref:"26",mode:"monitored"}).length,3);
+  assert.equal(finder.select(all,{area:"27100"}).length,2);
+  assert.equal(finder.select(all,{area:"26100"}).length,2);
+  assert.equal(finder.select(all,{q:"福知山"}).length,1);
   assert.doesNotMatch(built.guides,/新温泉町/);
   assert.ok(built.guides.includes("/city/kobe-nishi/"));
   assert.equal(part.stores.filter(s=>s.inventory).length,8);
@@ -109,13 +116,13 @@ test("full width, kana, product, area, X, favorite and chain filters can combine
 const sample={storeId:legacy[1].id,chain:"bandai",kind:"arrival",product:"試験商品",publishedAt:at(-500),
   detectedAt:at(-100),url:legacy[1].x+"/status/123",revision:1};
 const parse=r=>manual(r,storeMap,now);
-test("Hyogo count-only shops remain outside named inventory collection",()=>{
+test("Hyogo covers ten districts and keeps local guides out of automatic checks",()=>{
   const part=split(shops).get("28"),all=finder.index(part);
   const areas=Object.values(part.areas);
-  assert.equal(shops.length,43);
-  assert.equal(areas.length,19);
-  assert.equal(new Set(areas.map(a=>a.parent||a.id)).size,16);
-  assert.equal(new Set(areas.map(a=>a.district)).size,8);
+  assert.equal(shops.length,53);
+  assert.equal(areas.length,21);
+  assert.equal(new Set(areas.map(a=>a.parent||a.id)).size,18);
+  assert.equal(new Set(areas.map(a=>a.district)).size,10);
   assert.equal(part.parents["28100"].name,"神戸市");
   assert.equal(finder.select(all,{area:"28100"}).length,7);
   assert.equal(finder.select(all,{area:"28110"}).length,1);
@@ -123,11 +130,15 @@ test("Hyogo count-only shops remain outside named inventory collection",()=>{
   assert.equal(finder.select(all,{mode:"social"}).length,26);
   assert.equal(finder.select(all,{mode:"catalog"}).length,20);
   assert.equal(shops.filter(s=>s.instagram).length,4);
-  assert.equal(shops.filter(s=>s.x).length,23);
+  assert.equal(shops.filter(s=>s.x).length,31);
   assert.equal(shops.filter(s=>s.sharedX).length,2);
   assert.equal(shops.filter(s=>s.brandX).length,1);
   for(const s of shops.filter(s=>!s.legacy)){
     assert.ok(s.sourceId==="link-"+s.id&&!s.inventory&&s.checked&&s.official);
+    if(s.chain==="local"){
+      assert.ok(!s.itemGuide&&!s.countCheck&&s.area.startsWith("28"));
+      continue;
+    }
     assert.equal(s.itemGuide,s.official+"item/");
     assert.equal(require("../store-card-gachas.js").safeInventoryUrl(s.itemGuide),true);
     assert.equal(finder.key(s),s.id);

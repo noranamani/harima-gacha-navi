@@ -15,7 +15,7 @@ function toolsPage(view,base){
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ガチャ予算計算・お店巡りの計画とコレクション管理 | 播磨ガチャ入荷ナビ</title>
-<meta name="description" content="ガチャの予算と回数を計算。兵庫のお気に入り店舗を並べ、移動・滞在・帰りの時間と予算から何店まで回れるか試せます。欲しいもの、重複や支払額も端末内で整理できます。">
+<meta name="description" content="ガチャの予算と回数を計算。兵庫・大阪・京都のお気に入り店舗を並べ、移動・滞在・帰りの時間と予算から何店まで回れるか試せます。欲しいもの、重複や支払額も端末内で整理できます。">
 <link rel="canonical" href="${base}tools"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css">
 </head><body>
 <header><div class="wrap toolkit-hero"><a href="./">‹ 播磨ガチャ入荷ナビ</a>

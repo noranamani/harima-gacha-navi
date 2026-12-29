@@ -36,7 +36,7 @@
     if(shops&&(!Number.isFinite(compared)||compared>nowMs))return new Map();
     const filtered=history.events.filter(e=>{
       if(!e||typeof e.store!=="string"||!e.store.trim()||e.store.length>200||
-         typeof e.name!=="string"||e.name.length<2||e.name.length>180||
+         typeof e.name!=="string"||e.name.trim().length<2||e.name.length>180||
          /[\x00-\x1f<>]/.test(e.name)||typeof e.detectedAt!=="string")return false;
       const when=Date.parse(e.detectedAt);
       if(!Number.isFinite(when)||when>nowMs||nowMs-when>=PERIOD_MS)return false;

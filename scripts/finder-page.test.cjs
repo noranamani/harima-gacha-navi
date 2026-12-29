@@ -11,7 +11,7 @@ test("directory has static orientation and legacy exits but no injected products
   assert.ok(html.includes("/city/kobe-nishi/"));
   assert.ok(html.includes('id="shop-links"'));
   const extra=directory().filter(s=>!s.legacy);
-  assert.equal(extra.length,11);
+  assert.equal(extra.length,21);
   for(const s of extra)assert.ok(html.includes('href="'+s.official+'" target="_blank" rel="noopener noreferrer"'));
   assert.doesNotMatch(html,/https:\/\/x\.com\/|https:\/\/www\.instagram\.com\//);
   assert.ok(html.includes("商品の掲載順と入荷順"));

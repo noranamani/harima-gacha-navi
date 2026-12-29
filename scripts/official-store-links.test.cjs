@@ -99,7 +99,7 @@ test("first day, restocks, short reads and outages cannot create a burst of fals
  const catalog=require("./regional-catalog.cjs");
  const entries=finder.index(catalog.split(catalog.directory()).get("28"),new Map(),
    name=>name===west.name?{count:1}:null);
- assert.equal(finder.select(entries,{q:"西神戸",mode:"product"}).length,1);
+ assert.equal(finder.select(entries,{q:"西神戸",mode:"product"}).length,0);
  assert.equal(finder.select(entries,{q:"未知の商品",mode:"product"}).length,0);
 });
 test("respect robots changes, rotation, access holds, and per-shop intervals",async()=>{
@@ -149,10 +149,31 @@ test("regional names use the original branch and timestamp, remain private and a
   assert.equal(cards.byStore(feed,at+8*hour,shops).size,0);
   assert.equal(cards.byStore(feed,at,new Map([[row.name,row.url+"other"]])).size,0);
   const f=require("../finder-core.js"),c=require("./regional-catalog.cjs");
-  const part=c.split(c.directory()).get("28");
-  if(part.stores.some(s=>s.name===row.name)){
+  const part=[...c.split(c.directory()).values()].find(p=>p.stores.some(s=>s.name===row.name));
+  if(part){
     const entries=f.index(part,grouped,()=>({count:1}));
     assert.equal(f.select(entries,{mode:"product",q:"ちゃーむ"})[0].store.name,row.name);
   }
  }
+});
+
+test("new prefectures use separate slots, with identical hour and host holds",async()=>{
+ const at=Date.UTC(2026,11,29),seen=new Set();
+ let state;
+ for(let i=0;i<4;i++){
+   const cycle=[];
+   state=await counts.check(rows,state,{},async url=>{
+     if(url.endsWith("/robots.txt"))return {body:"User-agent: *"};
+     const row=rows.find(r=>r.url===url);
+     assert.ok(!seen.has(url));seen.add(url);cycle.push(row);
+     return {body:html(row),response:{headers:new Headers()}};
+   },at+i*hour/4);
+   assert.equal(cycle.filter(s=>s.expansion).length,2);
+   assert.equal(cycle.filter(s=>!s.expansion).length,3);
+ }
+ assert.equal(seen.size,20);
+ assert.ok(Object.values(state.stores).every(s=>!s.events.length));
+ const denied=async()=>{throw Error("unexpected fetch");};
+ await counts.check(rows,state,{},denied,at+hour-1);
+ await counts.check(rows,state,{[west.url]:{accessHold:true}},denied,at+hour);
 });

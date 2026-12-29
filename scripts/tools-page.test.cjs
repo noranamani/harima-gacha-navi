@@ -143,8 +143,8 @@ test("versioned, bounded browser backup rejects foreign keys, stale IDs, malicio
 });
 test("every reviewed shop maps to the same favorite and a non-promotional, local-only tool",()=>{
   const html=toolsPage(view,"https://harima-gacha-navi.pages.dev/");
-  assert.equal(ids.size,43);assert.equal(view.groups.size,19);
-  assert.equal(view.rows.filter(s=>s.catalog).length,20);
+  assert.equal(ids.size,53);assert.equal(view.groups.size,28);
+  assert.equal(view.rows.filter(s=>s.catalog).length,28);
   assert.equal(view.rows.filter(s=>s.watched).length,8);
   assert.equal(view.rows.filter(s=>s.scale).length,16);
   assert.equal(view.rows.filter(s=>!s.official).length,5);

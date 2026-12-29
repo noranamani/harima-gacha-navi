@@ -38,7 +38,7 @@ function validDay(day,now){
     new Date(time+9*3600000).toISOString().slice(0,10)===day;
 }
 function catalog(legacy,additional=links,now=Date.now(),profileRows=profiles){
-  const {areas,chains}=geography(),byName=new Map(legacy.map(s=>[s.name,s]));
+  const {prefs,areas,chains}=geography(),byName=new Map(legacy.map(s=>[s.name,s]));
   const shops=[],names=new Set(),officials=new Set(),units=new Set(),social=new Set();
   const profileById=keyed(profileRows,"id",idPattern);
   const shared=new Map(),instagram=new Set();
@@ -98,18 +98,21 @@ function catalog(legacy,additional=links,now=Date.now(),profileRows=profiles){
     if(s.status==="closed"||s.status==="pending")continue;
     requireThat(!byName.has(s.name)&&!legacy.some(row=>row.official===s.official),"DUPLICATE");
     requireThat(s.status==="open"&&s.mode==="link-only"&&s.review==="ordinary-link"&&
-      !s.inventory&&!s.automatic&&s.category==="専門店"&&text(s.facility)&&text(s.unit),"APPROVAL");
+      !s.inventory&&!s.automatic&&s.category===(s.chain==="local"?"ご当地ガチャ":"専門店")&&text(s.facility)&&text(s.unit),"APPROVAL");
     requireThat(validDay(s.checked,now),"DATE");
     requireThat(/^https:\/\/[A-Za-z0-9.-]+\//.test(s.evidence)&&s.evidence!==s.official,"EVIDENCE");
     requireThat(!s.x||!shared.has(s.x.toLowerCase()),"SHARED_ACCOUNT");
     const segment={bandai:"gashapon-bandai-officialshop",department:"capsule-toy-store"}[s.chain];
-    requireThat(segment&&s.name.includes(chains[s.chain])&&
+    const local={28221:"https://yume-konda.com/guide/",28224:"https://www.awaji-taiken.com/"};
+    if(s.chain==="local")requireThat(!!local[s.area]&&s.official===local[s.area]&&!s.itemGuide&&
+      !s.countCheck&&text(s.detectionHold)&&!officials.has(s.official),"LOCAL_SOURCE");
+    else requireThat(segment&&s.name.includes(chains[s.chain])&&
       s.official.startsWith("https://bandainamco-am.co.jp/others/"+segment+"/store/")&&
       /^https:\/\/bandainamco-am\.co\.jp\/others\/[a-z-]+\/store\/[a-z0-9_-]+\/$/.test(s.official)&&
       !officials.has(s.official),"SOURCE");
     requireThat(!s.itemGuide||s.itemGuide===s.official+"item/","ITEM_GUIDE");
     const area=areas.get(s.area);
-    requireThat(area&&s.address.startsWith("兵庫県"+area.name),"ADDRESS");
+    requireThat(area&&s.address.startsWith(prefs.get(s.area.slice(0,2)).name+area.name),"ADDRESS");
     const unit=[s.area,s.address,s.chain,s.unit].join("/").normalize("NFKC").replace(/\s/g,"");
     requireThat(!units.has(unit),"UNIT");
     units.add(unit);
