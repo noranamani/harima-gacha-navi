@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T02:53:44.016Z",
+  "updatedAt": "2026-12-30T03:09:00.125Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -41,7 +41,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 20,
-      "addedCount": 3
+      "addedCount": 0
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
@@ -65,7 +65,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 12,
-      "addedCount": 3
+      "addedCount": 0
     }
   ]
 }
