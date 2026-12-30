@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T01:08:44.223Z",
+  "updatedAt": "2026-12-30T01:23:42.063Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -16,7 +16,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 2,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -41,7 +41,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 7,
-      "addedCount": 1
+      "addedCount": 0
     },
     {
       "name": "ガシャポンバンダイオフィシャルショップ 三木サービスエリア下り線店",
