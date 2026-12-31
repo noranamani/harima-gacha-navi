@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "c476035e0538c25adcd48789c77406b788375739604ad72af30cd0d546a81149",
-  "privateSlot": 0,
-  "lastComparedAt": "2026-12-31T04:38:57.917Z",
+  "privateRef": "6ad35c3c3e8f4baa81a44dc37b7059f7f2b19d18489b7a65e5df0c75be4d695a",
+  "privateSlot": 1,
+  "lastComparedAt": "2026-12-31T04:53:42.148Z",
   "coverage": {
-    "checkedAt": "2026-12-31T04:38:20.368Z",
+    "checkedAt": "2026-12-31T04:53:08.369Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -42,6 +42,42 @@
     {
       "detectedAt": "2026-12-31T01:08:07.478Z",
       "hash": "aa5d689ad7bdc37ee38cf78d9f741f7d0d8adb47f41b4fc0af17cbf0dbd9bc36"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "0f7929eb1758ca760828977e0fd9cf7dbd543ec4b2136dc5da01845e92668f6a"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "c9088ba46040f4aff4e0c8cad47edc1668fa6f37eef60e7a2b896507bd86ea59"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "df1b59bc4b02eed71a3d839fc3005a000302f0640fdc94837b71094bebae4821"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "f6315f3de3412729da031c92a68be449f40e181b062fe362199f664af4811b88"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "3a69b7bb0025f099b7bde7613408118650c7b0a35b9c4f80a2fe5ffef77c5a9b"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "d5232526ebd2a21e5790d4c7729768617c346895d670166cc092e88d963366da"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "049716231dacee391e5fe33e6d8c3ce587e5ee6574824e5cb8a1b326a45f7b7c"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "d7ec5aa47912b4cda029a32d4aaed620ecd92ad25706fc8efdd229e6318bf16c"
+    },
+    {
+      "detectedAt": "2026-12-31T04:53:34.797Z",
+      "hash": "4722eb1f42638925383baeb03a57142818bb7b4a53c554574a361a57de9b584b"
     },
     {
       "detectedAt": "2026-12-31T04:38:50.459Z",
