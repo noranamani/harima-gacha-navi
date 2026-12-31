@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T05:08:44.839Z",
+  "updatedAt": "2026-12-31T05:23:47.996Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -49,7 +49,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 12,
-      "addedCount": 1
+      "addedCount": 0
     },
     {
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
@@ -65,7 +65,7 @@
       "initialBaseline": false,
       "added": [],
       "removedCount": 15,
-      "addedCount": 4
+      "addedCount": 0
     }
   ]
 }
