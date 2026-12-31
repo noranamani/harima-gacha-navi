@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T03:24:05.602Z",
+  "updatedAt": "2026-12-31T03:38:43.197Z",
   "notice": "新規掲載は入荷・再入荷を保証しません。公式商品一覧の表示範囲だけを監視しています。",
   "stores": [
     {
@@ -8,7 +8,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_hiromine/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 13,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -16,7 +16,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_kakogawa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 10,
+      "removedCount": 0,
       "addedCount": 0
     },
     {
@@ -24,7 +24,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/akashi/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 2,
+      "removedCount": 4,
       "addedCount": 0
     },
     {
@@ -32,7 +32,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_shikama/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 4,
+      "removedCount": 9,
       "addedCount": 0
     },
     {
@@ -40,7 +40,7 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/t_taishi/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 6,
+      "removedCount": 19,
       "addedCount": 0
     },
     {
@@ -48,8 +48,8 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/miki_sa/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 6,
-      "addedCount": 0
+      "removedCount": 18,
+      "addedCount": 2
     },
     {
       "name": "ガシャポンのデパート イトーヨーカドー明石店",
@@ -64,8 +64,8 @@
       "inventory": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/m_yamazaki/item/",
       "initialBaseline": false,
       "added": [],
-      "removedCount": 4,
-      "addedCount": 0
+      "removedCount": 18,
+      "addedCount": 1
     }
   ]
 }
