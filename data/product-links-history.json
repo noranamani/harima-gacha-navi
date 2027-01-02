@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "5e78f1050b36d060aaedef7188be64254762adbcf72979c8c2adca70d2969a74",
-  "privateSlot": 2,
-  "lastComparedAt": "2027-01-02T03:53:39.847Z",
+  "privateRef": "a9f6683c3229ebb573160da34775edfa763e8f88be6a6d653300dc9e9ba076d3",
+  "privateSlot": 0,
+  "lastComparedAt": "2027-01-02T04:08:42.270Z",
   "coverage": {
-    "checkedAt": "2027-01-02T03:53:02.581Z",
+    "checkedAt": "2027-01-02T04:08:02.898Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -38,6 +38,22 @@
     {
       "detectedAt": "2027-01-02T01:38:23.407Z",
       "hash": "768ad7b1d7a0d3623bed2cbea73c8c666bccaee40e542249e9b61ec674b3a376"
+    },
+    {
+      "detectedAt": "2027-01-02T04:08:34.685Z",
+      "hash": "5081adba73a1889d29a3d8697072e831a33bb4548efff3ebe9ed737499ed1e1c"
+    },
+    {
+      "detectedAt": "2027-01-02T04:08:34.685Z",
+      "hash": "fbee2e84dccbd431905aee48798732d32bbfd683af3c43367b8141e8d99771a3"
+    },
+    {
+      "detectedAt": "2027-01-02T04:08:34.685Z",
+      "hash": "742cbbc6e2172bd320f7b6cbb80ad15058ddacdf2fb94b28477035261690318b"
+    },
+    {
+      "detectedAt": "2027-01-02T04:08:34.685Z",
+      "hash": "ee81999bd443b5633b5b6fc668125cac2a0d412c4989ced017c4d08eecc12534"
     },
     {
       "detectedAt": "2027-01-02T02:08:33.866Z",
