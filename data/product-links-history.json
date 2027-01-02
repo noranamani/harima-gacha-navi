@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "privateRef": "2eb47450a53e1ab129753eccf25f3e2235c4cecaf218ce7ebf82755bb65d809d",
-  "privateSlot": 1,
-  "lastComparedAt": "2027-01-02T06:38:45.211Z",
+  "privateRef": "9dafb491d835eaee2e85ee4187690f58bf35a27347eedd8b9db674456949a5b0",
+  "privateSlot": 2,
+  "lastComparedAt": "2027-01-02T06:50:29.883Z",
   "coverage": {
-    "checkedAt": "2027-01-02T06:38:08.606Z",
+    "checkedAt": "2027-01-02T06:49:52.774Z",
     "verifiedStores": [
       "ガシャポンバンダイオフィシャルショップ TSUTAYA姫路広峰店",
       "ガシャポンバンダイオフィシャルショップ 未来屋書店加古川店",
@@ -50,6 +50,46 @@
     {
       "detectedAt": "2027-01-02T01:38:23.407Z",
       "hash": "768ad7b1d7a0d3623bed2cbea73c8c666bccaee40e542249e9b61ec674b3a376"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "68cd59d18196b6d1aa8b21232ecb511ebca428e8f3f42bee168ac70087eb7af9"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "42dc1e614c7f12f763a09868b65a6d3d82d63effd4c23c4a600bedb7e51efd0a"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "7882df06d6501060ba4d7450767bef379faed35fcaa4757c7f724ce2080b0763"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "390a6b2439034f8929ec6c3487b945df95a59086cc452b350b3ab82f4675ac60"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "24f28b9a47c40b051409baea3053830d6f090043fa9caaad3ff136c5d8e687b6"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "eb549ce78b0a5d9c23a34a6d6b7a678fc32c30d1c99b42000906823886e6a415"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "ffe88f6e0b5cbddcf0964f0e8dbef2f8d1e3a52c1b6076defe7c5089fddae503"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "34afda1b8243a99de34be7413b6e66fb4641e2a1df47c0d5973e3192ff26208b"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "2f7e1cc76c9357a3f6fbf6042e5ba9e37181c515ad23727d91ca032120d38578"
+    },
+    {
+      "detectedAt": "2027-01-02T06:50:19.140Z",
+      "hash": "6b6f3b2dec1fb36e66c7439b85268f8239dfc7a65ec4a0a8730fc6f854c2c04a"
     },
     {
       "detectedAt": "2027-01-02T05:38:34.541Z",
